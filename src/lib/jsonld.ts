@@ -8,7 +8,7 @@ type JsonLd = Record<string, unknown>;
 /* -------------------- Core site schemas -------------------- */
 
 export function organizationSchema(): JsonLd {
-  const sameAs = [site.social.twitter, site.social.linkedin].filter(Boolean) as string[];
+  const sameAs = [site.social.facebook, site.social.twitter, site.social.linkedin].filter(Boolean) as string[];
   return {
     "@context": "https://schema.org",
     "@type": "Organization",

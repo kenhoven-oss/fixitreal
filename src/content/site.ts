@@ -70,6 +70,7 @@ export const site = {
   social: {
     twitter: null as string | null,
     linkedin: null as string | null,
+    facebook: "https://www.facebook.com/profile.php?id=61597121274309" as string | null,
   },
   verification: {
     google: "97rfapfS5wg2O5RCryKUEabuEcBEGHmaxmvTFNeaoNA",
