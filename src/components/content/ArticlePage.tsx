@@ -18,6 +18,8 @@ import { PermitFeeTable } from "@/components/content/PermitFeeTable";
 import { SafetyWarning } from "@/components/content/SafetyWarning";
 import { KensTake } from "@/components/content/KensTake";
 import { ReportPhoto } from "@/components/content/ReportPhoto";
+import { ProjectPhoto } from "@/components/content/ProjectPhoto";
+import { ProjectVideo } from "@/components/content/ProjectVideo";
 import { FairPriceChecker } from "@/components/content/FairPriceChecker";
 import { DIYorHireVerdict } from "@/components/content/DIYorHireVerdict";
 import { ContractorRedFlagsBlock } from "@/components/content/ContractorRedFlagsBlock";
@@ -71,6 +73,8 @@ const mdxComponents = {
   SafetyWarning,
   KensTake,
   ReportPhoto,
+  ProjectPhoto,
+  ProjectVideo,
   FairPriceChecker,
   DIYorHireVerdict,
   ContractorRedFlagsBlock,
