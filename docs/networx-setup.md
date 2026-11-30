@@ -1,9 +1,36 @@
 # Networx contractor-referral setup
 
-Status: **built, not live.** Nothing Networx-related renders in production until
-the two environment variables below are set. The page `/get-quotes` returns
-404 in production until then; it renders with a placeholder on Vercel preview
-deployments so the consent language can be reviewed.
+Status: **live in production since 2026-11-11** (form ID 8224, set in Vercel).
+Nothing Networx-related renders anywhere the two environment variables below
+are unset: `/get-quotes` returns 404 in production without them and renders
+with a placeholder on Vercel preview deployments. The "Go-live checklist"
+further down is kept as the record of how the form was switched on.
+
+## Operating facts confirmed by Networx (Josh Zlotnick, email of 2026-11-30)
+
+- **Testing:** use zip code **00001** and nothing else. A real zip sends the
+  request to real contractors. Three tests were submitted on 2026-11-25 with
+  00001 on form 8224; whether Networx logged them is still unconfirmed.
+- **Sub-ID:** set on the form itself in the Networx dashboard. The hosted form
+  carries two hidden tracking fields filled from the dashboard: `custom_id`
+  (form 8224: `fixitreal`) and `source_id` (form 8224: `fixitreal.com`). They
+  are what the Earnings report groups by. Checked on 2026-11-30: Networx's
+  loader forwards a `source_id` URL parameter and drops every other extra
+  parameter, but the form still renders the dashboard values, so a URL
+  sub-ID is **unconfirmed** and is not sent. Reporting below site level needs
+  either Networx's confirmation of that parameter or one dashboard form per
+  source, wired here with `<NetworxQuoteForm formId="…" />`. The loader's
+  `f_id` parameter is the form design number, not a sub-ID; never set it.
+- **No postback:** the embedded form sends nothing back to the page after a
+  submit. `quote_form_submit` in Vercel Analytics is inferred from the form
+  frame loading a second time (`src/lib/funnel-events.ts`); it counts
+  submitted requests by page, not accepted or paid ones.
+- **Reporting:** dashboard → Earnings. The "download to Excel" button at the
+  top right of that page gives the per-lead detail. There is no reporting API
+  for the embedded form.
+- **Coverage and payouts:** dashboard → Integration Tools → Demand Request has
+  the instructions for downloading the zip code coverage list.
+- **Password:** changed by the account holder under Profile in the dashboard.
 
 ## What was built
 
@@ -88,8 +115,9 @@ The written program the MSA requires lives in `docs/compliance/`:
 5. **Redeploy.** `/get-quotes`, the privacy and disclosure wording, and the
    in-article CTA all switch on together.
 6. **Verify production:** open `/get-quotes`, confirm the Networx iframe loads,
-   submit one test lead with your own number (tell Josh first so it is not
-   counted), and check it appears in the Networx dashboard.
+   and submit one test request with zip code **00001** (Networx's test zip; a
+   real zip reaches real contractors). Then check the Earnings export in the
+   Networx dashboard, or ask Josh, to confirm it was logged.
 7. **Then place the CTA** in the top cost / DIY-or-hire articles (one per
    article, after the verdict). Keep it off tools, calculators, the homepage
    and policy pages, consistent with the AdSense placement rules.

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import { track } from "@vercel/analytics";
+import { createFrameSubmitDetector } from "@/lib/funnel-events";
 import { NETWORX_FORM_DEFAULT_HEIGHT, networxConfig, networxEmbedSrc } from "@/lib/networx";
 
 type NetworxQuoteFormProps = {
@@ -111,11 +112,21 @@ export function NetworxQuoteForm({
       viewObserver.observe(container);
     }
 
+    // Networx sends no postback from the embedded form, so a submit is
+    // inferred from the frame loading a second time (see funnel-events.ts).
+    // The listener goes on as soon as the loader inserts the frame, before
+    // its first load, so that load is counted as the form being displayed.
+    const onFrameLoad = createFrameSubmitDetector(() => send("quote_form_submit"));
+    let frame: HTMLIFrameElement | null = null;
+
     let frameObserver: MutationObserver | undefined;
     if (typeof MutationObserver !== "undefined") {
       frameObserver = new MutationObserver(() => {
-        if (container.querySelector("iframe")) {
+        const inserted = container.querySelector("iframe");
+        if (inserted) {
           frameObserver?.disconnect();
+          frame = inserted;
+          inserted.addEventListener("load", onFrameLoad);
           send("quote_form_loaded");
         }
       });
@@ -136,6 +147,7 @@ export function NetworxQuoteForm({
       observer?.disconnect();
       viewObserver?.disconnect();
       frameObserver?.disconnect();
+      frame?.removeEventListener("load", onFrameLoad);
       window.removeEventListener("blur", onBlur);
       container.innerHTML = "";
       container.id = "nx_form";
