@@ -21,7 +21,7 @@ const products: RecommendedProduct[] = [
     skillLevel: "Beginner — tighten the clamp bolts evenly with a screwdriver.",
     riskLevel: "Low for the repair; the underlying leak is moderate if uncontrolled.",
     verdict: "The correct emergency fix for pinhole and crack leaks. Keep one in the house.",
-    affiliateUrl: "https://www.amazon.com/dp/B0069QVSAA?tag=fixitreal-20",
+    affiliateUrl: "https://www.amazon.com/s?k=stainless%20steel%20pipe%20repair%20clamp&tag=fixitreal-20",
     buttonText: "Check price on Amazon",
   },
   {

@@ -54,7 +54,7 @@ const LIVE = {
   drainAuger25: "https://amzn.to/4tZgObP",
   cupPlunger: "https://amzn.to/487GZVl",
   moistureMeterPin: "https://amzn.to/48HfL88",
-  leakPuck: "https://amzn.to/4hyvBHr",
+  leakPuck: amazonSearch("water leak detector alarm battery multipack"), // was a SiteStripe link; listing unavailable or wrong product on 2026-11-29
   smokeHardwired: "https://amzn.to/4vOc6hG", // Siterlink GS562A — verified 2026-09-13
   ncvt: "https://amzn.to/4fWFw8o", // Klein NCVT3P — verified 2026-09-13
   // Two slots deliberately use amazonSearch() instead of a SiteStripe link:
@@ -66,12 +66,12 @@ const LIVE = {
   gfciTester: "https://amzn.to/4vCRsC6",
   smokeCombo: "https://amzn.to/4wohlG1",
   waxRingKit: "https://amzn.to/4cBSy8L",
-  closetBolts: "https://amzn.to/4tkELKB",
-  braidedSupply: "https://amzn.to/4vXpTE3",
-  plumbersPutty: "https://amzn.to/4mItUb5",
+  closetBolts: amazonSearch("toilet closet bolts stainless"), // was a SiteStripe link; listing unavailable or wrong product on 2026-11-29
+  braidedSupply: amazonSearch("braided stainless steel supply line"), // was a SiteStripe link; listing unavailable or wrong product on 2026-11-29
+  plumbersPutty: amazonSearch("plumbers putty"), // was a SiteStripe link; listing unavailable or wrong product on 2026-11-29
   disposalWrench: "https://amzn.to/4tVSLun",
   drywallPatchKit: "https://amzn.to/4dTF0rr",
-  settingCompound: "https://amzn.to/4cTNn5d",
+  settingCompound: amazonSearch("setting type joint compound 20 minute"), // was a SiteStripe link; listing unavailable or wrong product on 2026-11-29
   pleatedFilters: "https://amzn.to/4cqI6AA",
   siliconeCaulk: "https://amzn.to/42hjzcB",
   caulkRemover: "https://amzn.to/3QOjrig",
@@ -584,7 +584,7 @@ export const PRODUCT_PICKS: Record<string, ProductPickBlock> = {
         name: "Battery puck water sensors (multipack)",
         why: "Layer 1 above. One under each water-using fixture is the cheapest useful protection in the house, and a multipack is what makes covering five to eight spots realistic.",
         href: LIVE.leakPuck,
-        label: "See the puck sensors we recommend",
+        label: "Shop leak sensor multipacks on Amazon",
       },
       {
         name: "Wi-Fi leak sensor with phone alerts",
@@ -608,7 +608,7 @@ export const PRODUCT_PICKS: Record<string, ProductPickBlock> = {
         name: "Battery puck water sensors (multipack)",
         why: "Once you suspect the fixture above, put one under it. If the ceiling stain grows again you will know which fixture did it, instead of guessing a second time.",
         href: LIVE.leakPuck,
-        label: "See the puck sensors we recommend",
+        label: "Shop leak sensor multipacks on Amazon",
       },
     ],
     guides: [GUIDES.moistureMeter],
@@ -638,7 +638,7 @@ export const PRODUCT_PICKS: Record<string, ProductPickBlock> = {
       {
         name: "Stainless pipe repair clamp",
         why: "A temporary hold on a split or pinholed copper or PEX run so you can turn the main back on while you wait for the plumber. It is a stopgap, not a repair — the section still gets replaced.",
-        href: DP("B0069QVSAA"),
+        href: amazonSearch("stainless steel pipe repair clamp"),
         label: "Shop pipe repair clamps on Amazon",
       },
       {
@@ -651,7 +651,7 @@ export const PRODUCT_PICKS: Record<string, ProductPickBlock> = {
         name: "Battery puck water sensors (multipack)",
         why: "For afterwards. A burst pipe usually means the rest of the plumbing is the same age — a sensor at each fixture buys you the ten minutes this page is built around.",
         href: LIVE.leakPuck,
-        label: "See the puck sensors we recommend",
+        label: "Shop leak sensor multipacks on Amazon",
       },
     ],
     guides: [GUIDES.shopVac, GUIDES.leakDetector, GUIDES.pipeClamps],
@@ -933,7 +933,7 @@ export const PRODUCT_PICKS: Record<string, ProductPickBlock> = {
         name: "Battery leak sensor puck for the drip pan",
         why: "A dripping T&P valve or a weeping drain valve shows up as water in the pan long before it shows up on the floor. A $15 puck turns that into an alarm.",
         href: LIVE.leakPuck,
-        label: "See the leak sensor we recommend",
+        label: "Shop leak sensors on Amazon",
       },
       {
         name: "Water heater drain pan with a drain fitting (28 in)",
