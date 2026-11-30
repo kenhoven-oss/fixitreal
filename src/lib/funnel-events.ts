@@ -9,12 +9,35 @@
  *   quote_form_view     a quote form was at least half visible on screen
  *   quote_form_loaded   Networx's iframe was inserted into the page
  *   quote_form_interact the visitor clicked or tapped inside the Networx form
+ *   quote_form_submit   the visitor submitted the Networx form (see below)
  *   calculator_click    a link to a Home Repair Planner calculator was clicked
  *
- * There is deliberately no "lead submitted" event: the embedded form gives
- * the page no confirmation signal, so submitted and accepted leads are only
- * reported in the Networx dashboard.
+ * quote_form_submit is inferred, not reported by Networx. Networx confirmed
+ * on 2026-11-30 that the embedded form sends no postback to the host page.
+ * What the page can see is the frame element's own `load` event: it fires
+ * once when the form is displayed and again only if the frame navigates.
+ * Every link inside the form opens in a new tab, so the frame navigates only
+ * when the visitor presses the submit button and the fields pass Networx's
+ * validation. The event therefore means "a request was submitted from this
+ * page". It does not mean Networx accepted or paid for the request; accepted
+ * leads and earnings are reported only in the Networx dashboard (Earnings,
+ * and its Excel export).
  */
+
+/**
+ * Returns a handler for the Networx frame's `load` event that calls
+ * `onSubmit` once, on the second load. The first load is the form being
+ * displayed; the second is the frame navigating after a submit. Any later
+ * load (a redirect after the submit) is ignored. Attach the handler as soon
+ * as the frame is inserted so the first load is counted.
+ */
+export function createFrameSubmitDetector(onSubmit: () => void): () => void {
+  let loads = 0;
+  return () => {
+    loads += 1;
+    if (loads === 2) onSubmit();
+  };
+}
 
 const CALCULATOR_HOSTS = new Set(["homerepairplanner.com", "www.homerepairplanner.com"]);
 

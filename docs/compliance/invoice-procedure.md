@@ -8,8 +8,10 @@ or regulatory matters). **Disputes must be raised with supporting records within
 Payment method on file: PayPal, ken.hoven@gmail.com.
 
 ## Monthly routine (do between the 1st and the 10th)
-1. In the Networx affiliate dashboard, pull the prior month's report: accepted leads, rejected leads,
-   payout per lead, total. Export it and save as `invoices/YYYY-MM-networx-report.csv` (or PDF).
+1. In the Networx affiliate dashboard, open **Earnings**, select the prior month, and use the
+   download-to-Excel button at the top right of that page (Networx, 2026-11-30: the export holds
+   more detail than the screen). Note accepted leads, rejected leads, payout per lead and total.
+   Save the export as `invoices/YYYY-MM-networx-report.xlsx` (or CSV/PDF).
 2. Reconcile: total accepted leads × payout = invoice amount. If the dashboard shows rejections you
    disagree with, raise them with Josh **now** — the 30-day dispute window runs from the report.
 3. Issue the invoice (template below) as PDF, numbered `NX-YYYY-MM`, dated, and email it to
