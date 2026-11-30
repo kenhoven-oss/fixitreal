@@ -43,7 +43,7 @@ const products: RecommendedProduct[] = [
     skillLevel: "Beginner — set it down and press test.",
     riskLevel: "Low. The leak it catches is the high-risk part.",
     verdict: "The cheapest useful protection in the house. Buy the multi-pack and cover everything.",
-    affiliateUrl: "https://amzn.to/4hyvBHr",
+    affiliateUrl: "https://www.amazon.com/s?k=water%20leak%20detector%20alarm%20battery%20multipack&tag=fixitreal-20",
     buttonText: "Check price on Amazon",
   },
   {
