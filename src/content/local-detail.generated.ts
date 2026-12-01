@@ -3652,12 +3652,14 @@ export const LOCAL_DETAIL: Record<string, LocalDetail> = {
       "water-heater-replacement": {
         "requirement": "Minneapolis requires a city plumbing permit to replace or install a water heater, and the permit cannot fall below the city's published minimum plumbing fee.",
         "sourceUrl": "https://www.minneapolismn.gov/business-services/licenses-permits-inspections/construction-permits/permits-overview/fees/plumbing/",
-        "fee": "Minimum Fee - Residential & Commercial $85.20 (Includes $1.00 State Surcharge); a non-heating gas burner not exceeding 399,999 Btu is listed at $73.30"
+        "fee": "Minimum Fee - Residential & Commercial $85.20 (Includes $1.00 State Surcharge); a non-heating gas burner not exceeding 399,999 Btu is listed at $73.30",
+        "feeAsOf": "February 27, 2026 (page last updated)"
       },
       "plumber-service-call": {
         "requirement": "Minneapolis requires a plumbing permit to replace or install fixtures or water piping, or to connect a gas appliance, and the permit is priced per fixture or per length of piping but never below the city minimum; small repairs such as a leaking fixture, a broken drain, waste or vent pipe, a sink faucet or a clean-out plug are exempt in a one- or two-family home as long as the water supply line and piping system are left alone.",
         "sourceUrl": "https://www.minneapolismn.gov/business-services/licenses-permits-inspections/construction-permits/permits-overview/fees/plumbing/",
-        "fee": "Minimum Fee - Residential & Commercial $85.20 (Includes $1.00 State Surcharge); $41.40 for a full fixture, a fixture set only, or waste and vent only; $41.40 per each 100 lineal feet of water distribution piping replaced or extended; $41.40 per each $500 of alterations"
+        "fee": "Minimum Fee - Residential & Commercial $85.20 (Includes $1.00 State Surcharge); $41.40 for a full fixture, a fixture set only, or waste and vent only; $41.40 per each 100 lineal feet of water distribution piping replaced or extended; $41.40 per each $500 of alterations",
+        "feeAsOf": "February 27, 2026 (page last updated)"
       },
       "electrician-service-call": {
         "requirement": "Electrical work in Minneapolis is permitted and inspected by the Minnesota Department of Labor and Industry rather than the city, and a homeowner working on their own existing home pays a minimum inspection fee plus a statutory permit fee and surcharge, with a second inspection charged if any wiring will be concealed.",
