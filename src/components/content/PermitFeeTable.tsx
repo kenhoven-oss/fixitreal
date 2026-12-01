@@ -56,7 +56,7 @@ export function PermitFeeTable({ guide }: { guide: string }) {
                   </Link>
                 </td>
                 <td className="py-2 pr-4 leading-relaxed">{fact.fee}</td>
-                <td className="py-2 pr-4">{fact.feeAsOf ?? "Not dated"}</td>
+                <td className="py-2 pr-4">{fact.feeAsOf ?? `Not dated by the city; checked ${fmt(detail.verifiedOn)}`}</td>
                 <td className="py-2">
                   <ExternalLink href={fact.sourceUrl}>{detail.authority.name}</ExternalLink>
                 </td>
