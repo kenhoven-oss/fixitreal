@@ -6,20 +6,24 @@ are unset: `/get-quotes` returns 404 in production without them and renders
 with a placeholder on Vercel preview deployments. The "Go-live checklist"
 further down is kept as the record of how the form was switched on.
 
-## Operating facts confirmed by Networx (Josh Zlotnick, email of 2026-11-30)
+## Operating facts confirmed by Networx (Josh Zlotnick, emails of 2026-11-30 and 2026-12-02)
 
 - **Testing:** use zip code **00001** and nothing else. A real zip sends the
   request to real contractors. Three tests were submitted on 2026-11-25 with
-  00001 on form 8224; whether Networx logged them is still unconfirmed.
+  00001 on form 8224. Networx confirmed on 2026-12-02 that all three arrived,
+  so the embedded form delivers; they were rejected for invalid phone numbers,
+  which is expected for test leads. The form box going blank after a test
+  submit is also expected for test leads, per Networx; what a real visitor
+  sees after submitting has not been stated.
 - **Sub-ID:** set on the form itself in the Networx dashboard. The hosted form
   carries two hidden tracking fields filled from the dashboard: `custom_id`
   (form 8224: `fixitreal`) and `source_id` (form 8224: `fixitreal.com`). They
-  are what the Earnings report groups by. Checked on 2026-11-30: Networx's
-  loader forwards a `source_id` URL parameter and drops every other extra
-  parameter, but the form still renders the dashboard values, so a URL
-  sub-ID is **unconfirmed** and is not sent. Reporting below site level needs
-  either Networx's confirmation of that parameter or one dashboard form per
-  source, wired here with `<NetworxQuoteForm formId="…" />`. The loader's
+  are what the Earnings report groups by. Networx confirmed on 2026-12-02
+  that these identifiers are set only in the dashboard, one pair per form; a
+  URL parameter is not the supported route, so none is sent. Reporting below
+  site level therefore needs one dashboard form per source, wired here with
+  `<NetworxQuoteForm formId="…" />`. Until then, submitted requests by page
+  come from the `quote_form_submit` event below, and earnings are site-level. The loader's
   `f_id` parameter is the form design number, not a sub-ID; never set it.
 - **No postback:** the embedded form sends nothing back to the page after a
   submit. `quote_form_submit` in Vercel Analytics is inferred from the form
@@ -80,8 +84,9 @@ The parts that touch the site or day-to-day operation:
   non-compliant leads up to 60 days (2 years for consent defects). Disputes
   within 30 days or waived.
 - **Changes** (MSA §14): tell Networx in advance before adding a new source,
-  e.g. putting the form on HomeRepairPlanner.com — the IO names no site, so
-  get Josh's written OK before activating HRP.
+  e.g. putting the form on another site. HomeRepairPlanner.com was approved
+  by Josh in writing on 2026-11-11 ("I've added this site as well") and runs
+  form 8225.
 - **Housekeeping**: the signed IO lists the legal address as Green Cove
   Springs, FL 23043 — 23043 is a Virginia zip code (Green Cove Springs is
   32043). Ask Josh to correct it on the next IO.
