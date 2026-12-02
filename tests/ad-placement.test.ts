@@ -14,7 +14,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { insertArticleAdSlots, planArticleAdPlacements } from "../src/lib/ad-placement.ts";
+import { insertArticleAdSlots, insertQuoteCtaTag, planArticleAdPlacements } from "../src/lib/ad-placement.ts";
 
 const words = (n: number, w = "lorem") => Array.from({ length: n }, () => w).join(" ");
 
@@ -205,4 +205,31 @@ test("every real article respects the rules", () => {
   assert.ok(articles > 100, `expected the real corpus, saw ${articles}`);
   // Sanity: the rules should not be so strict that most articles get nothing.
   assert.ok(withTwo + withOne > articles * 0.7, `only ${withOne + withTwo}/${articles} articles got a slot`);
+});
+
+test("quote CTA never stacks under an ad slot: it moves to the next boundary", () => {
+  const src = article([
+    { heading: "One", body: words(300) },
+    { heading: "Two", body: words(300) },
+    { heading: "Three", body: words(300) },
+    { heading: "Four", body: words(300) },
+  ]);
+  // Without ads the CTA takes the first boundary.
+  const plain = insertQuoteCtaTag(src);
+  assert.ok(plain.inserted);
+  assert.match(plain.source, /\n\n<QuoteRequestCTA \/>\n\n## One\n/);
+
+  // With ads on, the first boundary holds an ad, so the CTA goes one further.
+  const withAds = insertArticleAdSlots(src, { maxPlacements: 2 }).source;
+  const r = insertQuoteCtaTag(withAds);
+  assert.ok(r.inserted);
+  assert.match(r.source, /\n\n<QuoteRequestCTA \/>\n\n## Two\n/);
+  const lines = r.source.split("\n").filter((l) => l.trim() !== "");
+  lines.forEach((line, i) => {
+    if (line !== "<QuoteRequestCTA />") return;
+    assert.ok(!lines[i - 1].startsWith("<AdSlot"), "CTA directly under an ad slot");
+    assert.ok(!lines[i + 1].startsWith("<AdSlot"), "CTA directly above an ad slot");
+  });
+  // The ad slots themselves did not move.
+  assert.equal(r.source.replace(/\n\n<QuoteRequestCTA \/>\n/, ""), withAds);
 });
