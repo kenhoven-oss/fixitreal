@@ -695,6 +695,25 @@ export const PRODUCT_PICKS: Record<string, ProductPickBlock> = {
     guides: [GUIDES.voltageTester, GUIDES.breakerFinders],
   },
 
+  "dead-outlet-testers": {
+    title: "Two testers for the checks on this page",
+    picks: [
+      {
+        name: "Plug-in outlet tester with a GFCI test button",
+        why: "It answers this page's first question in seconds, whether power is reaching the outlet and whether the wiring pattern is correct, without opening anything.",
+        href: LIVE.gfciTester,
+        label: "See the outlet tester we recommend",
+      },
+      {
+        name: "Non-contact voltage tester",
+        why: "The tool for the point where resets stop. It confirms the wires in a box are dead before you touch them, including any that pass through from another circuit.",
+        href: LIVE.ncvt,
+        label: "See the voltage tester we recommend",
+      },
+    ],
+    guides: [GUIDES.voltageTester],
+  },
+
   /* ---------------- Disposal jam ---------------- */
   "disposal-hum-wrench": {
     title: "If the hex wrench is missing",
