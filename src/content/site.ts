@@ -69,7 +69,7 @@ export const site = {
   ] as const,
   social: {
     twitter: null as string | null,
-    linkedin: null as string | null,
+    linkedin: "https://www.linkedin.com/company/fixitreal" as string | null,
     facebook: "https://www.facebook.com/profile.php?id=61597121274309" as string | null,
   },
   verification: {
