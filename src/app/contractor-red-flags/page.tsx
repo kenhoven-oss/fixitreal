@@ -51,6 +51,10 @@ const redFlagsList = [
     title: "Won't give you a license number",
     body:
       "Many licensing states require the license number on advertising, quotes or contracts (California, Florida and Arizona do, for example), but not all do, and some trades are licensed locally rather than by the state. The red flag is not a missing number on the truck — it is a contractor who can't or won't give you a number you can look up. Ask for it; if there is no licensing body for that trade where you live, ask for proof of insurance instead.",
+    link: {
+      href: "https://homerepairplanner.com/contractor-license-lookup",
+      label: "Find your state's license lookup →",
+    },
   },
   {
     title: "Quote is dramatically above or below the others",
@@ -161,6 +165,16 @@ export default async function ContractorRedFlagsPage() {
               <div>
                 <p className="font-serif text-lg text-navy-900">{rf.title}</p>
                 <p className="mt-1 text-ink-700 leading-relaxed">{rf.body}</p>
+                {rf.link && (
+                  <p className="mt-2 text-sm">
+                    <a
+                      href={rf.link.href}
+                      className="no-underline text-navy-700 hover:text-navy-900 border-b border-amber-500 pb-0.5"
+                    >
+                      {rf.link.label}
+                    </a>
+                  </p>
+                )}
               </div>
             </li>
           ))}
