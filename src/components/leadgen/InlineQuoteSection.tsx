@@ -2,6 +2,7 @@ import Link from "next/link";
 import { networxConfig } from "@/lib/networx";
 import { NetworxQuoteForm } from "@/components/leadgen/NetworxQuoteForm";
 import { TcpaConsent } from "@/components/leadgen/TcpaConsent";
+import { NetworxCallLine } from "@/components/leadgen/NetworxCallLine";
 
 type InlineQuoteSectionProps = {
   /** Analytics/debug label for where this embed lives, e.g. "costs-water-heater-replacement". */
@@ -64,6 +65,8 @@ export function InlineQuoteSection({ placement, className = "" }: InlineQuoteSec
       </div>
 
       <TcpaConsent action="clicking the submit button in the form above" className="mt-4" />
+
+      <NetworxCallLine placement={`${placement}-call`} className="mt-6 border-t border-ink-200 pt-5" />
     </section>
   );
 }

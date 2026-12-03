@@ -322,6 +322,16 @@ export default function PrivacyPage() {
               to the form, and we keep a dated record of every version of it.
             </li>
             <li>
+              <strong>Calling the Networx referral line.</strong> Some pages
+              show a phone number that is answered by Networx, a contractor
+              referral service, not by FixItReal or a contractor. If you call
+              it, the call goes directly to Networx, which receives your phone
+              number and what you tell it about your project and handles that
+              information under its own privacy policy. FixItReal does not
+              receive or record the call; we only see a count of calls in
+              Networx&apos;s reporting so we can be paid a referral fee.
+            </li>
+            <li>
               <strong>Your rights: opt out, revoke consent, delete.</strong>{" "}
               Reply STOP to any text message to stop texts from that sender.
               To revoke your consent to calls, ask for your information to be

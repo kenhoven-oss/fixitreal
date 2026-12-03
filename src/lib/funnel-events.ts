@@ -6,6 +6,7 @@
  *
  * Events:
  *   quote_cta_click     a link or button that leads to a quote form was clicked
+ *   quote_call_click    the Networx referral phone number (tel: link) was tapped
  *   quote_form_view     a quote form was at least half visible on screen
  *   quote_form_loaded   Networx's iframe was inserted into the page
  *   quote_form_interact the visitor clicked or tapped inside the Networx form

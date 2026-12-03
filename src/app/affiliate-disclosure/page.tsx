@@ -3,7 +3,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import { adsConfig } from "@/lib/ads";
-import { networxConfig } from "@/lib/networx";
+import { networxConfig, networxCallsEnabled } from "@/lib/networx";
 
 /** Keeps the advertising wording truthful either way; see src/lib/ads.ts. */
 const adsLive = adsConfig.adsEnabled;
@@ -63,6 +63,15 @@ export default function AffiliateDisclosurePage() {
                   request, and FixItReal earns a referral fee from Networx
                   when you submit it — not from the contractor you ultimately
                   hire.
+                  {networxCallsEnabled() && (
+                    <>
+                      {" "}
+                      The same applies to the phone number shown with the
+                      form: it reaches Networx, a referral service, not a
+                      contractor, and FixItReal earns a referral fee from
+                      Networx for those calls.
+                    </>
+                  )}
                 </>
               ) : (
                 <>

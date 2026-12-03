@@ -138,3 +138,25 @@ because Networx's loader keys off the fixed element id `nx_form`.
 
 Networx checks the exact phrase and link. If the wording in `TcpaConsent.tsx`
 is changed, re-send a screenshot to Networx before deploying.
+
+## Referral call line (added 2026-12-03)
+
+Networx forwards calls to (804) 886-1567 and pays for them like leads (simple
+forwarding, not the ping/post pay-per-call API). Josh Zlotnick confirmed by
+email on 2026-12-03 that the number is assigned to this account, may be shown
+directly on our pages, is answered 24/7/365, and that the only requirement is
+to tell callers they are reaching a referral service, not a home improvement
+pro.
+
+- Number and switch: `src/lib/networx.ts` (`NETWORX_CALL_NUMBER_*`,
+  `networxCallsEnabled`). On by default; set `NEXT_PUBLIC_NETWORX_CALLS=off`
+  in Vercel and redeploy to hide it everywhere.
+- Display: `src/components/leadgen/NetworxCallLine.tsx` — the referral-service
+  statement and referral-fee note sit directly under the number. Keep them
+  there.
+- Where it shows: wherever the quote CTA box (`QuoteRequestCTA`) already
+  appears — articles and the hub pages, including the homepage hub box — plus
+  the inline quote section and `/get-quotes`. Not in the header or footer, not
+  on tools, calculators or policy pages, never beside safety instructions.
+- Tracking: taps fire the `quote_call_click` analytics event. Paid calls are
+  reported only in the Networx dashboard.

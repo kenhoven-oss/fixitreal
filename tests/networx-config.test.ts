@@ -78,3 +78,16 @@ test("quote page: hidden in production until configured, visible on preview", ()
 test("TCPA partner link is the URL Networx specified", () => {
   assert.equal(TCPA_PARTNERS_URL, "https://www.networx.com/third-party-contractors");
 });
+
+test("call line is on by default and has an off switch", async () => {
+  const { networxCallsEnabled, NETWORX_CALL_NUMBER_DISPLAY, NETWORX_CALL_NUMBER_TEL } = await import(
+    "../src/lib/networx.ts"
+  );
+  assert.equal(networxCallsEnabled(undefined), true);
+  assert.equal(networxCallsEnabled(""), true);
+  assert.equal(networxCallsEnabled("on"), true);
+  for (const off of ["off", "OFF", " false ", "0", "no"]) assert.equal(networxCallsEnabled(off), false, off);
+  // The number Networx confirmed for this account (Josh Zlotnick, 2026-12-03).
+  assert.equal(NETWORX_CALL_NUMBER_DISPLAY, "(804) 886-1567");
+  assert.equal(NETWORX_CALL_NUMBER_TEL, "+18048861567");
+});
