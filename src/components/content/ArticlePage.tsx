@@ -496,6 +496,7 @@ export async function ArticlePage({ article }: ArticlePageProps) {
             authorImage: kenHoven.photo,
             authorJobTitle: kenHoven.role,
             authorDescription: kenHoven.shortBio,
+            authorSameAs: [kenHoven.social.linkedin].filter(Boolean) as string[],
             articleSection: pillarLabel[pillar],
             region: frontmatter.region,
           }),

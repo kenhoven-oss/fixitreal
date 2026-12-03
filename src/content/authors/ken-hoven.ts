@@ -7,7 +7,7 @@ export const kenHoven = {
   shortBio: "Founder and editor of FixItReal — a former plant manager applying 20+ years of vendor-quote and cost-control experience to honest home repair pricing, DIY-vs-pro decisions, and contractor vetting for US homeowners.",
   photo: "/authors/ken-hoven.jpg",
   social: {
-    linkedin: null as string | null,
+    linkedin: "https://www.linkedin.com/in/kenhoven/" as string | null,
     twitter: null as string | null,
   },
   credentials: ["20+ years manufacturing operations", "Plant management background"] as const,
