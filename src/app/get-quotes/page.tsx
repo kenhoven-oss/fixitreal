@@ -7,6 +7,8 @@ import { jsonLdScript, breadcrumbSchema } from "@/lib/jsonld";
 import { networxConfig, quotePageVisible } from "@/lib/networx";
 import { NetworxQuoteForm } from "@/components/leadgen/NetworxQuoteForm";
 import { TcpaConsent } from "@/components/leadgen/TcpaConsent";
+import { NetworxCallLine } from "@/components/leadgen/NetworxCallLine";
+import { networxCallsEnabled } from "@/lib/networx";
 
 /**
  * Contractor quote-request page (Networx embedded form).
@@ -84,6 +86,13 @@ export default function GetQuotesPage() {
         </div>
 
         <TcpaConsent action="clicking the submit button in the form above" className="mt-4" />
+
+        {networxCallsEnabled() && (
+          <>
+            <h2 className="font-serif text-2xl text-navy-900 mt-12">Prefer to call?</h2>
+            <NetworxCallLine placement="get-quotes-call" className="mt-4" />
+          </>
+        )}
 
         <h2 className="font-serif text-2xl text-navy-900 mt-12">What happens after you submit</h2>
         <ol className="mt-4 list-decimal pl-6 space-y-3 text-ink-800 leading-relaxed">

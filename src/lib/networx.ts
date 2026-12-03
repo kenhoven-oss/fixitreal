@@ -142,6 +142,32 @@ export function networxEmbedSrc(config: NetworxConfig, formId?: string): string 
   return `${NETWORX_EMBED_BASE}?${params.toString()}`;
 }
 
+/**
+ * Networx referral call line (calls forwarded by Networx, paid like leads).
+ *
+ * Confirmed by Josh Zlotnick (Networx BDM) by email on 2026-12-02/03:
+ *   - (804) 886-1567 is the number assigned to FixItReal's account and may be
+ *     shown directly on our pages (no separate tracking number needed).
+ *   - Calls are accepted 24/7/365.
+ *   - The only wording requirement: make clear the caller is reaching a
+ *     referral service, not a home improvement contractor.
+ *
+ * This is the simple forwarding option, NOT the ping/post pay-per-call API:
+ * no visitor data passes through FixItReal, so no TCPA consent is collected
+ * for it (the homeowner places the call themselves).
+ *
+ * The line is on by default. Kill switch: set NEXT_PUBLIC_NETWORX_CALLS=off
+ * in Vercel and redeploy. Never change the number without written
+ * confirmation from Networx that it is assigned to this account.
+ */
+export const NETWORX_CALL_NUMBER_DISPLAY = "(804) 886-1567";
+export const NETWORX_CALL_NUMBER_TEL = "+18048861567";
+
+export function networxCallsEnabled(raw: string | undefined = process.env.NEXT_PUBLIC_NETWORX_CALLS): boolean {
+  const value = raw?.trim().toLowerCase() ?? "";
+  return !["off", "false", "0", "no"].includes(value);
+}
+
 // Next.js inlines NEXT_PUBLIC_* only when each variable is referenced by its
 // full name, so read them explicitly rather than looping over process.env.
 export const networxConfig: NetworxConfig = buildNetworxConfig({

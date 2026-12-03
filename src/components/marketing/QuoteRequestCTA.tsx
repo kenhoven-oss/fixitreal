@@ -1,5 +1,6 @@
 import { networxConfig } from "@/lib/networx";
 import { QuoteCtaLink } from "@/components/marketing/QuoteCtaLink";
+import { NetworxCallLine } from "@/components/leadgen/NetworxCallLine";
 
 type QuoteRequestCTAProps = {
   /** Short description of the job, used in the headline. e.g. "a water heater replacement". */
@@ -55,6 +56,7 @@ export function QuoteRequestCTA({ job, placement = "article", className = "" }: 
       >
         Request quotes →
       </QuoteCtaLink>
+      <NetworxCallLine placement={`${placement}-call`} tone="dark" className="mt-4" />
       <p className="mt-4 text-xs text-navy-200 leading-relaxed">
         We earn a referral fee when you submit a request. It never changes which contractors you are matched with or
         what they charge, and FixItReal has not vetted them — compare their bids like any others.
