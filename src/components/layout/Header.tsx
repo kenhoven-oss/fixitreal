@@ -8,7 +8,7 @@ import { MobileNav } from "@/components/layout/MobileNav";
 export function Header() {
   return (
     <header className="border-b border-ink-200 bg-white sticky top-0 z-40">
-      <div className="mx-auto max-w-6xl px-6 py-3 flex items-center justify-between gap-4 lg:gap-6">
+      <div className="mx-auto max-w-6xl px-6 max-[389px]:px-4 py-3 flex items-center justify-between gap-4 max-[389px]:gap-2 lg:gap-6">
         <Link
           href="/"
           className="flex items-center gap-3 shrink-0 no-underline"
@@ -31,7 +31,7 @@ export function Header() {
             height={329}
             sizes="(min-width: 1280px) 235px, (min-width: 768px) 188px, 165px"
             priority
-            className="h-12 w-auto md:h-16 xl:h-20"
+            className="h-12 w-auto max-[389px]:h-10 md:h-16 xl:h-20"
           />
         </Link>
         {/* Below lg: Get Quotes stays visible beside a Menu button. */}
@@ -39,7 +39,7 @@ export function Header() {
           {networxConfig.formEnabled && (
             <QuoteCtaLink
               placement="header-mobile"
-              className="inline-flex h-11 items-center rounded-md bg-amber-500 px-3 text-sm font-semibold text-navy-900 no-underline hover:bg-amber-400 transition-colors"
+              className="inline-flex h-11 items-center whitespace-nowrap rounded-md bg-amber-500 px-3 max-[389px]:px-2.5 text-sm font-semibold text-navy-900 no-underline hover:bg-amber-400 transition-colors"
             >
               Get Quotes
             </QuoteCtaLink>

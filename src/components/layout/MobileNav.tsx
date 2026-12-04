@@ -46,7 +46,7 @@ export function MobileNav({ items }: MobileNavProps) {
         >
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
         </svg>
-        {open ? "Close" : "Menu"}
+        <span className="max-[389px]:sr-only">{open ? "Close" : "Menu"}</span>
       </button>
       <nav
         id={panelId}
