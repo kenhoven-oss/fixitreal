@@ -73,20 +73,22 @@ export default function MethodologyPage() {
             which source we believe is more reliable and why.
           </p>
 
-          <h2 className="font-serif text-2xl text-navy-900 mt-8">Growing: primary contractor quotes</h2>
+          <h2 className="font-serif text-2xl text-navy-900 mt-8">Where the numbers come from today</h2>
           <p>
-            Starting in our second quarter, we&apos;re paying licensed
-            contractors for anonymized recent quotes on common residential
-            jobs — across at least 10 metropolitan markets — to build a
-            proprietary dataset. As this dataset grows, our cost guides will
-            progressively replace published-source figures with this primary
-            data and disclose the shift per article.
+            To be clear about what we do and don&apos;t have: our cost figures
+            currently come from the published sources above, plus the real
+            quotes readers send us (see &ldquo;Spot a bad number?&rdquo;
+            below). We do not yet have a proprietary dataset of
+            contractor-submitted quotes, and no cost guide on this site
+            claims one.
           </p>
           <p>
-            The long-term goal is to publish quarterly updates backed by
-            contractor-verified quotes with metropolitan granularity and
-            confidence intervals. Every cost page will eventually show the
-            sample size behind the range it quotes.
+            Our goal is to build one — anonymized recent quotes from licensed
+            contractors on common residential jobs, with metro-level
+            granularity and a visible sample size behind each range. If and
+            when that data starts backing a cost guide, the guide will say so
+            and show the sample size. Until then, every cost guide shows the
+            date its figures were last reviewed.
           </p>
 
           <h2 className="font-serif text-2xl text-navy-900 mt-8">What every cost guide discloses</h2>
