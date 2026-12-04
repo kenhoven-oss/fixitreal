@@ -29,6 +29,7 @@ No `level` value was wrong anywhere. Every substantive defect was in `scope`,
 
 ## Minor corrections applied (26)
 
+- **Permanent redirects followed** (NJ → dca.njoag.gov, Utah → commerce.utah.gov/dopl/…, Oregon, Washington L&I, NC) after running `npm run check-licensing-urls`.
 - **Dead or moved URLs replaced**: CA homeImprovement, FL (both; now www2.myfloridalicense.com), GA (both; sos.ga.gov restructure), IL electrician (Chicago DOB licensing page), KY (both; division pages), LA electrician (lslbc.gov), LA plumber (spbla.com), MD (all three; labor.maryland.gov), MA homeImprovement, MI (both), MN plumber, NV (both; nvcontractorsboard.com), NY (both; new DOB page paths), PA (all three; AG registration page), TN (both; LLE/LLP pages), UT (both; commerce.utah.gov).
 - **Agency renames**: Maryland State Board of **Electricians** (was "Master Electricians"); Utah **Division of Professional Licensing** (DOPL); Michigan BCC **Licensing Section** (no "Electrical/Plumbing Division" exists); Georgia State Construction Industry Licensing Board **divisions**; Massachusetts **OCABR** HIC program; Louisiana **State Plumbing Board of Louisiana**.
 - **Scope/note tightened**: KY electrician ("required at every level" → the actual license classes); NV (permit-or-$1,000 repair/maintenance wording per the statute); TN (Division of Fire Prevention jurisdictions; LLP $500 maintenance exemption); MI electrician (Detroit licenses locally); LA electrician ($7,500 home-improvement registration note); NJ homeImprovement (2024 Act converting registration to licensure).

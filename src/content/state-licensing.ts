@@ -128,9 +128,9 @@ export const STATE_LICENSING: Record<string, StateLicensing> = {
     plumber: { level: "state", body: "Nevada State Contractors Board", sourceUrl: "https://www.nvcontractorsboard.com/", scope: "any work requiring a permit, and any repair or maintenance work of $1,000 or more (labor and materials)", verified: V },
   },
   "new-jersey": {
-    electrician: { level: "state", body: "NJ Board of Examiners of Electrical Contractors", sourceUrl: "https://www.njconsumeraffairs.gov/elec/", scope: "statewide", verified: V },
-    plumber: { level: "state", body: "NJ State Board of Examiners of Master Plumbers", sourceUrl: "https://www.njconsumeraffairs.gov/plu/", scope: "statewide", verified: V_PRIOR },
-    homeImprovement: { body: "NJ Division of Consumer Affairs, Home Improvement Contractor registration", sourceUrl: "https://www.njconsumeraffairs.gov/hic/", note: "Home-improvement contractors must be registered with the Division of Consumer Affairs; the 2024 Home Improvement and Home Elevation Contractor Licensing Act (P.L.2023, c.237) is converting that registration to licensure.", verified: V },
+    electrician: { level: "state", body: "NJ Board of Examiners of Electrical Contractors", sourceUrl: "https://dca.njoag.gov/elec/", scope: "statewide", verified: V },
+    plumber: { level: "state", body: "NJ State Board of Examiners of Master Plumbers", sourceUrl: "https://dca.njoag.gov/plu/", scope: "statewide", verified: V_PRIOR },
+    homeImprovement: { body: "NJ Division of Consumer Affairs, Home Improvement Contractor registration", sourceUrl: "https://dca.njoag.gov/hic/", note: "Home-improvement contractors must be registered with the Division of Consumer Affairs; the 2024 Home Improvement and Home Elevation Contractor Licensing Act (P.L.2023, c.237) is converting that registration to licensure.", verified: V },
   },
   "new-york": {
     electrician: { level: "local", body: "City or county (e.g. NYC Department of Buildings)", sourceUrl: "https://www.nyc.gov/site/buildings/industry/master-electricians-special-electricians.page", scope: "no statewide electrician license; NYC, Westchester, Suffolk, Nassau and many cities license locally", verified: V },
@@ -138,7 +138,7 @@ export const STATE_LICENSING: Record<string, StateLicensing> = {
   },
   "north-carolina": {
     electrician: { level: "state", body: "NC State Board of Examiners of Electrical Contractors", sourceUrl: "https://www.ncbeec.org/", scope: "statewide", verified: V },
-    plumber: { level: "state", body: "NC State Board of Examiners of Plumbing, Heating and Fire Sprinkler Contractors", sourceUrl: "https://www.nclicensing.org/", scope: "statewide", verified: V },
+    plumber: { level: "state", body: "NC State Board of Examiners of Plumbing, Heating and Fire Sprinkler Contractors", sourceUrl: "https://nclicensing.org/", scope: "statewide", verified: V },
   },
   ohio: {
     electrician: { level: "state-commercial-only", body: "Ohio Construction Industry Licensing Board (commercial); city or county for residential", sourceUrl: "https://com.ohio.gov/divisions-and-programs/industrial-compliance/boards/ohio-construction-industry-licensing-board", scope: "OCILB license covers commercial work; residential electrical licensing is municipal (many cities register or license contractors)", verified: V },
@@ -146,8 +146,8 @@ export const STATE_LICENSING: Record<string, StateLicensing> = {
     homeImprovement: { body: "No statewide registration; the Ohio Attorney General enforces the Home Construction Service Suppliers Act and the Consumer Sales Practices Act", sourceUrl: "https://www.ohioattorneygeneral.gov/Individuals-and-Families/Consumers/Consumer-Tips/Consumer-Tips-Home-Improvement", note: "Ohio has no statewide home-improvement contractor license or registration (many cities license locally). New-home construction contracts over $25,000 fall under the Home Construction Service Suppliers Act; remodeling and repair fall under the Consumer Sales Practices Act.", verified: V },
   },
   oregon: {
-    electrician: { level: "state", body: "Oregon Building Codes Division (license) and Construction Contractors Board (business)", sourceUrl: "https://www.oregon.gov/bcd/licensing/", scope: "statewide", verified: V },
-    plumber: { level: "state", body: "Oregon Building Codes Division (license) and Construction Contractors Board (business)", sourceUrl: "https://www.oregon.gov/bcd/licensing/", scope: "statewide", verified: V },
+    electrician: { level: "state", body: "Oregon Building Codes Division (license) and Construction Contractors Board (business)", sourceUrl: "https://www.oregon.gov/bcd/licensing/Pages/index.aspx", scope: "statewide", verified: V },
+    plumber: { level: "state", body: "Oregon Building Codes Division (license) and Construction Contractors Board (business)", sourceUrl: "https://www.oregon.gov/bcd/licensing/Pages/index.aspx", scope: "statewide", verified: V },
   },
   pennsylvania: {
     electrician: { level: "local", body: "City or county (e.g. Philadelphia L&I, Pittsburgh PLI)", sourceUrl: "https://www.attorneygeneral.gov/businesses-and-organizations/home-improvement-contractor-registration/", scope: "no statewide electrician license; licensing is municipal where it exists", verified: V },
@@ -167,16 +167,16 @@ export const STATE_LICENSING: Record<string, StateLicensing> = {
     plumber: { level: "state", body: "Texas State Board of Plumbing Examiners", sourceUrl: "https://tsbpe.texas.gov/", scope: "statewide", verified: V },
   },
   utah: {
-    electrician: { level: "state", body: "Utah Division of Professional Licensing (DOPL)", sourceUrl: "https://commerce.utah.gov/electrical/", scope: "statewide", verified: V },
-    plumber: { level: "state", body: "Utah Division of Professional Licensing (DOPL)", sourceUrl: "https://commerce.utah.gov/plumbing/", scope: "statewide", verified: V },
+    electrician: { level: "state", body: "Utah Division of Professional Licensing (DOPL)", sourceUrl: "https://commerce.utah.gov/dopl/electrical/", scope: "statewide", verified: V },
+    plumber: { level: "state", body: "Utah Division of Professional Licensing (DOPL)", sourceUrl: "https://commerce.utah.gov/dopl/plumbing/", scope: "statewide", verified: V },
   },
   virginia: {
     electrician: { level: "state", body: "Virginia DPOR, Board for Contractors", sourceUrl: "https://www.dpor.virginia.gov/boards/contractors", scope: "statewide; contractor license classes by job value", verified: V },
     plumber: { level: "state", body: "Virginia DPOR, Board for Contractors", sourceUrl: "https://www.dpor.virginia.gov/boards/contractors", scope: "statewide; contractor license classes by job value", verified: V },
   },
   washington: {
-    electrician: { level: "state", body: "Washington Department of Labor & Industries", sourceUrl: "https://lni.wa.gov/licensing-permits/electrical/", scope: "statewide", verified: V },
-    plumber: { level: "state", body: "Washington Department of Labor & Industries", sourceUrl: "https://lni.wa.gov/licensing-permits/plumbing/", scope: "statewide", verified: V },
+    electrician: { level: "state", body: "Washington Department of Labor & Industries", sourceUrl: "https://lni.wa.gov/licensing-permits/electrical/electrical-basics-for-home-business-owners", scope: "statewide", verified: V },
+    plumber: { level: "state", body: "Washington Department of Labor & Industries", sourceUrl: "https://lni.wa.gov/licensing-permits/plumbing/about-the-plumber-program", scope: "statewide", verified: V },
   },
   wisconsin: {
     electrician: { level: "state", body: "Wisconsin Department of Safety and Professional Services", sourceUrl: "https://dsps.wi.gov/", scope: "statewide", verified: V },
