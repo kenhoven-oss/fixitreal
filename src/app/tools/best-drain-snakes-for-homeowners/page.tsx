@@ -133,7 +133,7 @@ const pageDescription =
 // byline, and the Article JSON-LD all read from these two constants so they
 // can never drift apart again.
 const publishedAt = "2026-04-20";
-const updatedAt = "2026-10-30";
+const updatedAt = "2026-12-03";
 // Visible byline derives from the same constant as the metadata and JSON-LD.
 const updatedLabel = new Date(updatedAt).toLocaleDateString("en-US", {
   month: "long",
@@ -231,7 +231,7 @@ export default function BestDrainSnakesGuide() {
             </Link>
           </span>
           <span>Updated {updatedLabel}</span>
-          <span>6 min read</span>
+          <span>8 min read</span>
         </p>
 
         {/* Auto-renders the Amazon Associates sentence when the page
@@ -288,7 +288,7 @@ export default function BestDrainSnakesGuide() {
         )}
 
         <h2 className="mt-10 font-serif text-2xl text-navy-900">
-          Types of plumbing snakes (and which clog each one clears)
+          Types of drain snakes (plumbing snakes) and which clog each one clears
         </h2>
         <div className="mt-3 space-y-4 text-ink-700 leading-relaxed">
           <p>
@@ -307,6 +307,165 @@ export default function BestDrainSnakesGuide() {
             <strong className="text-navy-900">Sectional / sewer snake (professional):</strong>{" "}
             Heavy-duty cable in sections, driven by a dedicated motor. For main-line clogs — roots, grease buildup, serious blockages 50–150 feet from the cleanout. This is a plumber tool; homeowner rental is possible but awkward to operate solo.
           </p>
+        </div>
+
+        <h2 id="by-drain" className="mt-10 font-serif text-2xl text-navy-900">
+          Best drain snake by drain: kitchen sink, bathroom sink, shower, tub, toilet
+        </h2>
+        <div className="mt-3 space-y-4 text-ink-700 leading-relaxed">
+          <p>
+            The fixture tells you the tool. Each drain clogs in a predictable
+            place and with a predictable material, so the right snake is
+            usually obvious once you know where the blockage sits.
+          </p>
+        </div>
+
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-sm text-left text-ink-700">
+            <caption className="sr-only">Which drain snake to use for each household drain</caption>
+            <thead>
+              <tr className="border-b border-ink-300 text-xs uppercase tracking-wide text-ink-600">
+                <th scope="col" className="py-2 pr-4 font-semibold">Drain</th>
+                <th scope="col" className="py-2 pr-4 font-semibold">Try first</th>
+                <th scope="col" className="py-2 pr-4 font-semibold">If that fails</th>
+                <th scope="col" className="py-2 pr-4 font-semibold">Clog usually sits</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink-200">
+              <tr>
+                <th scope="row" className="py-2 pr-4 font-medium text-navy-900">Kitchen sink</th>
+                <td className="py-2 pr-4">25-ft hand auger through the trap arm</td>
+                <td className="py-2 pr-4">Plumber (grease farther down the branch)</td>
+                <td className="py-2 pr-4">5–15 ft past the P-trap</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-2 pr-4 font-medium text-navy-900">Bathroom sink</th>
+                <td className="py-2 pr-4">Pull the pop-up stopper, then a hair strip</td>
+                <td className="py-2 pr-4">25-ft hand auger</td>
+                <td className="py-2 pr-4">At the stopper, or in the P-trap</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-2 pr-4 font-medium text-navy-900">Shower</th>
+                <td className="py-2 pr-4">Hair strip through the grate</td>
+                <td className="py-2 pr-4">25-ft hand auger</td>
+                <td className="py-2 pr-4">First 6 in, or 1–2 ft down at the trap</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-2 pr-4 font-medium text-navy-900">Bathtub</th>
+                <td className="py-2 pr-4">Hair strip, then flat-tape tub snake via the overflow</td>
+                <td className="py-2 pr-4">Hand auger fed down the overflow</td>
+                <td className="py-2 pr-4">Stopper linkage or the low P-trap</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-2 pr-4 font-medium text-navy-900">Toilet</th>
+                <td className="py-2 pr-4">Flange plunger, then a toilet (closet) auger</td>
+                <td className="py-2 pr-4">Plumber — do not use a drum auger</td>
+                <td className="py-2 pr-4">In the bowl&apos;s own trap, within 3–6 ft</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-2 pr-4 font-medium text-navy-900">Laundry standpipe / floor drain</th>
+                <td className="py-2 pr-4">Powered drum auger with the right cutter</td>
+                <td className="py-2 pr-4">Plumber with a camera</td>
+                <td className="py-2 pr-4">20 ft or more, often lint and scale</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-6 space-y-6 text-ink-700 leading-relaxed">
+          <div>
+            <h3 className="font-semibold text-navy-900">Best drain snake for a kitchen sink</h3>
+            <p className="mt-2">
+              The <strong className="text-navy-900">25-ft hand-crank drum auger</strong>.
+              Kitchen clogs are grease and food that packed up past the
+              P-trap, usually 5–15 feet into the branch line, and that is the
+              range a ¼-inch cable in a drum is built for. Take the P-trap
+              off and feed the cable straight into the wall pipe instead of
+              down through the strainer — you get a straight shot, you keep the
+              mess in a bucket, and you can see what comes back out. If the
+              sink has a disposal, go in through the trap arm on the other
+              bowl rather than through the disposal body. A hair strip does
+              nothing against grease, and a powered auger is more torque than a
+              1½-inch kitchen line wants.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-navy-900">Best drain snake for a bathroom sink</h3>
+            <p className="mt-2">
+              Start with the <strong className="text-navy-900">hair strip</strong>,
+              but pull the pop-up stopper first. Loosen the nut on the pivot
+              rod behind the tailpiece, lift the stopper out, and most of the
+              time the clog — hair wrapped in soap scum — comes out with it.
+              Run the barbed strip down the open drain to catch the rest. If
+              the sink still drains slowly, the blockage is in or past the
+              P-trap and you step up to the 25-ft hand auger, again fed from
+              the wall side with the trap removed.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-navy-900">Best drain snake for a shower</h3>
+            <p className="mt-2">
+              A <strong className="text-navy-900">hair strip</strong> first,
+              because shower clogs are almost always hair caught in the first
+              six inches. Lift or unscrew the strainer grate and work the
+              strip around the full circumference of the drain, not just
+              straight down. If the strip comes up clean and the shower still
+              pools, the clog is sitting at the trap one to two feet down, and
+              a 25-ft hand auger goes in next. Showers have no overflow and no
+              stopper linkage, so a round cable feeds straight in without
+              catching — this is the easiest drain in the house to snake.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-navy-900">Best snake for a bathtub drain</h3>
+            <p className="mt-2">
+              This is where people get stuck, because a tub drain has a
+              trip-lever or pop-up linkage sitting right where the cable wants
+              to go. Try the hair strip through the drain opening first. If
+              that doesn&apos;t clear it, use the{" "}
+              <strong className="text-navy-900">flat-tape tub snake</strong>{" "}
+              or a hand auger — but feed it down the <em>overflow</em>, not the
+              drain. Remove the two screws on the overflow plate, pull the
+              plate and the linkage out, and the cable drops straight into the
+              trap. The flat tape is the better buy if your auger keeps
+              catching at the crossbars; otherwise the 25-ft auger via the
+              overflow works on nearly every tub.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-navy-900">Toilet: use a toilet auger, not a drain snake</h3>
+            <p className="mt-2">
+              None of the four picks on this page is the right tool for a
+              toilet. A drum auger&apos;s bare cable scratches the porcelain
+              and its ¼-inch wire can&apos;t push a solid obstruction through
+              the trap. Start with a flange plunger (the kind with a fold-out
+              lip). If that fails, a{" "}
+              <strong className="text-navy-900">toilet auger</strong> — also
+              called a closet auger — has a 3- to 6-foot cable inside a rigid
+              tube with a rubber or vinyl guard, built to reach through the
+              bowl&apos;s trap without marking it. If a toilet auger
+              doesn&apos;t clear it, or more than one fixture is backing up,
+              the problem is in the branch or main line and it&apos;s a
+              plumber call.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-navy-900">Laundry standpipe, floor drain, or anything farther than 25 feet</h3>
+            <p className="mt-2">
+              Lint and scale build up well past the reach of a hand auger, so
+              this is where the{" "}
+              <strong className="text-navy-900">powered drum auger</strong>{" "}
+              earns its place — with a cutter head sized to the pipe and the
+              drill on low speed. The moment the clog turns out to be in the
+              main sewer line (several fixtures backing up at once, sewage in
+              a floor drain), stop; that line needs a camera and a sewer
+              machine, and the{" "}
+              <a href="#when-not-to-diy" className="no-underline text-navy-700 hover:text-navy-900 border-b border-ink-300">
+                when-not-to-DIY section
+              </a>{" "}
+              below covers why.
+            </p>
+          </div>
         </div>
 
         <h2 className="mt-10 font-serif text-2xl text-navy-900">
@@ -388,7 +547,7 @@ export default function BestDrainSnakesGuide() {
           }
         />
 
-        <h2 className="mt-12 font-serif text-2xl text-navy-900">
+        <h2 id="when-not-to-diy" className="mt-12 font-serif text-2xl text-navy-900">
           When not to DIY
         </h2>
         <div className="mt-3 space-y-4 text-ink-700 leading-relaxed">
