@@ -14,6 +14,7 @@ import { loadArticlesByPillar } from "@/lib/articles-loader";
 import { kenHoven } from "@/content/authors/ken-hoven";
 import { PrintReadyFormsCTA } from "@/components/marketing/PrintReadyFormsCTA";
 import { QuoteRequestCTA } from "@/components/marketing/QuoteRequestCTA";
+import { heroProjects } from "@/content/hero-projects";
 
 export const metadata = buildMetadata({
   title: "Honest home repair advice and 2026 cost guides",
@@ -64,37 +65,12 @@ const featuredGuides = [
   },
 ];
 
-// Hero photo cards — Ken's own projects, each linking to its write-up.
-const heroProjects = [
-  {
-    href: "/advice/refinishing-oak-kitchen-cabinets",
-    src: "/images/hero/kens-oak-cabinets-primed.jpg",
-    alt: "Oak kitchen cabinet frames primed white with the openings masked in blue tape before spraying",
-    caption: "Oak cabinets, primed and masked",
-    detail: "40 hours of prep before the first coat",
-  },
-  {
-    href: "/advice/diy-subway-tile-backsplash-first-time",
-    src: "/images/hero/kens-tile-backsplash-first-rows.jpg",
-    alt: "First rows of 3x12 ceramic subway tile on a kitchen backsplash, held with horseshoe shims around a switch box",
-    caption: "My first tile backsplash",
-    detail: "About 30 sq ft, cut with a $39 saw",
-  },
-  {
-    href: "/advice/refinishing-oak-kitchen-cabinets",
-    src: "/images/projects/oak-cabinets/10-fuji-mini-mite-4-platinum-turbine.jpg",
-    alt: "Fuji Mini-Mite 4 Platinum HVLP turbine used to spray the cabinets",
-    caption: "The sprayer I bought and used",
-    detail: null,
-  },
-] as const;
-
 // Desktop collage positions (lg+). Below lg the first two cards sit in a
 // simple two-column grid and the third is hidden.
 const heroCardLayout = [
-  "lg:absolute lg:left-0 lg:top-0 lg:w-[290px] lg:-rotate-[1.5deg]",
-  "lg:absolute lg:left-[130px] lg:top-[360px] lg:w-[280px] lg:rotate-[1.5deg]",
-  "hidden lg:block lg:absolute lg:right-0 lg:top-6 lg:w-[160px] lg:rotate-2",
+  "-rotate-1 lg:absolute lg:left-0 lg:top-0 lg:w-[240px] lg:-rotate-[1.5deg] xl:w-[290px]",
+  "rotate-1 lg:absolute lg:left-[100px] lg:top-[310px] lg:w-[250px] lg:rotate-[1.5deg] xl:left-[130px] xl:top-[350px] xl:w-[280px]",
+  "hidden lg:block lg:absolute lg:left-[228px] lg:top-5 lg:w-[145px] lg:rotate-2 xl:left-[270px] xl:w-[165px]",
 ] as const;
 const heroCardAspect = [
   "aspect-square",
@@ -143,7 +119,7 @@ export default async function Home() {
            type always has a clean surface to sit on.
            ============================================================== */}
       <section className="relative overflow-hidden bg-ink-50">
-        <div className="relative z-10 mx-auto max-w-6xl px-6 py-16 md:py-24 grid gap-12 lg:gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="relative z-10 mx-auto max-w-6xl px-6 py-10 md:py-12 lg:py-14 grid gap-10 lg:gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-700">
               The homeowner decision engine
@@ -177,7 +153,7 @@ export default async function Home() {
                 repair in mind a direct path to the exact article without
                 scrolling past the hero. Kept subtle so the hero stays clean. */}
             <p className="mt-7 text-sm text-ink-700 max-w-2xl leading-relaxed">
-              <span className="text-xs font-semibold uppercase tracking-wider text-ink-500 mr-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-ink-600 mr-2">
                 Popular:
               </span>
               <Link
@@ -218,7 +194,16 @@ export default async function Home() {
             {/* Credibility meta: author + last-reviewed date + standards link.
                 Small type, kept compact so it reinforces E-E-A-T without
                 competing with the hero CTAs visually. */}
-            <p className="mt-6 text-xs text-ink-600 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="mt-7 flex items-center gap-3">
+              <Image
+                src={kenHoven.photo}
+                alt={`${kenHoven.name}, ${kenHoven.role} of FixItReal`}
+                width={44}
+                height={44}
+                sizes="44px"
+                className="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-ink-200"
+              />
+            <p className="text-sm text-ink-700 flex flex-wrap items-center gap-x-3 gap-y-1">
               <span>
                 Written and edited by{" "}
                 <Link
@@ -247,6 +232,7 @@ export default async function Home() {
                 Editorial standards
               </Link>
             </p>
+            </div>
           </div>
 
           {/* Real project photos from Ken's own kitchen — replaces the old
@@ -254,12 +240,15 @@ export default async function Home() {
               linking to its first-person write-up. Two cards side by side
               below lg; a three-card collage on desktop. */}
           <div className="lg:col-span-5">
-            <div className="grid grid-cols-2 gap-4 lg:relative lg:block lg:h-[650px]">
+            <h2 className="mb-5 text-sm font-semibold tracking-wide text-ink-600">
+              Real projects. Real costs. Firsthand experience.
+            </h2>
+            <div className="grid grid-cols-2 gap-4 lg:relative lg:block lg:h-[580px] xl:h-[640px]">
               {heroProjects.map((p, i) => (
                 <Link
-                  key={p.href + p.src}
+                  key={p.src}
                   href={p.href}
-                  className={`group block rounded-xl border border-ink-200 bg-white p-2 pb-0 no-underline shadow-lg shadow-navy-900/10 transition-transform hover:z-10 hover:-translate-y-1 ${heroCardLayout[i]}`}
+                  className={`group block rounded-xl border border-ink-200 bg-white p-2 pb-0 no-underline shadow-lg shadow-navy-900/10 transition-transform hover:z-10 hover:-translate-y-1 focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-700 ${heroCardLayout[i]}`}
                 >
                   <div className={`relative overflow-hidden rounded-md ${heroCardAspect[i]}`}>
                     <Image
@@ -282,9 +271,6 @@ export default async function Home() {
                 </Link>
               ))}
             </div>
-            <p className="mt-5 lg:mt-0 inline-flex items-center rounded-full bg-navy-900 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
-              Real projects · Ken&rsquo;s own kitchen
-            </p>
           </div>
         </div>
       </section>

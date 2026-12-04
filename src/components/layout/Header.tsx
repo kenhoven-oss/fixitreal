@@ -7,7 +7,7 @@ import { QuoteCtaLink } from "@/components/marketing/QuoteCtaLink";
 export function Header() {
   return (
     <header className="border-b border-ink-200 bg-white sticky top-0 z-40">
-      <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between gap-6">
+      <div className="mx-auto max-w-6xl px-6 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 lg:flex-nowrap">
         <Link
           href="/"
           className="flex items-center gap-3 shrink-0 no-underline"
@@ -28,12 +28,12 @@ export function Header() {
             alt={`${site.name} — honest home repair advice`}
             width={964}
             height={329}
-            sizes="(min-width: 768px) 235px, 165px"
+            sizes="(min-width: 1280px) 235px, (min-width: 768px) 188px, 165px"
             priority
-            className="h-14 w-auto md:h-20"
+            className="h-12 w-auto md:h-16 xl:h-20"
           />
         </Link>
-        <nav className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm font-semibold text-navy-900">
+        <nav aria-label="Main" className="relative flex w-full min-w-0 flex-nowrap items-center gap-x-5 overflow-x-auto whitespace-nowrap py-1.5 text-sm font-semibold text-navy-900 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:w-auto lg:gap-x-4 lg:overflow-visible lg:py-0 lg:text-[13px] xl:gap-x-5 xl:text-sm">
           {site.nav.map((item) => (
             <Link
               key={item.href}
@@ -46,7 +46,7 @@ export function Header() {
           {networxConfig.formEnabled && (
             <QuoteCtaLink
               placement="header"
-              className="rounded-md bg-amber-500 px-2.5 py-1 font-semibold text-navy-900 no-underline hover:bg-amber-400 transition-colors"
+              className="order-first lg:order-none rounded-md bg-amber-500 px-2.5 py-1 font-semibold text-navy-900 no-underline hover:bg-amber-400 transition-colors"
             >
               Get Quotes
             </QuoteCtaLink>
@@ -72,7 +72,7 @@ export function Header() {
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
-            <span className="sr-only md:not-sr-only">Search</span>
+            <span className="sr-only md:not-sr-only lg:sr-only xl:not-sr-only">Search</span>
           </Link>
         </nav>
       </div>
