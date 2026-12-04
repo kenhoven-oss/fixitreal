@@ -57,7 +57,7 @@ const products: RecommendedProduct[] = [
 ];
 
 const path = "/tools/best-gfci-outlets-for-homeowners";
-const pageTitle = "Best GFCI outlets for kitchens, bathrooms, and garages";
+const pageTitle = "Best GFCI outlets for bathrooms, kitchens, garages: 15A vs 20A";
 const pageDescription = "Self-testing 20A GFCI outlets are the right default. Which amperage you need, the weather-resistant version for outdoors, and when to get an electrician.";
 const publishedAt = "2026-09-12";
 const updatedAt = "2026-09-12";

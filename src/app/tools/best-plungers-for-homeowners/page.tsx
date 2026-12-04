@@ -89,7 +89,7 @@ const products: RecommendedProduct[] = [
 -------------------------------------------------------------------------- */
 
 const path = "/tools/best-plungers-for-homeowners";
-const pageTitle = "Best plungers for homeowners";
+const pageTitle = "Best plungers: flat cup vs flange vs accordion (which you need)";
 const pageDescription =
   "Flat cup vs flange vs accordion: which plunger fits which drain, why you want two, and when a clog has outgrown a plunger entirely. Homeowner picks, no hype.";
 
