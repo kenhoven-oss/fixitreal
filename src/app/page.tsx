@@ -64,6 +64,44 @@ const featuredGuides = [
   },
 ];
 
+// Hero photo cards — Ken's own projects, each linking to its write-up.
+const heroProjects = [
+  {
+    href: "/advice/refinishing-oak-kitchen-cabinets",
+    src: "/images/hero/kens-oak-cabinets-primed.jpg",
+    alt: "Oak kitchen cabinet frames primed white with the openings masked in blue tape before spraying",
+    caption: "Oak cabinets, primed and masked",
+    detail: "40 hours of prep before the first coat",
+  },
+  {
+    href: "/advice/diy-subway-tile-backsplash-first-time",
+    src: "/images/hero/kens-tile-backsplash-first-rows.jpg",
+    alt: "First rows of 3x12 ceramic subway tile on a kitchen backsplash, held with horseshoe shims around a switch box",
+    caption: "My first tile backsplash",
+    detail: "About 30 sq ft, cut with a $39 saw",
+  },
+  {
+    href: "/advice/refinishing-oak-kitchen-cabinets",
+    src: "/images/projects/oak-cabinets/10-fuji-mini-mite-4-platinum-turbine.jpg",
+    alt: "Fuji Mini-Mite 4 Platinum HVLP turbine used to spray the cabinets",
+    caption: "The sprayer I bought and used",
+    detail: null,
+  },
+] as const;
+
+// Desktop collage positions (lg+). Below lg the first two cards sit in a
+// simple two-column grid and the third is hidden.
+const heroCardLayout = [
+  "lg:absolute lg:left-0 lg:top-0 lg:w-[290px] lg:-rotate-[1.5deg]",
+  "lg:absolute lg:left-[130px] lg:top-[360px] lg:w-[280px] lg:rotate-[1.5deg]",
+  "hidden lg:block lg:absolute lg:right-0 lg:top-6 lg:w-[160px] lg:rotate-2",
+] as const;
+const heroCardAspect = [
+  "aspect-square",
+  "aspect-square lg:aspect-[5/4]",
+  "aspect-[4/3]",
+] as const;
+
 export default async function Home() {
   const [costs, advice, decisions] = await Promise.all([
     loadArticlesByPillar("costs"),
@@ -105,22 +143,8 @@ export default async function Home() {
            type always has a clean surface to sit on.
            ============================================================== */}
       <section className="relative overflow-hidden bg-ink-50">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/hero/home-interior.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover object-right opacity-75"
-          />
-          {/* Soft left-to-right wash: near-opaque cream on the left
-              keeps the headline on a clean surface, transparent on
-              the right so the plant + shadows read at full fidelity. */}
-          <div className="absolute inset-0 bg-gradient-to-r from-ink-50 via-ink-50/85 md:via-ink-50/70 to-ink-50/0" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 md:py-32 grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-9 lg:col-span-7">
+        <div className="relative z-10 mx-auto max-w-6xl px-6 py-16 md:py-24 grid gap-12 lg:gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-700">
               The homeowner decision engine
             </p>
@@ -222,6 +246,44 @@ export default async function Home() {
               >
                 Editorial standards
               </Link>
+            </p>
+          </div>
+
+          {/* Real project photos from Ken's own kitchen — replaces the old
+              stock interior background. Framed cards with captions, each
+              linking to its first-person write-up. Two cards side by side
+              below lg; a three-card collage on desktop. */}
+          <div className="lg:col-span-5">
+            <div className="grid grid-cols-2 gap-4 lg:relative lg:block lg:h-[650px]">
+              {heroProjects.map((p, i) => (
+                <Link
+                  key={p.href + p.src}
+                  href={p.href}
+                  className={`group block rounded-xl border border-ink-200 bg-white p-2 pb-0 no-underline shadow-lg shadow-navy-900/10 transition-transform hover:z-10 hover:-translate-y-1 ${heroCardLayout[i]}`}
+                >
+                  <div className={`relative overflow-hidden rounded-md ${heroCardAspect[i]}`}>
+                    <Image
+                      src={p.src}
+                      alt={p.alt}
+                      fill
+                      sizes="(min-width: 1024px) 290px, 45vw"
+                      priority={i === 0}
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="px-1 py-2.5 text-xs font-semibold leading-snug text-navy-900">
+                    {p.caption}
+                    {p.detail && (
+                      <span className="mt-0.5 block font-normal text-ink-600">
+                        {p.detail}
+                      </span>
+                    )}
+                  </p>
+                </Link>
+              ))}
+            </div>
+            <p className="mt-5 lg:mt-0 inline-flex items-center rounded-full bg-navy-900 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+              Real projects · Ken&rsquo;s own kitchen
             </p>
           </div>
         </div>
