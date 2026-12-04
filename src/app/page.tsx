@@ -138,12 +138,16 @@ export default async function Home() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/tools/diy-or-hire"
+                data-track="homepage_cta_click"
+                data-track-label="hero-diy-or-hire-verdict"
                 className="inline-flex items-center rounded-md bg-navy-900 px-6 py-3 text-sm font-semibold text-white visited:text-white no-underline hover:bg-navy-800 transition-colors"
               >
                 DIY or hire? Get the verdict
               </Link>
               <Link
                 href="/advice"
+                data-track="homepage_cta_click"
+                data-track-label="hero-browse-repair-guides"
                 className="inline-flex items-center rounded-md border border-ink-300 bg-white px-6 py-3 text-sm font-semibold text-navy-900 visited:text-navy-900 no-underline hover:border-navy-700 transition-colors"
               >
                 Browse repair guides
@@ -248,6 +252,8 @@ export default async function Home() {
                 <Link
                   key={p.src}
                   href={p.href}
+                  data-track="homepage_project_card_click"
+                  data-track-label={p.caption}
                   className={`group block rounded-xl border border-ink-200 bg-white p-2 pb-0 no-underline shadow-lg shadow-navy-900/10 transition-transform hover:z-10 hover:-translate-y-1 focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-700 ${heroCardLayout[i]}`}
                 >
                   <div className={`relative overflow-hidden rounded-md ${heroCardAspect[i]}`}>
