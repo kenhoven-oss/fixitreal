@@ -30,7 +30,7 @@ export function NetworxCallLine({ placement, tone = "light", className = "" }: N
   const body = dark ? "text-navy-100" : "text-ink-700";
   const small = dark ? "text-navy-200" : "text-ink-600";
   const link = dark
-    ? "font-bold text-amber-300 hover:text-amber-200 underline decoration-amber-500 whitespace-nowrap"
+    ? "font-bold !text-amber-300 hover:!text-amber-200 underline decoration-amber-500 whitespace-nowrap"
     : "font-bold text-navy-800 hover:text-navy-900 underline decoration-amber-500 whitespace-nowrap";
 
   return (

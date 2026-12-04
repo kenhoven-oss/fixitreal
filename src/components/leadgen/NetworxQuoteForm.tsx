@@ -126,6 +126,7 @@ export function NetworxQuoteForm({
         if (inserted) {
           frameObserver?.disconnect();
           frame = inserted;
+          if (!inserted.title) inserted.title = "Request contractor quotes form";
           inserted.addEventListener("load", onFrameLoad);
           send("quote_form_loaded");
         }
@@ -177,6 +178,7 @@ export function NetworxQuoteForm({
       id="nx_form"
       className={`h-[var(--nx-form-height)] w-full overflow-hidden rounded-lg border border-ink-200 bg-white max-[480px]:h-[480px] ${className}`}
       style={{ "--nx-form-height": `${height}px` } as CSSProperties}
+      role="region"
       aria-label="Request contractor quotes"
     />
   );

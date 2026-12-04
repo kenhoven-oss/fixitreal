@@ -31,7 +31,7 @@
   --color-ink-200: #e6e6e2;
   --color-ink-300: #d1d0ca;
   --color-ink-400: #a8a6a0;
-  --color-ink-500: #78766f;
+  --color-ink-500: #6e6c66; /* 4.7:1+ on every light surface (was #78766f, 4.35:1) */
   --color-ink-600: #595751;
   --color-ink-700: #424139;
   --color-ink-800: #2c2b26;
@@ -67,4 +67,13 @@ body {
     color: inherit;
     text-decoration: none;
   }
+}
+
+/* Muted grey text is tuned for light surfaces. Inside a navy panel it would
+   fall to ~3:1, so lift it to a light grey there. */
+.bg-navy-900 .text-ink-500,
+.bg-navy-800 .text-ink-500,
+.bg-navy-900 .text-ink-600,
+.bg-navy-800 .text-ink-600 {
+  color: var(--color-ink-300);
 }

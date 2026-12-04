@@ -88,7 +88,7 @@ export default function AboutPage() {
             <li>
               <strong className="text-navy-900">Transparent cost methodology.</strong>{" "}
               Every number we publish has a source and a date. See our{" "}
-              <Link href="/about/methodology" className="no-underline text-navy-700">
+              <Link href="/about/methodology" className="text-navy-700 underline decoration-amber-500 underline-offset-[3px]">
                 methodology page
               </Link>.
             </li>
