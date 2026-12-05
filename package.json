@@ -27,7 +27,8 @@
     "check-smoke-alarm-sale": "node scripts/build-smoke-alarm-sale.mjs --check",
     "check-networx-copy": "node scripts/check-networx-copy.mjs",
     "metro-primary-guide": "node --experimental-strip-types scripts/build-metro-primary-guide.mjs",
-    "check-metro-primary-guide": "node --experimental-strip-types scripts/build-metro-primary-guide.mjs --check"
+    "check-metro-primary-guide": "node --experimental-strip-types scripts/build-metro-primary-guide.mjs --check",
+    "check-licensing-urls": "node scripts/check-licensing-urls.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.5.1",
