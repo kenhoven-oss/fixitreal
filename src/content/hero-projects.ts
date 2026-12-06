@@ -37,7 +37,7 @@ export const heroProjects: readonly [HeroProject, HeroProject, HeroProject] = [
     detail: "About 30 sq ft, cut with a $39 saw",
   },
   {
-    href: "/advice/refinishing-oak-kitchen-cabinets#the-sprayer-fuji-mini-mite-4-platinum",
+    href: "/advice/fuji-mini-mite-4-platinum-review",
     src: "/images/hero/kens-fuji-mini-mite-4-sprayer.jpg",
     alt: "The blue Fuji Mini-Mite 4 Platinum HVLP turbine Ken bought to spray his kitchen cabinets",
     caption: "The sprayer I bought and used",
