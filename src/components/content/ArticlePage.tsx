@@ -20,6 +20,7 @@ import { KensTake } from "@/components/content/KensTake";
 import { ReportPhoto } from "@/components/content/ReportPhoto";
 import { ProjectPhoto } from "@/components/content/ProjectPhoto";
 import { ProjectVideo } from "@/components/content/ProjectVideo";
+import { YouTubeShort } from "@/components/content/YouTubeShort";
 import { FairPriceChecker } from "@/components/content/FairPriceChecker";
 import { DIYorHireVerdict } from "@/components/content/DIYorHireVerdict";
 import { ContractorRedFlagsBlock } from "@/components/content/ContractorRedFlagsBlock";
@@ -76,6 +77,7 @@ const mdxComponents = {
   ReportPhoto,
   ProjectPhoto,
   ProjectVideo,
+  YouTubeShort,
   FairPriceChecker,
   DIYorHireVerdict,
   ContractorRedFlagsBlock,
