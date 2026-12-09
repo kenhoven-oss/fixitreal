@@ -82,6 +82,7 @@ const AVOID_ADJACENT = new Set([
   "DewPointCalculator",
   "CondensationDecisionTree",
   "FurnaceColdAirDecisionTree",
+  "FrozenPipesDecisionTree",
   // An ad slot already inserted at a boundary. The ad planner never sees one
   // (it runs on the article as authored); this keeps the quote CTA, which is
   // planned on the ad-rewritten source, from stacking directly under an ad.
