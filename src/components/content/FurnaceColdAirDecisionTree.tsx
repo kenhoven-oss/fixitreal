@@ -182,7 +182,7 @@ const TREE: Record<string, TreeNode> = {
       "In cold, damp weather the outdoor unit also defrosts itself for a few minutes at a time. You may feel cooler air and see steam outside. Both are expected.",
       "Call a technician if the house cannot hold its set temperature, or if the outdoor unit stays coated in ice.",
     ],
-    links: [{ href: "/advice/heat-pump-vs-furnace", label: "Heat pump vs furnace" }],
+    links: [{ href: "/advice/heat-pump-blowing-cold-air", label: "Heat pump blowing cold air: what is normal" }],
   },
 };
 
