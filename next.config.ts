@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // The Dec 2026 content brief proposed this guide at a root-level URL.
+      // Articles live under /advice/, so the brief's path forwards there.
+      {
+        source: "/stop-window-condensation-winter",
+        destination: "/advice/stop-window-condensation-winter",
+        permanent: true,
+      },
       // ----------------------------------------------------------------------
       // Duplicate URL consolidation: 301 from the /tools/diy-or-hire/<job> tool
       // pages to the corresponding /diy-or-hire/<article> long-form articles.

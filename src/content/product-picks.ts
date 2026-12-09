@@ -276,6 +276,31 @@ export const PRODUCT_PICKS: Record<string, ProductPickBlock> = {
     guides: [GUIDES.caulk],
   },
 
+  "window-condensation-check": {
+    title: "Two readings and one fix",
+    picks: [
+      {
+        name: "Digital indoor hygrometer (thermometer and humidity)",
+        why: "Every fix in this guide starts from a humidity number, and you cannot tell 35% from 50% by feel. Put it in the room with the wet windows, away from the shower and the stove.",
+        href: amazonSearch("digital indoor hygrometer thermometer humidity monitor"),
+        label: "Shop hygrometers on Amazon",
+      },
+      {
+        name: "Infrared thermometer",
+        why: "The other half of the calculator: aim it at the lower corner of the glass to see how far below the dew point it actually gets on a cold night.",
+        href: amazonSearch("infrared thermometer gun for home drafts"),
+        label: "Shop infrared thermometers on Amazon",
+      },
+      {
+        name: "Window shrink-film insulation kit",
+        why: "Adds an insulating air layer, so the room-side glass stays warmer and above the dew point. It is the cheapest way to warm the glass on old single-pane or drafty windows.",
+        href: amazonSearch("window insulation shrink film kit indoor"),
+        label: "Shop window film kits on Amazon",
+      },
+    ],
+    guides: [GUIDES.moistureMeter],
+  },
+
   /* ---------------- Bathroom exhaust fans ---------------- */
   "bath-fan-replacement-parts": {
     title: "For a like-for-like fan swap",
