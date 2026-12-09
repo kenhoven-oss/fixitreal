@@ -37,6 +37,7 @@ import { DewPointCalculator } from "@/components/content/DewPointCalculator";
 import { CondensationDecisionTree } from "@/components/content/CondensationDecisionTree";
 import { FurnaceColdAirDecisionTree } from "@/components/content/FurnaceColdAirDecisionTree";
 import { FrozenPipesDecisionTree } from "@/components/content/FrozenPipesDecisionTree";
+import { ThermostatNoHeatDecisionTree } from "@/components/content/ThermostatNoHeatDecisionTree";
 import { WindowCondensationDiagram } from "@/components/content/WindowCondensationDiagram";
 import { jsonLdScript, articleSchema, howToSchema } from "@/lib/jsonld";
 import type { LoadedArticle } from "@/lib/articles-loader";
@@ -95,6 +96,7 @@ const mdxComponents = {
   SmokeAlarmSaleByState,
   DewPointCalculator,
   CondensationDecisionTree,
+  ThermostatNoHeatDecisionTree,
   FurnaceColdAirDecisionTree,
   FrozenPipesDecisionTree,
   WindowCondensationDiagram,
