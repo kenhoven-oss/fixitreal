@@ -35,6 +35,7 @@ import { ProductPicks } from "@/components/content/ProductPicks";
 import { SmokeAlarmSaleByState } from "@/components/content/SmokeAlarmSaleByState";
 import { DewPointCalculator } from "@/components/content/DewPointCalculator";
 import { CondensationDecisionTree } from "@/components/content/CondensationDecisionTree";
+import { FurnaceColdAirDecisionTree } from "@/components/content/FurnaceColdAirDecisionTree";
 import { WindowCondensationDiagram } from "@/components/content/WindowCondensationDiagram";
 import { jsonLdScript, articleSchema, howToSchema } from "@/lib/jsonld";
 import type { LoadedArticle } from "@/lib/articles-loader";
@@ -93,6 +94,7 @@ const mdxComponents = {
   SmokeAlarmSaleByState,
   DewPointCalculator,
   CondensationDecisionTree,
+  FurnaceColdAirDecisionTree,
   WindowCondensationDiagram,
   // Injected by insertArticleAdSlots() when advertising is enabled; renders
   // nothing otherwise. Not for hand-placement in article source.
