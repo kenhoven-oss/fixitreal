@@ -276,6 +276,24 @@ export const PRODUCT_PICKS: Record<string, ProductPickBlock> = {
     guides: [GUIDES.caulk],
   },
 
+  "ice-dam-leak-response": {
+    title: "What to have on hand for an ice dam",
+    picks: [
+      {
+        name: "Telescoping roof snow rake",
+        why: "Pulls snow off the lower few feet of the roof while you stand on the ground, which takes away the meltwater that feeds the dam. A rake with wheels or rollers is gentler on shingles. Aluminum conducts electricity: keep it well clear of power lines.",
+        href: amazonSearch("telescoping roof snow rake with wheels"),
+        label: "Shop roof rakes on Amazon",
+      },
+      {
+        name: "Calcium chloride ice melt (not rock salt)",
+        why: "Packed into a nylon stocking and laid across the dam, it melts a drainage channel. Check the bag says calcium chloride: rock salt (sodium chloride) can damage the roof and the plants below.",
+        href: amazonSearch("calcium chloride ice melt pellets"),
+        label: "Shop calcium chloride on Amazon",
+      },
+    ],
+    guides: [GUIDES.shopVac],
+  },
   "window-condensation-check": {
     title: "Two readings and one fix",
     picks: [
