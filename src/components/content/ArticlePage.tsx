@@ -40,6 +40,7 @@ import { FrozenPipesDecisionTree } from "@/components/content/FrozenPipesDecisio
 import { ThermostatNoHeatDecisionTree } from "@/components/content/ThermostatNoHeatDecisionTree";
 import { HeatPumpColdAirDecisionTree } from "@/components/content/HeatPumpColdAirDecisionTree";
 import { BathFanDripDecisionTree } from "@/components/content/BathFanDripDecisionTree";
+import { IceDamDecisionTree } from "@/components/content/IceDamDecisionTree";
 import { WindowCondensationDiagram } from "@/components/content/WindowCondensationDiagram";
 import { jsonLdScript, articleSchema, howToSchema } from "@/lib/jsonld";
 import type { LoadedArticle } from "@/lib/articles-loader";
@@ -103,6 +104,7 @@ const mdxComponents = {
   FrozenPipesDecisionTree,
   HeatPumpColdAirDecisionTree,
   BathFanDripDecisionTree,
+  IceDamDecisionTree,
   WindowCondensationDiagram,
   // Injected by insertArticleAdSlots() when advertising is enabled; renders
   // nothing otherwise. Not for hand-placement in article source.
