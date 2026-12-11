@@ -11,13 +11,19 @@ type InlineQuoteSectionProps = {
 };
 
 /**
- * Networx quote form embedded directly on a high-intent article, below the
- * content. Used only on big-ticket "hire a pro" pages (frontmatter
- * `inlineQuoteForm: true`): the replacement cost pages, and since 2026-11-20
- * the three "how long does it last" advice pages (water heater, AC, furnace)
- * that lead into those replacements, and since 2026-11-28 seven water-damage,
- * HVAC-repair and storm-tree pages chosen from the Networx demand file. Started 2026-11-11 as a placement test
- * against the standard link-to-/get-quotes CTA box.
+ * Networx quote form embedded directly on a high-intent article. Used only on
+ * "hire a pro" pages (frontmatter `inlineQuoteForm: true`): the replacement
+ * cost pages, and since 2026-11-20 the three "how long does it last" advice
+ * pages (water heater, AC, furnace) that lead into those replacements, since
+ * 2026-11-28 seven water-damage, HVAC-repair and storm-tree pages chosen from
+ * the Networx demand file, and since 2026-12-11 six more hiring pages
+ * (plumber, drywall, leak detection, permit, outlet). Started 2026-11-11 as a
+ * placement test against the standard link-to-/get-quotes CTA box.
+ *
+ * Placement: since 2026-12-11 ArticlePage puts it in the body at a section
+ * boundary around the middle of the article (insertInlineQuoteFormTag), or
+ * straight after the body when no boundary qualifies. It used to sit below
+ * Sources and the FAQ, where about 4% of readers ever saw it.
  *
  * Compliance notes (Networx MSA + Exhibit A, signed 2026-11-09):
  * - TcpaConsent renders the full consent disclosure immediately below the
