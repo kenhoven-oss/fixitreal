@@ -317,3 +317,41 @@ export function insertQuoteCtaTag(src: string): { source: string; inserted: bool
   lines.splice(p.line, 0, "", "<QuoteRequestCTA />", "");
   return { source: lines.join("\n"), inserted: true };
 }
+
+/** Share of the article that should sit above the inline quote form. */
+const INLINE_FORM_TARGET = 0.4;
+
+/**
+ * Inject a single `<InlineQuoteSection />` (the embedded Networx form) at a
+ * section boundary around the middle of the article, for pages with
+ * `inlineQuoteForm: true`. Until 2026-12-11 the form sat at the very end,
+ * below Sources and the FAQ, and only about 4% of readers of the top form
+ * page ever scrolled to it.
+ *
+ * Uses the same boundary rules as advertising (never inside a list, table or
+ * component, never next to a safety, calculator, verdict or decision-tree
+ * block, never under an urgent heading), so the form only ever lands between
+ * two finished sections. It takes the first boundary at or past
+ * INLINE_FORM_TARGET of the article's words, so the reader has the answer
+ * (lifespan, cost, what to check) before the form; when no boundary is that
+ * deep, the deepest eligible one. Runs on the ad-rewritten source, so it
+ * never stacks directly under an ad. Returns the source untouched when no
+ * boundary qualifies; the caller then keeps the end-of-article form.
+ */
+export function insertInlineQuoteFormTag(src: string): { source: string; inserted: boolean } {
+  const { placements, totalWords } = planArticleAdPlacements(src, { maxPlacements: 1 });
+  const first = placements[0];
+  if (!first) return { source: src, inserted: false };
+  // Re-plan with a second slot so the depth target and tail rule are shared
+  // with the ad planner instead of duplicated here.
+  const deep = planArticleAdPlacements(src, {
+    maxPlacements: 2,
+    minGapWords: 0,
+    secondSlotTarget: INLINE_FORM_TARGET,
+  }).placements[1];
+  const target = totalWords * INLINE_FORM_TARGET;
+  const p = first.wordsBefore >= target || !deep ? first : deep;
+  const lines = src.split(/\r?\n/);
+  lines.splice(p.line, 0, "", "<InlineQuoteSection />", "");
+  return { source: lines.join("\n"), inserted: true };
+}

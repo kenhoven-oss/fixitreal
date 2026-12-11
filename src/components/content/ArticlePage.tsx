@@ -54,10 +54,13 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { networxConfig } from "@/lib/networx";
 import { QuoteRequestCTA } from "@/components/marketing/QuoteRequestCTA";
 import { InlineQuoteSection } from "@/components/leadgen/InlineQuoteSection";
-import { QuoteJumpLink } from "@/components/marketing/QuoteJumpLink";
 import { adsConfig } from "@/lib/ads";
 import { adPolicyForPillar } from "@/lib/ad-policy";
-import { insertArticleAdSlots, insertQuoteCtaTag } from "@/lib/ad-placement";
+import {
+  insertArticleAdSlots,
+  insertInlineQuoteFormTag,
+  insertQuoteCtaTag,
+} from "@/lib/ad-placement";
 
 type ArticlePageProps = {
   article: LoadedArticle;
@@ -180,12 +183,22 @@ export async function ArticlePage({ article }: ArticlePageProps) {
   const adSource = adsConfig.adsEnabled
     ? insertArticleAdSlots(content, adPolicyForPillar(pillar)).source
     : content;
+  // Pages with `inlineQuoteForm: true` carry the Networx form itself in the
+  // body, at a safe section boundary around the middle of the article
+  // (Ken, 2026-12-11: at the end, below Sources and the FAQ, almost nobody
+  // reached it). That form is the page's one ask, so the early CTA box,
+  // which sends readers away to /get-quotes, is left out there.
+  const inlineForm =
+    frontmatter.inlineQuoteForm && networxConfig.formEnabled
+      ? insertInlineQuoteFormTag(adSource)
+      : { source: adSource, inserted: false };
   // Quote CTA sits at an early safe section boundary (Ken, 2026-11-11:
   // visible top-to-middle of the page); falls back to end-of-article below
   // when no boundary qualifies.
-  const quoteCta = networxConfig.formEnabled
-    ? insertQuoteCtaTag(adSource)
-    : { source: adSource, inserted: false };
+  const quoteCta =
+    networxConfig.formEnabled && !inlineForm.inserted
+      ? insertQuoteCtaTag(inlineForm.source)
+      : { source: inlineForm.source, inserted: false };
 
   /**
    * The injected <QuoteRequestCTA /> carries no props of its own (the tag is
@@ -198,6 +211,12 @@ export async function ArticlePage({ article }: ArticlePageProps) {
   const articleMdxComponents = {
     ...mdxComponents,
     QuoteRequestCTA: () => <QuoteRequestCTA placement={`article-${pillar}`} />,
+    // Written into the MDX by insertInlineQuoteFormTag. Same analytics
+    // placement name as the old end-of-page form, so funnel numbers compare
+    // across the move.
+    InlineQuoteSection: () => (
+      <InlineQuoteSection placement={`${pillar}-${frontmatter.slug}`} className="mb-12" />
+    ),
   };
   const bodySource = quoteCta.source;
 
@@ -388,8 +407,10 @@ export async function ArticlePage({ article }: ArticlePageProps) {
           </Prose>
         </div>
 
-        {frontmatter.inlineQuoteForm && networxConfig.formEnabled && (
-          <QuoteJumpLink placement={`${pillar}-jump`} />
+        {/* Fallback when no section boundary in the body qualifies: the form
+            goes straight after the article, above Sources and the FAQ. */}
+        {frontmatter.inlineQuoteForm && !inlineForm.inserted && (
+          <InlineQuoteSection placement={`${pillar}-${frontmatter.slug}`} />
         )}
 
         {frontmatter.citations.length > 0 && (
@@ -414,10 +435,6 @@ export async function ArticlePage({ article }: ArticlePageProps) {
 
         {frontmatter.faq && frontmatter.faq.length > 0 && (
           <FaqBlock items={frontmatter.faq} />
-        )}
-
-        {frontmatter.inlineQuoteForm && (
-          <InlineQuoteSection placement={`${pillar}-${frontmatter.slug}`} />
         )}
 
         <div className="mt-12">
