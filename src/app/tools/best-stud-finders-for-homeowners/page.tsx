@@ -243,7 +243,7 @@ export default function BestStudFindersPage() {
             </li>
             <li>
               →{" "}
-              <Link href="/costs/drywall-repair" className="no-underline text-navy-700 hover:text-navy-900">
+              <Link href="/costs/drywall-patch-cost" className="no-underline text-navy-700 hover:text-navy-900">
                 Drywall repair cost
               </Link>
             </li>

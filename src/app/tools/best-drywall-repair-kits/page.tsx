@@ -239,7 +239,7 @@ export default function BestDrywallRepairKitsPage() {
           <ul className="mt-4 space-y-2 text-ink-700">
             <li>
               →{" "}
-              <Link href="/costs/drywall-repair" className="no-underline text-navy-700 hover:text-navy-900">
+              <Link href="/costs/drywall-patch-cost" className="no-underline text-navy-700 hover:text-navy-900">
                 Drywall repair cost: what a pro charges
               </Link>
             </li>
