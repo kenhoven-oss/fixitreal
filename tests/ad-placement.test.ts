@@ -14,7 +14,12 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { insertArticleAdSlots, insertQuoteCtaTag, planArticleAdPlacements } from "../src/lib/ad-placement.ts";
+import {
+  insertArticleAdSlots,
+  insertInlineQuoteFormTag,
+  insertQuoteCtaTag,
+  planArticleAdPlacements,
+} from "../src/lib/ad-placement.ts";
 
 const words = (n: number, w = "lorem") => Array.from({ length: n }, () => w).join(" ");
 
@@ -232,4 +237,68 @@ test("quote CTA never stacks under an ad slot: it moves to the next boundary", (
   });
   // The ad slots themselves did not move.
   assert.equal(r.source.replace(/\n\n<QuoteRequestCTA \/>\n/, ""), withAds);
+});
+
+test("inline quote form lands around the middle, not after the intro", () => {
+  const src = article([
+    { heading: "One", body: words(300) },
+    { heading: "Two", body: words(300) },
+    { heading: "Three", body: words(300) },
+    { heading: "Four", body: words(300) },
+  ]);
+  // 1,450 words: the first boundary at or past 40% (580) is "Three" (850 above it).
+  const r = insertInlineQuoteFormTag(src);
+  assert.ok(r.inserted);
+  assert.match(r.source, /\n\n<InlineQuoteSection \/>\n\n## Three\n/);
+  assert.equal(r.source.match(/<InlineQuoteSection \/>/g)?.length, 1);
+  assert.equal(r.source.replace(/\n\n<InlineQuoteSection \/>\n/, ""), src);
+});
+
+test("inline quote form keeps clear of safety blocks and ad slots", () => {
+  const src = article([
+    { heading: "One", body: words(300) },
+    { heading: "Two", body: words(300) + "\n\n<SafetyWarning>\nShut the water off.\n</SafetyWarning>" },
+    { heading: "Three", body: words(300) },
+    { heading: "Four", body: words(300) },
+  ]);
+  const withAds = insertArticleAdSlots(src, { maxPlacements: 2 }).source;
+  for (const s of [src, withAds]) {
+    const r = insertInlineQuoteFormTag(s);
+    assert.ok(r.inserted);
+    const lines = r.source.split("\n").filter((l) => l.trim() !== "");
+    const i = lines.indexOf("<InlineQuoteSection />");
+    assert.ok(!/^<(\/?SafetyWarning|AdSlot)/.test(lines[i - 1]), `form under ${lines[i - 1]}`);
+    assert.ok(!/^<(SafetyWarning|AdSlot)/.test(lines[i + 1]), `form above ${lines[i + 1]}`);
+    assert.match(lines[i + 1], /^## /);
+  }
+});
+
+test("inline quote form is not inserted when no boundary qualifies", () => {
+  const src = article([{ heading: "Only", body: words(100) }], words(100));
+  const r = insertInlineQuoteFormTag(src);
+  assert.equal(r.inserted, false);
+  assert.equal(r.source, src);
+});
+
+test("every inlineQuoteForm article gets the form once, above an H2", () => {
+  const root = path.join(process.cwd(), "src/content/articles");
+  let pages = 0;
+  let placed = 0;
+  for (const pillar of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    for (const file of readdirSync(path.join(root, pillar.name))) {
+      if (!file.endsWith(".mdx")) continue;
+      const { data, content } = matter(readFileSync(path.join(root, pillar.name, file), "utf8"));
+      if (data.inlineQuoteForm !== true) continue;
+      pages++;
+      const r = insertInlineQuoteFormTag(content);
+      if (!r.inserted) continue;
+      placed++;
+      const lines = r.source.split("\n");
+      const at = lines.flatMap((l, i) => (l === "<InlineQuoteSection />" ? [i] : []));
+      assert.equal(at.length, 1, `${pillar.name}/${file}: form ${at.length} times`);
+      assert.match(lines[at[0] + 2], /^## /, `${pillar.name}/${file}: form not above an H2`);
+    }
+  }
+  assert.ok(pages >= 31, `expected at least 31 inline-form pages, saw ${pages}`);
+  assert.equal(placed, pages, `only ${placed}/${pages} inline-form pages got a mid-article form`);
 });
