@@ -134,17 +134,17 @@ export function buildLocalCostModel(
 
   // Indexed metro pages: keep "modeled" (the price range is modeled, and the
   // snippet must not imply otherwise) but lead with what makes the page worth
-  // indexing — permit rules checked with the local authority. Longest
+  // indexing — permit rules checked against official local sources. Longest
   // variant that fits in META_DESCRIPTION_MAX wins.
   const verifiedCandidates = isServiceCall
     ? [
-        `${place.label} ${guide.longName}: modeled range ${usdRange(baseRange)} for the trip plus first hour, then ${usdRange(hourlyRange)}/hr. Plus ${place.name} permit rules checked with the local authority.`,
-        `${place.label} ${guide.longName}: modeled ${usdRange(baseRange)} trip + first hour, then ${usdRange(hourlyRange)}/hr. ${place.name} permit rules checked with the local authority.`,
+        `${place.label} ${guide.longName}: modeled range ${usdRange(baseRange)} for the trip plus first hour, then ${usdRange(hourlyRange)}/hr. Plus ${place.name} permit rules checked against official local sources.`,
+        `${place.label} ${guide.longName}: modeled ${usdRange(baseRange)} trip + first hour, then ${usdRange(hourlyRange)}/hr. ${place.name} permit rules checked against official local sources.`,
         `${place.label} ${guide.longName}: modeled ${usdRange(baseRange)} trip + first hour, then ${usdRange(hourlyRange)}/hr. Local permit rules checked at the source.`,
       ]
     : [
-        `${place.label} ${guide.longName}: modeled range ${usdRange(baseRange)} installed, parts and labor. Plus ${place.name} permit rules checked with the local authority.`,
-        `${place.label} ${guide.longName}: modeled ${usdRange(baseRange)} installed. ${place.name} permit rules checked with the local authority.`,
+        `${place.label} ${guide.longName}: modeled range ${usdRange(baseRange)} installed, parts and labor. Plus ${place.name} permit rules checked against official local sources.`,
+        `${place.label} ${guide.longName}: modeled ${usdRange(baseRange)} installed. ${place.name} permit rules checked against official local sources.`,
         `${place.label} ${guide.longName}: modeled ${usdRange(baseRange)} installed. Local permit rules checked at the source.`,
       ];
   const metaDescription = place.verifiedLocalPermits
