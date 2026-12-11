@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
-import { jsonLdScript, itemListSchema, articleSchema, breadcrumbSchema, faqSchema } from "@/lib/jsonld";
+import { jsonLdScript, itemListSchema, articleSchema, faqSchema } from "@/lib/jsonld";
 import { kenHoven } from "@/content/authors/ken-hoven";
 import { RecommendedProductsSection } from "@/components/tools/RecommendedProductsSection";
 import { BuyingGuideSections } from "@/components/tools/BuyingGuideSections";
@@ -73,7 +73,7 @@ const products: RecommendedProduct[] = [
 
 const path = "/tools/best-automatic-water-shutoff-valves";
 const pageTitle = "Best automatic water shut-off valves 2026: what works";
-const pageDescription = "A smart shutoff closes the main when it detects a burst pipe — even when nobody's home. Which systems work, what they cost, and the insurance discount most people miss.";
+const pageDescription = "A smart shutoff closes the main when it detects a burst pipe, even when nobody's home. Which systems work, what they cost, and the insurance discount most miss.";
 const publishedAt = "2026-09-12";
 const updatedAt = "2026-09-12";
 
@@ -124,7 +124,7 @@ export default function BestAutomaticShutoffPage() {
             <li>→ <Link href="/advice/how-to-keep-pipes-from-freezing" className="no-underline text-navy-700 hover:text-navy-900">How to keep pipes from freezing</Link></li>
           </ul>
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript([breadcrumbSchema(breadcrumbItems), articleSchema({ headline: pageTitle, description: pageDescription, url: path, datePublished: publishedAt, dateModified: updatedAt, authorUrl: kenHoven.url, authorName: kenHoven.name, articleSection: "Buying guide",   image: "/opengraph-image", }), faqSchema(faqs), itemListSchema({ name: pageTitle, description: pageDescription, url: path, items: products.map((p) => ({ name: p.name, url: `${path}#${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` })) })])} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript([articleSchema({ headline: pageTitle, description: pageDescription, url: path, datePublished: publishedAt, dateModified: updatedAt, authorUrl: kenHoven.url, authorName: kenHoven.name, articleSection: "Buying guide",   image: "/opengraph-image", }), faqSchema(faqs), itemListSchema({ name: pageTitle, description: pageDescription, url: path, items: products.map((p) => ({ name: p.name, url: `${path}#${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` })) })])} />
       </Section>
     </>
   );

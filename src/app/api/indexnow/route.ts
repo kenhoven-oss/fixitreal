@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
-import { env } from "@/lib/env";
 import { submitToIndexNow } from "@/lib/indexnow";
-import { loadAllArticles } from "@/lib/articles-loader";
-import { getRenderedJobSlugs } from "@/content/jobs";
+import sitemap from "@/app/sitemap";
 
 /**
  * IndexNow trigger — manual or via Vercel Cron.
@@ -44,55 +42,25 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-  // Gather every indexable URL from existing data sources.
-  const articles = await loadAllArticles();
-  const articleUrls = articles.map((a) => `${env.siteUrl}${a.path}`);
+  // Submit only URLs that are in the sitemap (so never a noindexed state,
+  // non-primary metro or short glossary page) AND whose lastmod falls in the
+  // last few days. IndexNow's guidance is to submit changed URLs only; the
+  // old version re-sent ~630 noindexed URLs every day. sitemap.ts keeps
+  // lastmod honest, so "changed recently" here means the content changed.
+  const RECENT_DAYS = 3;
+  const cutoff = Date.now() - RECENT_DAYS * 24 * 60 * 60 * 1000;
+  const entries = await sitemap();
+  const allUrls = entries
+    .filter((e) => {
+      if (!e.lastModified) return false;
+      const t = new Date(e.lastModified).getTime();
+      return Number.isFinite(t) && t >= cutoff;
+    })
+    .map((e) => e.url);
 
-  const jobUrls = getRenderedJobSlugs().map(
-    (slug) => `${env.siteUrl}/tools/diy-or-hire/${slug}`
-  );
-
-  // High-priority static pages most likely to benefit from fast re-indexing.
-  const staticUrls = [
-    "/",
-    "/diy-or-hire",
-    "/costs",
-    "/advice",
-    "/home-inspection-repairs",
-    "/senior-home-safety",
-    "/emergency-repairs",
-    "/what-is-this",
-    "/contractor-red-flags",
-    "/tools",
-    "/resources/sample-home-inspection-report",
-  ].map((p) => `${env.siteUrl}${p}`);
-
-  // Programmatic state-cost pages: STATES × STATE_COST_GUIDES.
-  const { getAllStateCostParams } = await import("@/content/state-cost-data");
-  const stateCostUrls = getAllStateCostParams().map(
-    ({ slug, state }) => `${env.siteUrl}/costs/${slug}/${state}`
-  );
-
-  // Programmatic metro-cost pages: CITIES × STATE_COST_GUIDES.
-  const { getAllCityCostParams } = await import("@/content/city-cost-data");
-  const metroCostUrls = getAllCityCostParams().map(
-    ({ slug, city }) => `${env.siteUrl}/costs/${slug}/metro/${city}`
-  );
-
-  // Glossary pages.
-  const { getAllGlossarySlugs } = await import("@/content/glossary");
-  const glossaryUrls = getAllGlossarySlugs().map(
-    (slug) => `${env.siteUrl}/glossary/${slug}`
-  );
-
-  const allUrls = [
-    ...staticUrls,
-    ...articleUrls,
-    ...jobUrls,
-    ...stateCostUrls,
-    ...metroCostUrls,
-    ...glossaryUrls,
-  ];
+  if (allUrls.length === 0) {
+    return NextResponse.json({ submitted: 0, batches: [] });
+  }
 
   // IndexNow accepts up to 10,000 URLs per request. We chunk at 1,000 to
   // be friendly and let us see per-batch status.

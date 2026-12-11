@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
-import { jsonLdScript, itemListSchema, articleSchema, breadcrumbSchema, faqSchema } from "@/lib/jsonld";
+import { jsonLdScript, itemListSchema, articleSchema, faqSchema } from "@/lib/jsonld";
 import { kenHoven } from "@/content/authors/ken-hoven";
 import { RecommendedProductsSection } from "@/components/tools/RecommendedProductsSection";
 import { BuyingGuideSections } from "@/components/tools/BuyingGuideSections";
@@ -58,7 +58,7 @@ const products: RecommendedProduct[] = [
 
 const path = "/tools/best-home-water-pressure-gauges";
 const pageTitle = "Best home water pressure gauges";
-const pageDescription = "A $12 gauge tells you whether your water pressure is causing your plumbing problems. Anything above 80 PSI damages fixtures. Here's what to buy and what to do with the reading.";
+const pageDescription = "A $12 gauge tells you whether water pressure is causing your plumbing problems. Over 80 PSI damages fixtures. What to buy and what to do with the reading.";
 const publishedAt = "2026-09-11";
 const updatedAt = "2026-09-11";
 
@@ -108,7 +108,7 @@ export default function BestWaterPressureGaugesPage() {
             <li>→ <Link href="/costs/plumber-service-call" className="no-underline text-navy-700 hover:text-navy-900">Plumber service call cost</Link></li>
           </ul>
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript([breadcrumbSchema(breadcrumbItems), articleSchema({ headline: pageTitle, description: pageDescription, url: path, datePublished: publishedAt, dateModified: updatedAt, authorUrl: kenHoven.url, authorName: kenHoven.name, articleSection: "Buying guide",   image: "/opengraph-image", }), faqSchema(faqs), itemListSchema({ name: pageTitle, description: pageDescription, url: path, items: products.map((p) => ({ name: p.name, url: `${path}#${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` })) })])} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript([articleSchema({ headline: pageTitle, description: pageDescription, url: path, datePublished: publishedAt, dateModified: updatedAt, authorUrl: kenHoven.url, authorName: kenHoven.name, articleSection: "Buying guide",   image: "/opengraph-image", }), faqSchema(faqs), itemListSchema({ name: pageTitle, description: pageDescription, url: path, items: products.map((p) => ({ name: p.name, url: `${path}#${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` })) })])} />
       </Section>
     </>
   );

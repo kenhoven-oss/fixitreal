@@ -5,7 +5,6 @@ import { NewsletterBlock } from "@/components/marketing/NewsletterBlock";
 import { buildMetadata } from "@/lib/metadata";
 import {
   jsonLdScript,
-  breadcrumbSchema,
   webApplicationSchema,
   faqSchema,
 } from "@/lib/jsonld";
@@ -131,7 +130,6 @@ export default function HomeCleaningCostCalculatorPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript([
-          breadcrumbSchema(breadcrumbs),
           webApplicationSchema({
             name: "Home Cleaning Cost Calculator",
             description:

@@ -41,6 +41,26 @@ const featuredDecisionSlugs = [
   "garage-door-opener",  // YMYL safety guidance (torsion springs)
 ] as const;
 
+/**
+ * Cost guides and advice articles featured on the homepage. Chosen by what
+ * earns search traffic (Dec 2026 Search Console review), not by publish
+ * date, so the homepage passes internal-link weight to the pages that rank.
+ * Missing slugs are dropped; if fewer than three resolve, the newest
+ * articles fill the gap.
+ */
+const featuredCostSlugs = [
+  "water-heater-replacement",
+  "garbage-disposal-replacement",
+  "smoke-detector-replacement",
+  "drywall-patch-cost",
+] as const;
+const featuredAdviceSlugs = [
+  "garbage-disposal-leaking",
+  "how-often-to-replace-smoke-detectors",
+  "tankless-vs-tank-water-heater",
+  "water-leak-detection",
+] as const;
+
 // Curated set of buying guides shown on the homepage.
 const featuredGuides = [
   {
@@ -85,8 +105,18 @@ export default async function Home() {
     loadArticlesByPillar("diy-or-hire"),
   ]);
 
-  const featuredCosts = costs.slice(0, 3);
-  const featuredAdvice = advice.slice(0, 3);
+  const pickFeatured = <T extends { frontmatter: { slug: string } }>(
+    pool: T[],
+    slugs: readonly string[]
+  ): T[] => {
+    const bySlug = new Map(pool.map((a) => [a.frontmatter.slug, a]));
+    const picked = slugs
+      .map((slug) => bySlug.get(slug))
+      .filter((a): a is T => a !== undefined);
+    return picked.length >= 3 ? picked : pool.slice(0, 3);
+  };
+  const featuredCosts = pickFeatured(costs, featuredCostSlugs);
+  const featuredAdvice = pickFeatured(advice, featuredAdviceSlugs);
 
   // Resolve curated slugs to loaded articles, preserving our manual order and
   // dropping any slug that no longer has a matching MDX file.

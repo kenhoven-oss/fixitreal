@@ -23,6 +23,7 @@ import {
 import {
   CITIES,
   METRO_COST_UPDATED,
+  METRO_COST_PUBLISHED,
   getAllCityCostParams,
   getCityBySlug,
   getLocalDetail,
@@ -59,16 +60,17 @@ export async function generateMetadata({ params }: { params: Params }) {
     tier: cityData.tier,
     notes: notesForTrade(cityData.notes, tradeForGuide(slug)),
     subdivision: "neighborhood",
+    verifiedLocalPermits: Boolean(getLocalDetail(city)?.byGuide[slug]),
   });
 
   return buildMetadata({
     title: capitalize(
       `${guide.shortName} cost in ${cityData.name}, ${cityData.stateAbbr}`
     ),
-    description: `${model.metaDescription} Reviewed ${REVIEWED_LABEL}.`,
+    description: model.metaDescription,
     path: `/costs/${slug}/metro/${city}`,
     type: "article",
-    publishedAt: METRO_COST_UPDATED,
+    publishedAt: METRO_COST_PUBLISHED,
     updatedAt: METRO_COST_UPDATED,
     authorName: kenHoven.name,
     section: "Metro Cost Guide",
@@ -449,7 +451,7 @@ export default async function MetroCostPage({ params }: { params: Params }) {
             headline: pageTitle,
             description: model.metaDescription,
             url: path,
-            datePublished: METRO_COST_UPDATED,
+            datePublished: METRO_COST_PUBLISHED,
             dateModified: METRO_COST_UPDATED,
             authorUrl: kenHoven.url,
             authorName: kenHoven.name,

@@ -5,7 +5,6 @@ import { buildMetadata } from "@/lib/metadata";
 import {
   jsonLdScript,
   articleSchema,
-  breadcrumbSchema,
   faqSchema,
 } from "@/lib/jsonld";
 import { kenHoven } from "@/content/authors/ken-hoven";
@@ -647,7 +646,6 @@ export default function BestDrainSnakesGuide() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLdScript([
-            breadcrumbSchema(breadcrumbItems),
             articleSchema({
               headline: pageTitle,
               description: pageDescription,

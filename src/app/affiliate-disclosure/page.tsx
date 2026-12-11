@@ -13,7 +13,7 @@ const quoteFormLive = networxConfig.formEnabled;
 export const metadata = buildMetadata({
   title: "Affiliate disclosure",
   description:
-    "How FixItReal makes money today (Amazon affiliate links, a sister site), what we're evaluating (display ads, contractor referrals), and what we will never accept.",
+    "How FixItReal makes money (Amazon affiliate links, a sister site), what we're evaluating (display ads, contractor referrals), and what we will never accept.",
   path: "/affiliate-disclosure",
 });
 

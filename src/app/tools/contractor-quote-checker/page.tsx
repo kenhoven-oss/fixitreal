@@ -5,7 +5,6 @@ import { NewsletterBlock } from "@/components/marketing/NewsletterBlock";
 import { buildMetadata } from "@/lib/metadata";
 import {
   jsonLdScript,
-  breadcrumbSchema,
   webApplicationSchema,
   faqSchema,
   howToSchema,
@@ -198,7 +197,6 @@ export default function ContractorQuoteCheckerPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript([
-          breadcrumbSchema(breadcrumbs),
           webApplicationSchema({
             name: "Contractor Quote Checker",
             description:

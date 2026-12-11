@@ -6,7 +6,6 @@ import {
   jsonLdScript,
   itemListSchema,
   articleSchema,
-  breadcrumbSchema,
   faqSchema,
 } from "@/lib/jsonld";
 import { kenHoven } from "@/content/authors/ken-hoven";
@@ -352,7 +351,6 @@ export default function BestShopVacsGuide() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLdScript([
-            breadcrumbSchema(breadcrumbItems),
             articleSchema({
               headline: pageTitle,
               description: pageDescription,

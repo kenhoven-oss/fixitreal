@@ -5,7 +5,6 @@ import { buildMetadata } from "@/lib/metadata";
 import {
   jsonLdScript,
   articleSchema,
-  breadcrumbSchema,
   faqSchema,
 } from "@/lib/jsonld";
 import { ReportPhoto, type ReportPhotoData } from "@/components/content/ReportPhoto";
@@ -788,14 +787,6 @@ export default function SampleHomeInspectionReportPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript([
-          breadcrumbSchema([
-            { name: "Home", href: "/" },
-            { name: "Resources", href: "/resources/sample-home-inspection-report" },
-            {
-              name: "Sample inspection report",
-              href: "/resources/sample-home-inspection-report",
-            },
-          ]),
           articleSchema({
             headline:
               "Sample home inspection report, annotated line by line",

@@ -16,7 +16,7 @@ import { QuoteRequestCTA } from "@/components/marketing/QuoteRequestCTA";
 export const metadata = buildMetadata({
   title: "Senior Home Safety — practical aging-in-place modifications",
   description:
-    "Practical, contractor-aware home modifications that may reduce fall risk and make a home easier to navigate as parents age — without overpromising or selling fear.",
+    "Practical home modifications that may reduce fall risk and make a home easier to navigate as parents age — without overpromising or selling fear.",
   path: "/senior-home-safety",
 });
 

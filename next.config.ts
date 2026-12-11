@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
         destination: "/advice/stop-window-condensation-winter",
         permanent: true,
       },
+      // Dec 2026 SEO audit: /costs/drywall-repair duplicated the drywall patch
+      // cost guide (same price-by-hole-size table, conflicting numbers). Google
+      // already ranked the patch page for "drywall repair cost", so the repair
+      // page's unique sections were merged into it and the URL forwards there.
+      {
+        source: "/costs/drywall-repair",
+        destination: "/costs/drywall-patch-cost",
+        permanent: true,
+      },
       // ----------------------------------------------------------------------
       // Duplicate URL consolidation: 301 from the /tools/diy-or-hire/<job> tool
       // pages to the corresponding /diy-or-hire/<article> long-form articles.

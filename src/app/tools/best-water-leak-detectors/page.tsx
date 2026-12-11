@@ -6,7 +6,6 @@ import {
   jsonLdScript,
   itemListSchema,
   articleSchema,
-  breadcrumbSchema,
   faqSchema,
 } from "@/lib/jsonld";
 import { kenHoven } from "@/content/authors/ken-hoven";
@@ -129,7 +128,7 @@ const products: RecommendedProduct[] = [
 -------------------------------------------------------------------------- */
 
 const path = "/tools/best-water-leak-detectors";
-const pageTitle = "Best water leak sensors 2026: which type to put where";
+const pageTitle = "Best water leak detectors 2026: which sensor to put where";
 const pageDescription =
   "The best water leak sensor for each spot: water heater, washer, sinks and basement. Siren pucks, Wi-Fi kits, smart-home sensors and automatic shutoffs compared.";
 
@@ -714,7 +713,6 @@ export default function BestWaterLeakDetectorsPage() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLdScript([
-            breadcrumbSchema(breadcrumbItems),
             articleSchema({
               headline: pageTitle,
               description: pageDescription,

@@ -54,7 +54,16 @@ export type LocalCostPlace = {
   notes: string;
   /** "city" for state pages, "neighborhood" for metro pages. */
   subdivision: "city" | "neighborhood";
+  /**
+   * True when this page carries permit rules verified against the local
+   * permitting authority for this guide (the reason the page is indexed).
+   * The meta description then says so instead of only "modeled".
+   */
+  verifiedLocalPermits?: boolean;
 };
+
+/** Search engines truncate meta descriptions past roughly 160 characters. */
+export const META_DESCRIPTION_MAX = 160;
 
 export type LocalCostRow = { job: string; time?: string; total: string };
 
@@ -119,9 +128,29 @@ export function buildLocalCostModel(
     ? `${place.label} ${guide.longName} pricing typically runs ${usdRange(baseRange)} for the trip plus the first hour of work, then ${usdRange(hourlyRange)}/hour after that. Local licensing and permit notes below, plus how we arrived at the range.`
     : `A ${guide.longName} in ${place.label} typically runs ${usdRange(baseRange)} installed — equipment and labor together, with no separate trip fee on a planned job. Local licensing and permit notes below, plus how we arrived at the range.`;
 
-  const metaDescription = isServiceCall
+  const modeledDescription = isServiceCall
     ? `${place.label} ${guide.longName}: ${usdRange(baseRange)} for the trip plus the first hour, then ${usdRange(hourlyRange)}/hour. Modeled from the national range with local licensing notes.`
     : `${place.label} ${guide.longName}: ${usdRange(baseRange)} installed, parts and labor. Modeled from the national range with local licensing and permit notes.`;
+
+  // Indexed metro pages: keep "modeled" (the price range is modeled, and the
+  // snippet must not imply otherwise) but lead with what makes the page worth
+  // indexing — permit rules checked with the local authority. Longest
+  // variant that fits in META_DESCRIPTION_MAX wins.
+  const verifiedCandidates = isServiceCall
+    ? [
+        `${place.label} ${guide.longName}: modeled range ${usdRange(baseRange)} for the trip plus first hour, then ${usdRange(hourlyRange)}/hr. Plus ${place.name} permit rules checked with the local authority.`,
+        `${place.label} ${guide.longName}: modeled ${usdRange(baseRange)} trip + first hour, then ${usdRange(hourlyRange)}/hr. ${place.name} permit rules checked with the local authority.`,
+        `${place.label} ${guide.longName}: modeled ${usdRange(baseRange)} trip + first hour, then ${usdRange(hourlyRange)}/hr. Local permit rules checked at the source.`,
+      ]
+    : [
+        `${place.label} ${guide.longName}: modeled range ${usdRange(baseRange)} installed, parts and labor. Plus ${place.name} permit rules checked with the local authority.`,
+        `${place.label} ${guide.longName}: modeled ${usdRange(baseRange)} installed. ${place.name} permit rules checked with the local authority.`,
+        `${place.label} ${guide.longName}: modeled ${usdRange(baseRange)} installed. Local permit rules checked at the source.`,
+      ];
+  const metaDescription = place.verifiedLocalPermits
+    ? (verifiedCandidates.find((d) => d.length <= META_DESCRIPTION_MAX) ??
+      verifiedCandidates[verifiedCandidates.length - 1])
+    : modeledDescription;
 
   /**
    * Job-totals table.
