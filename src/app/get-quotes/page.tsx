@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
-import { jsonLdScript, breadcrumbSchema } from "@/lib/jsonld";
 import { networxConfig, quotePageVisible } from "@/lib/networx";
 import { NetworxQuoteForm } from "@/components/leadgen/NetworxQuoteForm";
 import { TcpaConsent } from "@/components/leadgen/TcpaConsent";
@@ -34,15 +33,6 @@ export default function GetQuotesPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScript(
-          breadcrumbSchema([
-            { name: "Home", href: "/" },
-            { name: "Request quotes", href: "/get-quotes" },
-          ])
-        )}
-      />
       <Section padding="md" size="lg">
         <Breadcrumb
           items={[

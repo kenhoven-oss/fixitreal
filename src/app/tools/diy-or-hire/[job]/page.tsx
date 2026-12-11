@@ -11,7 +11,6 @@ import { buildMetadata } from "@/lib/metadata";
 import {
   jsonLdScript,
   articleSchema,
-  breadcrumbSchema,
 } from "@/lib/jsonld";
 import { getJob, getRenderedJobSlugs } from "@/content/jobs";
 import { kenHoven } from "@/content/authors/ken-hoven";
@@ -227,12 +226,6 @@ export default async function JobResultPage({ params }: { params: Params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript([
-          breadcrumbSchema([
-            { name: "Home", href: "/" },
-            { name: "Tools", href: "/tools" },
-            { name: "DIY or Hire", href: "/tools/diy-or-hire" },
-            { name: j.shortTitle, href: path },
-          ]),
           articleSchema({
             headline: j.longTitle,
             description: j.reasoning,

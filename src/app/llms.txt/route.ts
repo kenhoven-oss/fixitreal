@@ -55,7 +55,7 @@ export async function GET() {
   sections.push("## Key pages");
   sections.push("");
   sections.push(`- [DIY or Hire hub](${base}/diy-or-hire): verdicts on doing a repair yourself vs hiring`);
-  sections.push(`- [Cost guides hub](${base}/costs): what repairs cost in 2026, incl. state and metro pages`);
+  sections.push(`- [Cost guides hub](${base}/costs): what repairs cost in 2026, incl. metro pages with verified local permit details`);
   sections.push(`- [Contractor red flags](${base}/contractor-red-flags): how to spot a bad quote`);
   sections.push(`- [Emergency repairs](${base}/emergency-repairs): what to do in the first 10 minutes`);
   sections.push(`- [Glossary](${base}/glossary): homeowner definitions of trade terms`);

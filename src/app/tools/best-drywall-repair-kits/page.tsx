@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
-import { jsonLdScript, itemListSchema, articleSchema, breadcrumbSchema, faqSchema } from "@/lib/jsonld";
+import { jsonLdScript, itemListSchema, articleSchema, faqSchema } from "@/lib/jsonld";
 import { kenHoven } from "@/content/authors/ken-hoven";
 import { RecommendedProductsSection } from "@/components/tools/RecommendedProductsSection";
 import { BuyingGuideSections } from "@/components/tools/BuyingGuideSections";
@@ -82,7 +82,7 @@ const products: RecommendedProduct[] = [
 const path = "/tools/best-drywall-repair-kits";
 const pageTitle = "Best drywall repair kits";
 const pageDescription =
-  "The right drywall repair depends on hole size. Small holes need a $4 tube of spackling. Medium holes need a mesh patch. Here are the right tools for each scenario.";
+  "The right drywall repair depends on hole size. Small holes need a $4 tube of spackling; medium holes need a mesh patch. The right tools for each job.";
 const publishedAt = "2026-09-11";
 const updatedAt = "2026-09-11";
 
@@ -239,7 +239,7 @@ export default function BestDrywallRepairKitsPage() {
           <ul className="mt-4 space-y-2 text-ink-700">
             <li>
               →{" "}
-              <Link href="/costs/drywall-repair" className="no-underline text-navy-700 hover:text-navy-900">
+              <Link href="/costs/drywall-patch-cost" className="no-underline text-navy-700 hover:text-navy-900">
                 Drywall repair cost: what a pro charges
               </Link>
             </li>
@@ -267,7 +267,6 @@ export default function BestDrywallRepairKitsPage() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLdScript([
-            breadcrumbSchema(breadcrumbItems),
             articleSchema({
               headline: pageTitle,
               description: pageDescription,

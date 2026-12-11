@@ -18,7 +18,7 @@ import { QuoteRequestCTA } from "@/components/marketing/QuoteRequestCTA";
 export const metadata = buildMetadata({
   title: "Home Inspection Repairs — Sellers' Must-Fix vs Negotiable",
   description:
-    "Honest, lender-aware guidance on inspection-report repairs: which fixes sellers must complete, which to push back on, and when a repair credit beats a contractor visit.",
+    "Lender-aware guidance on inspection-report repairs: which fixes sellers must complete, which to push back on, and when a repair credit beats a contractor visit.",
   path: "/home-inspection-repairs",
 });
 

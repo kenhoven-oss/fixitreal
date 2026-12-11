@@ -97,6 +97,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/reports/2026-state-repair-cost-index" className="no-underline text-ink-700 hover:text-navy-900">
+                  State repair cost index
+                </Link>
+              </li>
+              <li>
                 <Link href="/resources/sample-home-inspection-report" className="no-underline text-ink-700 hover:text-navy-900">
                   Sample inspection report
                 </Link>

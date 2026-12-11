@@ -5,7 +5,6 @@ import { PrintReadyFormsCTA } from "@/components/marketing/PrintReadyFormsCTA";
 import { buildMetadata } from "@/lib/metadata";
 import {
   jsonLdScript,
-  breadcrumbSchema,
   webApplicationSchema,
   faqSchema,
   howToSchema,
@@ -15,7 +14,7 @@ import { HomeRenovationCostEstimatorCalculator } from "./Calculator";
 export const metadata = buildMetadata({
   title: "Home Renovation Cost Estimator — 2026 Project Cost",
   description:
-    "Free home renovation cost estimator for homeowners. Pick project, finish level, square footage, region — get the cost range a contractor should bid. 2026 benchmarks.",
+    "Free home renovation cost estimator. Pick project, finish level, square footage and region to get the range a contractor should bid. 2026 benchmarks.",
   path: "/tools/home-renovation-cost-estimator",
 });
 
@@ -236,7 +235,6 @@ export default function HomeRenovationCostEstimatorPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript([
-          breadcrumbSchema(breadcrumbs),
           webApplicationSchema({
             name: "Home Renovation Cost Estimator",
             description:

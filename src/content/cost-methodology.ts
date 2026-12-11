@@ -85,9 +85,9 @@ export const COST_METHODOLOGY: Record<string, CostMethodologyEntry> = {
       "Primer + paint to match: $30–$80 per gallon.",
     ],
     laborFactors: [
-      "Handyman hourly rate: $60–$120 most US metros.",
+      "Handyman hourly rate: $60–$125 most US metros.",
       "Drywall finisher hourly rate: $50–$95 (often as a sub of the handyman or via direct hire).",
-      "Service-call minimum: $100–$200 (handyman), $150–$300 (drywall specialist).",
+      "Service-call minimum: $80–$200 (handyman), $150–$300 (drywall specialist).",
       "Small holes (under 3 inches): 15–30 min finish + 2-day cure cycle for full setup.",
       "Doorknob to 12 inches: 30–60 min finish over 2–3 visits.",
       "Large patch (12 inches to 4x4 ft): 1–3 hours over 3 visits for full cure cycles.",

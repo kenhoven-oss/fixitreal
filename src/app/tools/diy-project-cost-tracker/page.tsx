@@ -5,7 +5,6 @@ import { PrintReadyFormsCTA } from "@/components/marketing/PrintReadyFormsCTA";
 import { buildMetadata } from "@/lib/metadata";
 import {
   jsonLdScript,
-  breadcrumbSchema,
   webApplicationSchema,
   faqSchema,
   howToSchema,
@@ -226,7 +225,6 @@ export default function DiyProjectCostTrackerPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript([
-          breadcrumbSchema(breadcrumbs),
           webApplicationSchema({
             name: "DIY Project Cost Tracker",
             description:

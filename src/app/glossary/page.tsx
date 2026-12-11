@@ -8,7 +8,7 @@ import { glossary } from "@/content/glossary";
 export const metadata = buildMetadata({
   title: "Home repair glossary — what every homeowner term actually means",
   description:
-    "Plain-English definitions of the home-repair terms homeowners run into during inspections, contractor quotes, and DIY projects — what they mean and why they matter.",
+    "Plain-English definitions of the home-repair terms you meet in inspections, contractor quotes and DIY projects — what they mean and why they matter.",
   path: "/glossary",
 });
 

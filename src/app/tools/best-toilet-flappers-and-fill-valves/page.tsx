@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
-import { jsonLdScript, itemListSchema, articleSchema, breadcrumbSchema, faqSchema } from "@/lib/jsonld";
+import { jsonLdScript, itemListSchema, articleSchema, faqSchema } from "@/lib/jsonld";
 import { kenHoven } from "@/content/authors/ken-hoven";
 import { RecommendedProductsSection } from "@/components/tools/RecommendedProductsSection";
 import { BuyingGuideSections } from "@/components/tools/BuyingGuideSections";
@@ -274,7 +274,6 @@ export default function BestToiletFlappersPage() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLdScript([
-            breadcrumbSchema(breadcrumbItems),
             articleSchema({
               headline: pageTitle,
               description: pageDescription,

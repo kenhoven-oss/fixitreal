@@ -31,7 +31,15 @@ import { STATE_COST_GUIDES, TIER_MULTIPLIERS, adjustRange } from "@/content/stat
  * drift apart the way they previously did (metadata said June, JSON-LD
  * said May).
  */
-export const METRO_COST_UPDATED = "2026-09-13";
+/** When the metro cost pages first went live. */
+export const METRO_COST_PUBLISHED = "2026-09-13";
+/**
+ * Last substantive content change on the metro pages: the verified local
+ * permit research (research/local/*.json, verifiedOn 2026-10-31) that the
+ * indexable pages carry. Update when the metro template copy or the local
+ * data changes; never set it to a deploy date.
+ */
+export const METRO_COST_UPDATED = "2026-10-31";
 
 export type CityCostData = {
   /** URL slug — lowercase, hyphenated, includes state abbr for disambiguation. */

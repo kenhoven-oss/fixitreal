@@ -8,7 +8,6 @@ import { jobs } from "@/content/jobs";
 import {
   jsonLdScript,
   webApplicationSchema,
-  breadcrumbSchema,
   collectionPageSchema,
 } from "@/lib/jsonld";
 import { QuoteRequestCTA } from "@/components/marketing/QuoteRequestCTA";
@@ -272,10 +271,6 @@ export default async function ToolsHub() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript([
-          breadcrumbSchema([
-            { name: "Home", href: "/" },
-            { name: "Tools", href: "/tools" },
-          ]),
           collectionPageSchema({
             name: "FixItReal tools",
             description:
