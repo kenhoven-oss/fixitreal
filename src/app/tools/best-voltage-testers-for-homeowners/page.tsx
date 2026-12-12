@@ -40,7 +40,7 @@ const products: RecommendedProduct[] = [
     typicalUse: "Every single time you open a switch, outlet, or fixture box.",
     skillLevel: "Beginner — but verify the tester on a known-live source before trusting a quiet reading.",
     riskLevel: "Tool itself is low risk; the work it enables is electrical — treat all wiring as live until proven dead.",
-    verdict: "The first tool every homeowner should own. Cheap, idiot-proof, and lifesaving.",
+    verdict: "The first tool every homeowner should own. Cheap, simple, and lifesaving when you check it on a live outlet first.",
     // Klein NCVT3P (B08DQMX7YF). Replaces the previous NCVT5KIT link, which
     // Amazon retired and which had been serving a 404 to every reader.
     // Verified resolving 2026-07-26; adjustable sensitivity, 12–1000 V AC,
@@ -114,7 +114,7 @@ const pageDescription =
 // byline, and the Article JSON-LD all read from these two constants so they
 // can never drift apart again.
 const publishedAt = "2026-04-20";
-const updatedAt = "2026-05-16";
+const updatedAt = "2026-12-11";
 
 export const metadata = buildMetadata({
   title: pageTitle,
@@ -145,7 +145,7 @@ const faqs = [
   {
     question: "Can I test the main electrical panel myself?",
     answer:
-      "You can open the cover to look, but working on the bus, the lugs, or anything upstream of the main breaker is not homeowner territory. Those parts stay energized even with the main off, and arc-flash injuries in service panels are severe.",
+      "You can open the hinged door to look at the breakers, but do not remove the inner metal cover, and working on the bus, the lugs, or anything upstream of the main breaker is not homeowner territory. Those parts stay energized even with the main off, and arc-flash injuries in service panels are severe.",
   },
   {
     question: "What's the difference between a tester and a multimeter?",
@@ -190,7 +190,7 @@ export default function BestVoltageTestersGuide() {
               {kenHoven.name}
             </Link>
           </span>
-          <span>Updated May 16, 2026</span>
+          <span>Updated December 11, 2026</span>
           <span>7 min read</span>
         </p>
 
@@ -285,8 +285,7 @@ export default function BestVoltageTestersGuide() {
               These tools tell you about electricity; they do not protect you
               from it. For service panel work, sub-panels, service-entrance
               wiring, knob-and-tube, aluminum branch circuits, or anything
-              behind a sealed wall, hire a licensed electrician. Inadequately
-              tested wiring is a leading residential fire and shock cause.
+              behind a sealed wall, hire a licensed electrician.
             </>
           }
         />

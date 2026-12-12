@@ -97,7 +97,7 @@ const pageDescription =
 // byline, the Article JSON-LD and the sitemap all read from these two
 // constants so they can never drift apart.
 const publishedAt = "2026-05-16";
-const updatedAt = "2026-05-16";
+const updatedAt = "2026-12-11";
 
 export const metadata = buildMetadata({
   title: pageTitle,
@@ -119,17 +119,17 @@ const faqs = [
   {
     question: "Where should CO detectors go?",
     answer:
-      "Required: outside every sleeping area (hallway), at least one per level. Recommended additions: within 10 feet of any gas appliance, garage entry door, fuel-burning fireplace, and (in finished basements) near the furnace room door. Avoid placement directly above a gas range or directly next to a furnace, as those locations cause nuisance trips at normal cooking/startup ppm levels.",
+      "Required: outside every sleeping area (hallway), at least one per level. Recommended additions: 5–20 feet from a furnace, water heater or fireplace, near the garage entry door, and (in finished basements) near the furnace room door. Avoid placement directly above a gas range or directly next to a furnace, as those locations cause nuisance trips at normal cooking/startup ppm levels.",
   },
   {
     question: "Why does my CO detector beep occasionally without an alarm?",
     answer:
-      "A single chirp every 30–60 seconds usually means low battery (in battery units) or end-of-life (in plug-in or sealed units approaching the 7–10 year sensor expiry). A pattern of 4 beeps then pause means active CO alarm — evacuate, ventilate, and don't return until the level reads zero. A pattern of 5 beeps then pause typically means sensor failure or end-of-life; replace the unit.",
+      "A single chirp every 30–60 seconds usually means low battery (in battery units) or end-of-life (in plug-in or sealed units approaching the 7–10 year sensor expiry). A pattern of 4 beeps then pause means active CO alarm — get everyone outside into fresh air, call 911 from outside, and don't go back in until responders say it is safe. A pattern of 5 beeps then pause typically means sensor failure or end-of-life; replace the unit.",
   },
   {
     question: "What CO level is dangerous?",
     answer:
-      "OSHA caps workplace exposure at 50 ppm averaged over 8 hours. EPA recommends indoor levels stay under 9 ppm averaged over 8 hours. UL 2034 alarms trigger at 70 ppm sustained for 1-4 hours, 150 ppm for 10-50 minutes, or 400 ppm immediately. Below 70 ppm, standard alarms stay silent — which is why low-level monitors exist for homes where chronic low-grade exposure is a concern.",
+      "OSHA caps workplace exposure at 50 ppm averaged over 8 hours. EPA's outdoor air standard is 9 ppm averaged over 8 hours; no indoor standard has been agreed. UL 2034 alarms trigger at 70 ppm sustained for 1-4 hours, 150 ppm for 10-50 minutes, or 400 ppm within 4-15 minutes. Below 70 ppm, standard alarms stay silent — which is why low-level monitors exist for homes where chronic low-grade exposure is a concern.",
   },
   {
     question: "Are smart CO detectors worth it?",
@@ -165,16 +165,16 @@ export default function BestCarbonMonoxideDetectorsPage() {
               {kenHoven.name}
             </Link>
           </span>
-          <span>Updated May 16, 2026</span>
+          <span>Updated December 11, 2026</span>
           <span>5 min read</span>
         </p>
 
 
         <div className="mt-6 space-y-4 text-ink-800 leading-relaxed">
           <p>
-            Carbon monoxide kills around 400 Americans a year and sends 50,000
-            to emergency rooms. A $25 detector eliminates almost all of that
-            risk. The decision isn&apos;t whether to install one — it&apos;s
+            Carbon monoxide kills more than 400 Americans a year and sends more
+            than 100,000 to emergency departments. A $25 detector is the
+            cheapest protection against it. The decision isn&apos;t whether to install one — it&apos;s
             which type and where.
           </p>
           <p>
@@ -239,8 +239,7 @@ export default function BestCarbonMonoxideDetectorsPage() {
             "Anyone with an aging furnace, generator, or fuel-burning fireplace and chronic headache/fatigue concerns.",
           ]}
           whoShouldSkip={[
-            "All-electric homes with no garage, no fireplace, and no fuel-burning equipment — code may not require detection.",
-            "Renters in buildings with already-installed CO detection — that's the building's compliance burden.",
+            "Renters whose building already has working, in-date CO alarms — check the date on the back before you rely on them.",
             "Anyone treating a low-level monitor as a replacement for a UL 2034 alarm. They're a supplement, not a substitute.",
           ]}
           commonMistakes={[
@@ -270,13 +269,14 @@ export default function BestCarbonMonoxideDetectorsPage() {
             UL 2034 — the standard every code-required residential CO alarm
             meets — was designed to prevent acute poisoning. It triggers at
             70 ppm sustained for 1–4 hours, 150 ppm for 10–50 minutes, or
-            400 ppm immediately. Below those thresholds, the alarm stays
+            400 ppm within 4–15 minutes. Below those thresholds, the alarm stays
             silent.
           </p>
           <p>
-            EPA recommends indoor levels stay under 9 ppm over an 8-hour
-            average. OSHA workplace limit is 50 ppm over 8 hours. There&apos;s
-            a wide gap between &ldquo;EPA-healthy&rdquo; (under 9 ppm) and
+            EPA&apos;s outdoor air standard is 9 ppm averaged over 8 hours; no
+            indoor standard has been agreed. OSHA workplace limit is 50 ppm
+            over 8 hours. There&apos;s a wide gap between the outdoor air
+            standard (9 ppm) and
             &ldquo;UL-alarm-triggers&rdquo; (70 ppm sustained). Chronic
             exposure in that range causes headaches, fatigue, cognitive
             symptoms, and worsens cardiovascular conditions — without ever
@@ -303,8 +303,9 @@ export default function BestCarbonMonoxideDetectorsPage() {
           <ul className="list-disc pl-6 space-y-2">
             <li>
               <strong>An alarm sounds with no obvious cause.</strong>{" "}
-              Evacuate, ventilate, then call your gas utility&apos;s 24-hour
-              line. They&apos;ll come for free to check appliances.
+              Get everyone outside and call 911 from outside. Once responders
+              have cleared the house, call your gas utility&apos;s 24-hour line
+              to have the appliances checked.
             </li>
             <li>
               <strong>Headaches or fatigue that improve when you leave
