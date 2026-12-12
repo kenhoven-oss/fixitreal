@@ -239,7 +239,6 @@ export default function BestCarbonMonoxideDetectorsPage() {
             "Anyone with an aging furnace, generator, or fuel-burning fireplace and chronic headache/fatigue concerns.",
           ]}
           whoShouldSkip={[
-            "All-electric homes with no garage, no fireplace, and no fuel-burning equipment — code may not require detection, but CPSC recommends CO alarms on every level of the home, and you need one if you ever run a portable generator.",
             "Renters whose building already has working, in-date CO alarms — check the date on the back before you rely on them.",
             "Anyone treating a low-level monitor as a replacement for a UL 2034 alarm. They're a supplement, not a substitute.",
           ]}
