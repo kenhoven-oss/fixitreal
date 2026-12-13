@@ -266,16 +266,16 @@ export const COST_METHODOLOGY: Record<string, CostMethodologyEntry> = {
     ],
   },
   "toilet-replacement": {
-    reviewedOn: "October 2026",
+    reviewedOn: "December 2026",
     materialFactors: [
-      "Basic toilet (American Standard, Kohler entry, Glacier Bay) retail: $90–$200.",
+      "Basic toilet (American Standard, Kohler entry, Glacier Bay) retail: $100–$200.",
       "Mid-range toilet: $250–$400. Premium / dual-flush / comfort-height: $500–$1,200.",
       "Wax ring + closet bolts + braided supply line: $15–$25 total.",
       "Optional shut-off valve replacement: $8–$25 part, 15 min labor.",
     ],
     laborFactors: [
-      "Plumber service-call minimum: $135–$285 most US metros (often a 2-hour minimum).",
-      "Toilet swap: 45–90 minutes of actual work.",
+      "Plumber labor for a toilet install: $150–$450 (HomeGuide $150–$450, Fixr $150–$440), at $75–$150 an hour; often billed at a 2-hour minimum.",
+      "Toilet swap: 1–3 hours for a plumber (Fixr: an hour or two; HomeGuide: 2–3 hours).",
       "Plumber-supplied toilet typically adds a 20–40% markup over retail.",
     ],
     permitFactors: [
