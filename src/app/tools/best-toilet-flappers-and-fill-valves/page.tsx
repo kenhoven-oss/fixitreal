@@ -80,9 +80,9 @@ const products: RecommendedProduct[] = [
 ];
 
 const path = "/tools/best-toilet-flappers-and-fill-valves";
-const pageTitle = "Best toilet flappers and fill valves";
+const pageTitle = "Toilet flapper replacement: best flappers and fill valves";
 const pageDescription =
-  "A running toilet wastes 200 gallons a day. A $5 flapper or $12 fill valve fixes 95% of cases. Here's which part you need and how to tell.";
+  "Toilet flapper replacement: how to tell a 2-inch from a 3-inch flapper, which flappers and fill valves to buy, and how to swap the old flapper step by step.";
 const publishedAt = "2026-09-11";
 const updatedAt = "2026-09-11";
 
@@ -117,6 +117,11 @@ const faqs = [
     question: "What is ghost flushing?",
     answer:
       "Ghost flushing — where the toilet briefly runs every 20–30 minutes without anyone using it — is almost always a flapper leak. Water silently leaks from tank to bowl until the water level drops enough to trigger the fill valve. Fix: dye test to confirm, then replace the flapper.",
+  },
+  {
+    question: "How long does it take to replace a toilet flapper?",
+    answer:
+      "Not long, and it needs no tools. EPA's WaterSense program calls replacing a flapper a quick and easy fix. Most of the time goes to draining the tank, letting it refill and running the dye test afterward to confirm the seal. Allow a little longer if the flush valve seat needs cleaning or an adjustable flapper needs its setting tuned.",
   },
 ];
 
@@ -200,6 +205,139 @@ export default function BestToiletFlappersPage() {
           products={products} evidence={{ basis: "editorial-research", lastChecked: updatedAt, sources: ["Manufacturer specifications and instruction sheets", "Verified owner reports on retailer and manufacturer sites", "The author's own repair experience"] }}
         />
 
+        <h2 className="mt-10 font-serif text-2xl text-navy-900">
+          How to replace a toilet flapper
+        </h2>
+        <div className="mt-3 space-y-4 text-ink-700 leading-relaxed">
+          <ol className="mt-4 space-y-4 text-ink-700">
+            <li className="flex gap-4">
+              <span className="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-sm font-semibold text-amber-800">
+                1
+              </span>
+              <div>
+                <p className="font-semibold text-navy-900">Check the size first</p>
+                <p className="mt-1 leading-relaxed">
+                  Look at the drain opening at the bottom of the tank. Korky&apos;s
+                  sizing guide puts it this way: if the opening is about the size
+                  of an orange or baseball, you need a standard 2-inch flapper; if
+                  it looks more like a grapefruit or softball, you need a 3-inch
+                  one. Measured across, the opening is about 2 or about 3 inches.
+                  EPA&apos;s WaterSense program suggests taking the old flapper, or
+                  a photo of it, to the store so the new one fits.
+                </p>
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <span className="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-sm font-semibold text-amber-800">
+                2
+              </span>
+              <div>
+                <p className="font-semibold text-navy-900">Shut off the water and empty the tank</p>
+                <p className="mt-1 leading-relaxed">
+                  Turn the supply valve behind the toilet clockwise until it stops,
+                  then flush to drain the tank.
+                </p>
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <span className="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-sm font-semibold text-amber-800">
+                3
+              </span>
+              <div>
+                <p className="font-semibold text-navy-900">Take the old flapper off</p>
+                <p className="mt-1 leading-relaxed">
+                  Unhook the chain from the flush lever. Then unhook or lift the
+                  flapper&apos;s arms off the mounting posts on the flush valve,
+                  depending on the type, as Fluidmaster&apos;s instructions
+                  describe.
+                </p>
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <span className="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-sm font-semibold text-amber-800">
+                4
+              </span>
+              <div>
+                <p className="font-semibold text-navy-900">Clean and check the seat</p>
+                <p className="mt-1 leading-relaxed">
+                  Wipe the flush valve seat, the ring the flapper rests on. The
+                  Portland Water Bureau advises checking it for corrosion and
+                  cleaning it if needed. A flapper cannot seal on a rough seat. If
+                  the seat is cracked or chipped rather than just crusted, the
+                  flush valve itself needs repair or replacement; see{" "}
+                  <Link href="/diy-or-hire/toilet">
+                    should I replace my own toilet?
+                  </Link>
+                </p>
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <span className="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-sm font-semibold text-amber-800">
+                5
+              </span>
+              <div>
+                <p className="font-semibold text-navy-900">Fit the new flapper and hook the chain</p>
+                <p className="mt-1 leading-relaxed">
+                  Mount the new flapper the same way the old one came off. Hook
+                  the chain to the flush lever with a little slack: Fluidmaster&apos;s
+                  instructions say roughly 1/2 inch, a small &ldquo;J&rdquo; shape.
+                  Too tight and the flapper cannot seat; too long and the chain can
+                  get caught under it.
+                </p>
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <span className="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-sm font-semibold text-amber-800">
+                6
+              </span>
+              <div>
+                <p className="font-semibold text-navy-900">Set an adjustable flapper</p>
+                <p className="mt-1 leading-relaxed">
+                  Some flappers have a dial that sets how long the flapper stays
+                  open, and so how much water each flush uses. Fluidmaster ships
+                  its adjustable flappers set to the maximum. Its instructions:
+                  drop three squares of toilet paper in the bowl and flush, turn
+                  the dial down one setting at a time until the paper no longer
+                  clears, then turn it back up one number. New York City&apos;s
+                  Department of Environmental Protection notes that a replacement
+                  flapper must be adjusted correctly for a water-saving toilet.
+                </p>
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <span className="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-sm font-semibold text-amber-800">
+                7
+              </span>
+              <div>
+                <p className="font-semibold text-navy-900">Turn the water on and test</p>
+                <p className="mt-1 leading-relaxed">
+                  Open the supply valve, let the tank fill, and flush twice. Then
+                  repeat the food-coloring dye test from the top of this page to
+                  confirm the new flapper seals.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p>
+            <strong className="text-navy-900">Keep it working:</strong>{" "}
+            Flappers wear out. EPA&apos;s WaterSense program advises replacing
+            them at least once every five years to keep a good seal. New York
+            City&apos;s Department of Environmental Protection warns that in-tank
+            toilet cleaners can damage flappers, and Fluidmaster&apos;s
+            instructions say not to use in-tank drop-in cleaners that contain
+            bleach or chlorine.
+          </p>
+          <p>
+            <strong className="text-navy-900">Still running?</strong> If the
+            toilet keeps running with a new flapper in place, the fill valve,
+            chain length or water level is the next suspect. See{" "}
+            <Link href="/advice/why-does-my-toilet-keep-running">
+              why does my toilet keep running?
+            </Link>{" "}
+            for those checks.
+          </p>
+        </div>
+
         <BuyingGuideSections
           whoShouldBuy={[
             "Any homeowner with a running, ghost-flushing, or slow-refilling toilet.",
@@ -266,6 +404,12 @@ export default function BestToiletFlappersPage() {
               →{" "}
               <Link href="/costs/toilet-replacement" className="no-underline text-navy-700 hover:text-navy-900">
                 Toilet replacement cost
+              </Link>
+            </li>
+            <li>
+              →{" "}
+              <Link href="/advice/how-to-unclog-a-toilet" className="no-underline text-navy-700 hover:text-navy-900">
+                How to unclog a toilet, with or without a plunger
               </Link>
             </li>
           </ul>

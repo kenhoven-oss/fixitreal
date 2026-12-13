@@ -1006,4 +1006,126 @@ export const PRODUCT_PICKS: Record<string, ProductPickBlock> = {
     ],
     guides: [GUIDES.leakDetector],
   },
+
+  /* ---------------- How to unclog a toilet ---------------- */
+  "unclog-toilet-tools": {
+    title: "The two tools this page uses",
+    picks: [
+      {
+        name: "Flange plunger (toilet)",
+        why: "The fold-out flange fits inside the toilet outlet, which is what lets the plunger push water against the clog. A flat sink plunger cannot make that seal in a toilet bowl.",
+        href: LIVE.flangePlunger,
+        label: "Check on Amazon",
+      },
+      {
+        name: "3-ft toilet (closet) auger with a bowl guard",
+        why: "For the clog a plunger will not move. The guard rests against the porcelain so the cable can be cranked through the trap without scratching the bowl.",
+        href: DP("B000H5XSS4"), // RIDGID 59787 K-3 — ASIN matched to listing title 2026-12-12
+        label: "Check on Amazon",
+      },
+    ],
+    guides: [GUIDES.plunger, GUIDES.drainSnake],
+  },
+
+  /* ---------------- Drain flies ---------------- */
+  "drain-fly-cleaning-tools": {
+    title: "For scrubbing the drain, which is the fix",
+    picks: [
+      {
+        name: "Long, stiff drain brush",
+        why: "Drain fly larvae live in the film on the inside of the pipe. The extension guides this page cites all put scrubbing that film off ahead of anything poured down the drain.",
+        href: amazonSearch("long flexible drain cleaning brush stiff bristle"),
+        label: "Shop drain brushes on Amazon",
+      },
+      {
+        name: "25-ft hand-crank drum auger",
+        why: "For a drain that is also slow. A partial clog holds water and gives the film more to grow on, so clearing it is part of the same job.",
+        href: LIVE.drainAuger25,
+        label: "See the 25-ft auger we recommend",
+      },
+      {
+        name: "Channel-lock (tongue-and-groove) pliers",
+        why: "To take the trap off and scrub it in a bucket when the brush cannot reach around the bend.",
+        href: amazonSearch("tongue and groove channel lock pliers"),
+        label: "Shop channel-lock pliers on Amazon",
+      },
+    ],
+    guides: [GUIDES.drainSnake],
+  },
+
+  /* ---------------- Black mold ---------------- */
+  "mold-cleanup-ppe": {
+    title: "What EPA says to wear for a small cleanup",
+    picks: [
+      {
+        name: "N95 respirator (NIOSH approved)",
+        why: "EPA's home mold guide says to wear an N-95 respirator so you do not breathe in mold or spores while you scrub. A loose dust mask is not the same thing.",
+        href: DP("B008MCUZZS"), // 3M 8210 N95, 20-pack — ASIN matched to listing title 2026-12-12
+        label: "Check on Amazon",
+      },
+      {
+        name: "Safety goggles without vent holes",
+        why: "The same guide recommends goggles that do not have ventilation holes, to keep mold and spores out of your eyes.",
+        href: amazonSearch("non vented safety goggles chemical splash"),
+        label: "Shop non-vented goggles on Amazon",
+      },
+      {
+        name: "Pin-type moisture meter",
+        why: "Mold returns if the material is still wet. A meter shows whether drywall or framing has dried before anything is closed up or repainted.",
+        href: LIVE.moistureMeterPin,
+        label: "See the moisture meter we recommend",
+      },
+    ],
+    guides: [GUIDES.moistureMeter],
+  },
+
+  /* ---------------- French drain ---------------- */
+  "french-drain-parts": {
+    title: "The parts of a simple yard French drain",
+    picks: [
+      {
+        name: "4-inch perforated drain pipe with a filter sock",
+        why: "The pipe that collects the water. The fabric sleeve keeps soil fines out of the perforations.",
+        href: amazonSearch("4 inch perforated drain pipe with sock"),
+        label: "Shop perforated drain pipe on Amazon",
+      },
+      {
+        name: "Non-woven geotextile drainage fabric",
+        why: "Lines the trench so the gravel stays clean. Water passes through the fabric; silt does not.",
+        href: amazonSearch("non woven geotextile drainage fabric"),
+        label: "Shop drainage fabric on Amazon",
+      },
+      {
+        name: "Pop-up drainage emitter for 4-inch pipe",
+        why: "The outlet end of the line. The cap lifts when water flows and closes afterward, which helps keep debris and small animals out of the pipe.",
+        href: DP("B002CSQ0P2"), // NDS 422G — ASIN matched to listing title 2026-12-12
+        label: "Check on Amazon",
+      },
+    ],
+  },
+
+  /* ---------------- No-see-ums ---------------- */
+  "no-see-um-screen-kit": {
+    title: "For rescreening with finer mesh",
+    picks: [
+      {
+        name: "20 x 20 \"no-see-um\" fiberglass screen (36 in. x 25 ft roll)",
+        why: "Ordinary insect screen is a more open weave that these insects pass through. This tighter 20 x 20 weave is the mesh its maker sells for them, and the maker says it keeps out most small flying insects. Measure your frames before choosing a roll width.",
+        href: DP("B00KW3WB7A"), // Phifer 3032230 — ASIN matched to listing title 2026-12-12
+        label: "Check on Amazon",
+      },
+      {
+        name: "Screen rolling tool (spline roller)",
+        why: "Presses the new mesh and the spline into the groove of the frame. Buy new spline to match the old spline or the width of the groove; it is sold in several diameters.",
+        href: DP("B002KDR83C"), // Prime-Line P 7505 — ASIN matched to listing title 2026-12-12
+        label: "Check on Amazon",
+      },
+      {
+        name: "Box fan or window fan",
+        why: "University of Arizona extension guidance lists fans among the ways to keep no-see-ums away from a small area such as a porch or doorway.",
+        href: amazonSearch("20 inch box fan"),
+        label: "Shop box fans on Amazon",
+      },
+    ],
+  },
 };
