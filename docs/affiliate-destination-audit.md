@@ -229,3 +229,13 @@ check whether the flag is still true before acting on it.
 - ⚑ **Wi-Fi water leak alarm (multi-sensor set)**
   - lands on: GoveeLife Upgraded Smart Water Leak Detector 1s with High Alarm, 3 Pack
   - https://amzn.to/4dTjQtq → HTTP 200
+
+## 2026-12-12: picks added with the top-search pages and no-see-ums
+
+Five direct product links were added to `src/content/product-picks.ts` using the `DP()` helper. Each ASIN was matched to its Amazon listing title in search results on 2026-12-12. Amazon refuses page fetches from the build environment (robots), so live availability was not confirmed; re-check these in a browser at the next link audit, and replace with SiteStripe short links if preferred.
+
+- B000H5XSS4: RIDGID 59787 Model K-3 Toilet Auger (`unclog-toilet-tools`)
+- B008MCUZZS: 3M 8210 N95 respirator, pack of 20 (`mold-cleanup-ppe`)
+- B00KW3WB7A: Phifer 3032230 20x20 no-see-um screen, 36 in. x 25 ft (`no-see-um-screen-kit`)
+- B002KDR83C: Prime-Line P 7505 screen rolling tool (`no-see-um-screen-kit`)
+- B002CSQ0P2: NDS 422G pop-up drainage emitter with elbow (`french-drain-parts`)
