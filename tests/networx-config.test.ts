@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import {
   buildNetworxConfig,
   networxEmbedSrc,
+  networxServesRegion,
   quotePageVisible,
   TCPA_PARTNERS_URL,
 } from "../src/lib/networx.ts";
@@ -90,4 +91,10 @@ test("call line is on by default and has an off switch", async () => {
   // The number Networx confirmed for this account (Josh Zlotnick, 2026-12-03).
   assert.equal(NETWORX_CALL_NUMBER_DISPLAY, "(804) 886-1567");
   assert.equal(NETWORX_CALL_NUMBER_TEL, "+18048861567");
+});
+
+test("Canada pages get no Networx lead path; US and unset regions do (F-03)", () => {
+  assert.equal(networxServesRegion("CA"), false);
+  assert.equal(networxServesRegion("US"), true);
+  assert.equal(networxServesRegion(undefined), true);
 });

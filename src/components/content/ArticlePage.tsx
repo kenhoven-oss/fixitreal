@@ -51,7 +51,7 @@ import { site } from "@/content/site";
 import { extractToc } from "@/lib/toc";
 import { TableOfContents } from "@/components/content/TableOfContents";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { networxConfig } from "@/lib/networx";
+import { networxConfig, networxServesRegion } from "@/lib/networx";
 import { QuoteRequestCTA } from "@/components/marketing/QuoteRequestCTA";
 import { InlineQuoteSection } from "@/components/leadgen/InlineQuoteSection";
 import { adsConfig } from "@/lib/ads";
@@ -192,15 +192,18 @@ export async function ArticlePage({ article }: ArticlePageProps) {
   // for the same reason, see ad-policy.ts): they keep the early box and its
   // call line, and take the form straight after the body instead (Fable
   // review, 2026-12-13).
+  // No US lead path on Canada pages (F-03): no early or end CTA box, no
+  // call line, no embedded form.
+  const usLeadPath = networxServesRegion(frontmatter.region);
   const inlineForm =
-    frontmatter.inlineQuoteForm && networxConfig.formEnabled && pillar !== "emergency-repairs"
+    frontmatter.inlineQuoteForm && networxConfig.formEnabled && usLeadPath && pillar !== "emergency-repairs"
       ? insertInlineQuoteFormTag(adSource)
       : { source: adSource, inserted: false };
   // Quote CTA sits at an early safe section boundary (Ken, 2026-11-11:
   // visible top-to-middle of the page); falls back to end-of-article below
   // when no boundary qualifies.
   const quoteCta =
-    networxConfig.formEnabled && !inlineForm.inserted
+    networxConfig.formEnabled && usLeadPath && !inlineForm.inserted
       ? insertQuoteCtaTag(inlineForm.source)
       : { source: inlineForm.source, inserted: false };
 
@@ -413,7 +416,7 @@ export async function ArticlePage({ article }: ArticlePageProps) {
 
         {/* Fallback when no section boundary in the body qualifies: the form
             goes straight after the article, above Sources and the FAQ. */}
-        {frontmatter.inlineQuoteForm && !inlineForm.inserted && (
+        {usLeadPath && frontmatter.inlineQuoteForm && !inlineForm.inserted && (
           <InlineQuoteSection placement={`${pillar}-${frontmatter.slug}`} />
         )}
 
@@ -433,7 +436,7 @@ export async function ArticlePage({ article }: ArticlePageProps) {
         {/* End-of-article box on every article (2026-11-25): a reader who
             finishes has just decided whether to hire. Skipped where the full
             form is embedded below instead. */}
-        {!frontmatter.inlineQuoteForm && (
+        {usLeadPath && !frontmatter.inlineQuoteForm && (
           <QuoteRequestCTA placement={`article-${pillar}-end`} />
         )}
 
