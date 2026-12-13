@@ -227,16 +227,20 @@ function blockedBy(line: Line | null): boolean {
   return false;
 }
 
-/**
- * Compute where slots would go without modifying the source.
- */
-export function planArticleAdPlacements(
-  src: string,
-  options: PlacementOptions
-): { placements: Placement[]; totalWords: number } {
-  const o = { ...DEFAULTS, ...options };
-  if (o.maxPlacements <= 0) return { placements: [], totalWords: countWords(src) };
+type Candidate = {
+  line: number;
+  heading: string;
+  wordsBefore: number;
+  /** The H2 whose section ends at this boundary; null when the intro ends here. */
+  previousHeading: string | null;
+};
 
+/**
+ * Every top-level H2 boundary that passes the adjacency and urgent-heading
+ * rules, in document order. Intro, gap and tail word rules are applied by
+ * the callers.
+ */
+function sectionBoundaries(src: string): { candidates: Candidate[]; totalWords: number } {
   const lines = analyse(src);
   const totalWords = lines.reduce((n, l) => n + l.words, 0);
 
@@ -248,11 +252,13 @@ export function planArticleAdPlacements(
     acc += lines[i].words;
   }
 
-  type Candidate = { line: number; heading: string; wordsBefore: number };
   const candidates: Candidate[] = [];
+  let previousHeading: string | null = null;
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
     if (l.block.kind !== "heading" || l.block.level !== 2 || l.depth !== 0) continue;
+    const prevH2 = previousHeading;
+    previousHeading = l.block.text;
     if (SAFETY_HEADING.test(l.block.text)) continue;
     const prev = neighbour(lines, i, -1);
     const next = neighbour(lines, i, 1);
@@ -260,15 +266,33 @@ export function planArticleAdPlacements(
     // Never above a heading that is itself immediately followed by another
     // heading (an empty section) — the slot would sit between two titles.
     if (next && next.block.kind === "heading") continue;
-    candidates.push({ line: i, heading: l.block.text, wordsBefore: before[i] });
+    candidates.push({ line: i, heading: l.block.text, wordsBefore: before[i], previousHeading: prevH2 });
   }
+  return { candidates, totalWords };
+}
+
+function toPlacement(c: Candidate, name: string): Placement {
+  return { line: c.line, heading: c.heading, wordsBefore: c.wordsBefore, name };
+}
+
+/**
+ * Compute where slots would go without modifying the source.
+ */
+export function planArticleAdPlacements(
+  src: string,
+  options: PlacementOptions
+): { placements: Placement[]; totalWords: number } {
+  const o = { ...DEFAULTS, ...options };
+  if (o.maxPlacements <= 0) return { placements: [], totalWords: countWords(src) };
+
+  const { candidates, totalWords } = sectionBoundaries(src);
 
   const placements: Placement[] = [];
   const tailOk = (c: Candidate) => totalWords - c.wordsBefore >= o.minTailWords;
 
   const first = candidates.find((c) => c.wordsBefore >= o.minIntroWords && tailOk(c));
   if (!first) return { placements, totalWords };
-  placements.push({ ...first, name: "in-article-1" });
+  placements.push(toPlacement(first, "in-article-1"));
 
   if (o.maxPlacements >= 2) {
     const minWords = Math.max(first.wordsBefore + o.minGapWords, totalWords * o.secondSlotTarget);
@@ -278,7 +302,7 @@ export function planArticleAdPlacements(
     // Prefer the first candidate past the target depth; otherwise the deepest
     // candidate that still respects the gap and tail rules.
     const second = later.find((c) => c.wordsBefore >= minWords) ?? later[later.length - 1];
-    if (second) placements.push({ ...second, name: "in-article-2" });
+    if (second) placements.push(toPlacement(second, "in-article-2"));
   }
 
   return { placements, totalWords };
@@ -315,5 +339,76 @@ export function insertQuoteCtaTag(src: string): { source: string; inserted: bool
   if (!p) return { source: src, inserted: false };
   const lines = src.split(/\r?\n/);
   lines.splice(p.line, 0, "", "<QuoteRequestCTA />", "");
+  return { source: lines.join("\n"), inserted: true };
+}
+
+const NUMBER_WORDS: Record<string, number> = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6,
+  seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
+};
+
+/**
+ * Reads a heading as a member of a numbered series: "Step 2: …", "Cause 4 —
+ * …", "Check 3", "Step two: …", "3. …", "3) …", "#3 …". Returns null for
+ * headings that merely contain a number ("The 5 warning signs", "Why 95% AFUE
+ * …"), which need a separator or the end of the heading after the number.
+ */
+function seriesMember(heading: string): { label: string; n: number } | null {
+  const t = heading.replace(/[*_]/g, "").trim();
+  const labelled = /^([A-Za-z]+)\s+(\d+|[A-Za-z]+)\s*(?:[:.)\-\u2013\u2014]|$)/.exec(t);
+  if (labelled) {
+    const raw = labelled[2].toLowerCase();
+    const n = /^\d+$/.test(raw) ? Number(raw) : NUMBER_WORDS[raw];
+    if (n !== undefined) return { label: labelled[1].toLowerCase(), n };
+  }
+  const bare = /^#?(\d+)(?:[.):]\s|\s*$)/.exec(t);
+  if (bare) return { label: "", n: Number(bare[1]) };
+  return null;
+}
+
+/** True when `before` and `after` are consecutive members of one numbered series. */
+export function splitsNumberedSeries(before: string | null, after: string): boolean {
+  if (!before) return false;
+  const a = seriesMember(before);
+  const b = seriesMember(after);
+  return !!a && !!b && a.label === b.label && b.n === a.n + 1;
+}
+
+/** Share of the article that should sit above the inline quote form. */
+const INLINE_FORM_TARGET = 0.4;
+
+/**
+ * Inject a single `<InlineQuoteSection />` (the embedded Networx form) at a
+ * section boundary around the middle of the article, for pages with
+ * `inlineQuoteForm: true`. Until 2026-12-11 the form sat at the very end,
+ * below Sources and the FAQ, and only about 4% of readers of the top form
+ * page ever scrolled to it.
+ *
+ * Uses the same boundary rules as advertising (never inside a list, table or
+ * component, never next to a safety, calculator, verdict or decision-tree
+ * block, never under an urgent heading), so the form only ever lands between
+ * two finished sections. It takes the first boundary at or past
+ * INLINE_FORM_TARGET of the article's words, so the reader has the answer
+ * (lifespan, cost, what to check) before the form; when no boundary is that
+ * deep, the deepest eligible one. It never splits a numbered sequence
+ * ("Step 2" | "Step 3", "Cause 4" | "Cause 5"): a boundary between two
+ * consecutive members is skipped (Fable review, 2026-12-13). Runs on the
+ * ad-rewritten source, so it never stacks directly under an ad. Returns the
+ * source untouched when no boundary qualifies; the caller then keeps the
+ * end-of-article form.
+ */
+export function insertInlineQuoteFormTag(src: string): { source: string; inserted: boolean } {
+  const { candidates, totalWords } = sectionBoundaries(src);
+  const eligible = candidates.filter(
+    (c) =>
+      c.wordsBefore >= DEFAULTS.minIntroWords &&
+      totalWords - c.wordsBefore >= DEFAULTS.minTailWords &&
+      !splitsNumberedSeries(c.previousHeading, c.heading)
+  );
+  const target = totalWords * INLINE_FORM_TARGET;
+  const p = eligible.find((c) => c.wordsBefore >= target) ?? eligible[eligible.length - 1];
+  if (!p) return { source: src, inserted: false };
+  const lines = src.split(/\r?\n/);
+  lines.splice(p.line, 0, "", "<InlineQuoteSection />", "");
   return { source: lines.join("\n"), inserted: true };
 }

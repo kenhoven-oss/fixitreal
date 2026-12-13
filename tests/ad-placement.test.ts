@@ -14,7 +14,14 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { insertArticleAdSlots, insertQuoteCtaTag, planArticleAdPlacements } from "../src/lib/ad-placement.ts";
+import {
+  insertArticleAdSlots,
+  insertInlineQuoteFormTag,
+  insertQuoteCtaTag,
+  planArticleAdPlacements,
+  splitsNumberedSeries,
+} from "../src/lib/ad-placement.ts";
+import { adPolicyForPillar } from "../src/lib/ad-policy.ts";
 
 const words = (n: number, w = "lorem") => Array.from({ length: n }, () => w).join(" ");
 
@@ -233,3 +240,131 @@ test("quote CTA never stacks under an ad slot: it moves to the next boundary", (
   // The ad slots themselves did not move.
   assert.equal(r.source.replace(/\n\n<QuoteRequestCTA \/>\n/, ""), withAds);
 });
+
+test("inline quote form lands around the middle, not after the intro", () => {
+  const src = article([
+    { heading: "One", body: words(300) },
+    { heading: "Two", body: words(300) },
+    { heading: "Three", body: words(300) },
+    { heading: "Four", body: words(300) },
+  ]);
+  // 1,450 words: the first boundary at or past 40% (580) is "Three" (850 above it).
+  const r = insertInlineQuoteFormTag(src);
+  assert.ok(r.inserted);
+  assert.match(r.source, /\n\n<InlineQuoteSection \/>\n\n## Three\n/);
+  assert.equal(r.source.match(/<InlineQuoteSection \/>/g)?.length, 1);
+  assert.equal(r.source.replace(/\n\n<InlineQuoteSection \/>\n/, ""), src);
+});
+
+test("inline quote form keeps clear of safety blocks and ad slots", () => {
+  const src = article([
+    { heading: "One", body: words(300) },
+    { heading: "Two", body: words(300) + "\n\n<SafetyWarning>\nShut the water off.\n</SafetyWarning>" },
+    { heading: "Three", body: words(300) },
+    { heading: "Four", body: words(300) },
+  ]);
+  const withAds = insertArticleAdSlots(src, { maxPlacements: 2 }).source;
+  for (const s of [src, withAds]) {
+    const r = insertInlineQuoteFormTag(s);
+    assert.ok(r.inserted);
+    const lines = r.source.split("\n").filter((l) => l.trim() !== "");
+    const i = lines.indexOf("<InlineQuoteSection />");
+    assert.ok(!/^<(\/?SafetyWarning|AdSlot)/.test(lines[i - 1]), `form under ${lines[i - 1]}`);
+    assert.ok(!/^<(SafetyWarning|AdSlot)/.test(lines[i + 1]), `form above ${lines[i + 1]}`);
+    assert.match(lines[i + 1], /^## /);
+  }
+});
+
+test("inline quote form is not inserted when no boundary qualifies", () => {
+  const src = article([{ heading: "Only", body: words(100) }], words(100));
+  const r = insertInlineQuoteFormTag(src);
+  assert.equal(r.inserted, false);
+  assert.equal(r.source, src);
+});
+
+test("every inlineQuoteForm article gets the form once, above an H2", () => {
+  const root = path.join(process.cwd(), "src/content/articles");
+  let pages = 0;
+  let placed = 0;
+  for (const pillar of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    for (const file of readdirSync(path.join(root, pillar.name))) {
+      if (!file.endsWith(".mdx")) continue;
+      const { data, content } = matter(readFileSync(path.join(root, pillar.name, file), "utf8"));
+      if (data.inlineQuoteForm !== true) continue;
+      pages++;
+      const r = insertInlineQuoteFormTag(content);
+      if (!r.inserted) continue;
+      placed++;
+      const lines = r.source.split("\n");
+      const at = lines.flatMap((l, i) => (l === "<InlineQuoteSection />" ? [i] : []));
+      assert.equal(at.length, 1, `${pillar.name}/${file}: form ${at.length} times`);
+      assert.match(lines[at[0] + 2], /^## /, `${pillar.name}/${file}: form not above an H2`);
+    }
+  }
+  assert.ok(pages >= 31, `expected at least 31 inline-form pages, saw ${pages}`);
+  assert.equal(placed, pages, `only ${placed}/${pages} inline-form pages got a mid-article form`);
+});
+
+test("numbered series: consecutive members are recognised, plain numbers are not", () => {
+  assert.ok(splitsNumberedSeries("Step 2: Slow the leak from the attic", "Step 3: Clear the roof edge from the ground"));
+  assert.ok(splitsNumberedSeries("Cause 4: A dirty filter", "Cause 5: No fuel is reaching the furnace"));
+  assert.ok(splitsNumberedSeries("Check 1", "Check 2"));
+  assert.ok(splitsNumberedSeries("Step one: shut the valve", "Step two: open a tap"));
+  assert.ok(splitsNumberedSeries("3. Vague, all-inclusive language", "4. \"Code upgrades\" that sound like scope creep"));
+  assert.ok(!splitsNumberedSeries(null, "Step 1: Make it safe"));
+  assert.ok(!splitsNumberedSeries("What not to do", "Step 1: Make it safe"));
+  assert.ok(!splitsNumberedSeries("Step 3: Clear the roof edge", "What not to do"));
+  assert.ok(!splitsNumberedSeries("Step 2: Drain", "Cause 3: Sediment"));
+  assert.ok(!splitsNumberedSeries("The 5 warning signs", "The 6 warning signs"));
+});
+
+test("inline quote form never splits a numbered sequence in a synthetic article", () => {
+  const src = article([
+    { heading: "Step 1: Find the valve", body: words(300) },
+    { heading: "Step 2: Drain it", body: words(300) },
+    { heading: "Step 3: Refill it", body: words(300) },
+    { heading: "Step 4: Test it", body: words(300) },
+    { heading: "When to call a pro", body: words(300) },
+  ]);
+  // Without the rule the 40% target (700 of 1,750 words) is "Step 3".
+  const r = insertInlineQuoteFormTag(src);
+  assert.ok(r.inserted);
+  assert.match(r.source, /\n\n<InlineQuoteSection \/>\n\n## When to call a pro\n/);
+});
+
+test("inline quote form falls back to the deepest boundary before a sequence that runs to the end", () => {
+  const src = article([
+    { heading: "Why it happens", body: words(300) },
+    { heading: "Step 1: Find the valve", body: words(300) },
+    { heading: "Step 2: Drain it", body: words(300) },
+    { heading: "Step 3: Refill it", body: words(300) },
+  ]);
+  const r = insertInlineQuoteFormTag(src);
+  assert.ok(r.inserted);
+  assert.match(r.source, /\n\n<InlineQuoteSection \/>\n\n## Step 1: Find the valve\n/);
+});
+
+for (const [pillar, slug] of [
+  ["advice", "ice-dam-leaking-into-house"],
+  ["advice", "furnace-blowing-cold-air"],
+] as const) {
+  test(`${slug}: inline quote form is not placed inside the numbered sequence`, () => {
+    const file = path.join(process.cwd(), "src/content/articles", pillar, `${slug}.mdx`);
+    const { content } = matter(readFileSync(file, "utf8"));
+    const withAds = insertArticleAdSlots(content, adPolicyForPillar(pillar)).source;
+    for (const s of [content, withAds]) {
+      const r = insertInlineQuoteFormTag(s);
+      assert.ok(r.inserted, `${slug}: form not inserted`);
+      const lines = r.source.split("\n");
+      const at = lines.indexOf("<InlineQuoteSection />");
+      const prevH = [...lines.slice(0, at)].reverse().find((l) => l.startsWith("## "));
+      const nextH = lines.slice(at + 1).find((l) => l.startsWith("## "));
+      assert.ok(prevH && nextH, `${slug}: form not between two H2s`);
+      assert.ok(
+        !splitsNumberedSeries(prevH.slice(3), nextH.slice(3)),
+        `${slug}: form between "${prevH}" and "${nextH}"`
+      );
+      assert.doesNotMatch(nextH, /^## (Step|Cause) \d/, `${slug}: form lands above "${nextH}"`);
+    }
+  });
+}
