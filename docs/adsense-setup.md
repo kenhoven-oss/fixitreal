@@ -1,31 +1,61 @@
 # Google AdSense — owner setup guide for FixItReal.com
 
 This is the step-by-step for taking the site from "AdSense-ready" to "ads live",
-written for the site owner. Nothing in this guide is automatic: every switch is an
+written for the site owner. Ads have been live since 2026-12-07 (see Status);
+Steps 1–8 are kept as the record of how it was set up and how to redo it. Nothing in this guide is automatic: every switch is an
 environment variable in Vercel that you set deliberately, and ads cannot appear
 until you set them.
 
 Last reviewed against Google's documentation on 2026-11-05. The AdSense interface
 changes often; menu names below are the ones Google used at that date.
 
-## Status as of 2026-11-05
+## Status as of 2026-12-13 (ads live)
 
-Steps 1–7 below are **done**; the site is in Google's review queue.
+Steps 1–8 below are **done**. AdSense approved the site and live in-article ads
+were switched on in Production on **2026-12-07** (Vercel variable comment:
+"Turned on 2026-12-07 after AdSense approval; Ken approved in chat").
+The table was checked against a crawl of www.fixitreal.com and the Vercel
+project's variable list on 2026-12-13 (production deployment
+`dpl_ERbpoYPgABSvUdRYqtAHGpPsCRMS`, commit `2e4f2c9`).
 
 | Item | State |
 | --- | --- |
-| AdSense account | Exists; publisher ID `ca-pub-6521328782014554`; payments info on file |
-| Site `fixitreal.com` | Added, ownership **verified** (meta-tag method), **review requested** — Sites page shows "Getting ready" |
-| Vercel env (Production + Preview) | `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID`, `NEXT_PUBLIC_ADSENSE_VERIFICATION=meta`, `NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE=7114445861` set. `NEXT_PUBLIC_ADS_ENABLED` **not set** (ads off). |
-| Live site | Meta tag on every page; `/ads.txt` serving Google's line; no ad slots rendered |
-| Consent (EEA/UK/CH) | Google CMP message "FixItReal — European regulations message" **published**, three-button layout, logo + privacy URL set. Served only by the AdSense script, so nothing shows until ads are on. |
-| Auto ads / Auto optimize | Both turned **off** for fixitreal.com (they were on by default) |
-| Ad unit | "FixItReal in-article" responsive display unit created, slot `7114445861` |
-| ads.txt status in AdSense | "Not found" — expected; Google recrawls within days (up to a month) |
+| AdSense account | Publisher ID `ca-pub-6521328782014554`; payments info on file |
+| Site `fixitreal.com` | Approved; ads serving |
+| Vercel env, Production | `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-6521328782014554`, `NEXT_PUBLIC_ADSENSE_VERIFICATION=meta`, `NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE=7114445861`, `NEXT_PUBLIC_ADS_ENABLED=true` (Production only, set 2026-12-07) |
+| Vercel env, Preview | Same publisher ID, verification and slot, but **no** `NEXT_PUBLIC_ADS_ENABLED`, so preview deployments render no ad slots. Check ad placement changes with a local build or after release. |
+| Meta tag | `<meta name="google-adsense-account" content="ca-pub-6521328782014554">` on every page crawled, including pages without ads |
+| `/ads.txt` | Serves `google.com, pub-6521328782014554, DIRECT, f08c47fec0942fa0` |
+| Ad slots | One responsive display unit, slot `7114445861` ("FixItReal in-article"), used for every in-article placement, labelled "Advertisements"; AdSense script loaded only on pages that carry a slot |
+| Consent (EEA/UK/CH) | Google CMP message "FixItReal — European regulations message" published, three-button layout. Served by the AdSense script, so it only appears on pages with ads. |
+| Auto ads / Auto optimize | Turned **off** for fixitreal.com on 2026-11-05 (dashboard setting; not visible in a crawl, and the site never emits an Auto ads tag) |
 
-**The only remaining action, after the approval email arrives:** set
-`NEXT_PUBLIC_ADS_ENABLED=true` in Vercel (Production), redeploy, then run the
-checks in Step 9. Nothing else needs to change.
+Live crawl of 2026-12-13, one page per type:
+
+| Page crawled | Ad slots | AdSense script |
+| --- | --- | --- |
+| `/` (homepage) | 0 | no |
+| `/costs/water-heater-replacement` | 2 | yes |
+| `/costs/water-heater-permit-cost-by-city` | 1 | yes |
+| `/advice/open-hot-outlet` | 2 | yes |
+| `/diy-or-hire/water-heater` | 2 | yes |
+| `/senior-home-safety/grab-bar-installation-cost` | 2 | yes |
+| `/what-is-this/gurgling-drains` | 0 (no boundary passes the placement rules) | no |
+| `/emergency-repairs/outlet-smoking` | 0 | no |
+| `/tools/repair-cost-estimator`, `/tools/best-water-leak-detectors` | 0 | no |
+| `/costs/plumber-service-call/ohio`, `/costs/plumber-service-call/metro/boston-ma` | 0 | no |
+| `/privacy`, `/affiliate-disclosure`, `/about`, `/get-quotes` | 0 | no |
+| `/advice` (pillar index), `/home-inspection-repairs` (pillar index), `/topics/open-neutral-outlet` | 0 | no |
+
+To switch ads off: set `NEXT_PUBLIC_ADS_ENABLED=false` (or delete it) in
+Production and redeploy.
+
+### History
+
+- 2026-11-05: account, site verification (meta tag), CMP message, ad unit and
+  ads.txt in place; review requested; Auto ads and Auto optimize turned off;
+  `NEXT_PUBLIC_ADS_ENABLED` not set.
+- 2026-12-07: approved; `NEXT_PUBLIC_ADS_ENABLED=true` set in Production.
 
 ## How the integration behaves
 
@@ -55,8 +85,11 @@ least ~200 words of introduction, with a ~350-word gap between the two, never
 above a short closing section, and never directly next to a safety warning,
 cost estimate box, fair-price checker, verdict box, product picks, newsletter
 block, or table. Headings that read as urgent instructions ("Shut off the gas",
-"If it's sparking right now") are never used. Over the current 127 articles this
-yields two slots on 68, one on 55, and none on 4.
+"If it's sparking right now") are never used. On 2026-12-13, over 169 articles
+(160 in pillars that allow ads, 9 Emergency Repairs), this yields two slots on
+94, one on 61, and none on 5 (`advice/furnace-short-cycling`,
+`advice/water-heater-pilot-light-wont-stay-lit`, `advice/why-do-my-lights-flicker`,
+`advice/why-is-my-water-pressure-low`, `what-is-this/gurgling-drains`).
 
 Formats: a single responsive display unit per slot, labelled "Advertisements",
 loaded after the page is interactive and only requested when the slot is within
