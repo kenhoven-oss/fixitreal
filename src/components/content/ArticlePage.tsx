@@ -188,8 +188,12 @@ export async function ArticlePage({ article }: ArticlePageProps) {
   // (Ken, 2026-12-11: at the end, below Sources and the FAQ, almost nobody
   // reached it). That form is the page's one ask, so the early CTA box,
   // which sends readers away to /get-quotes, is left out there.
+  // Emergency Repairs pages are first-ten-minutes safety content (ad-free
+  // for the same reason, see ad-policy.ts): they keep the early box and its
+  // call line, and take the form straight after the body instead (Fable
+  // review, 2026-12-13).
   const inlineForm =
-    frontmatter.inlineQuoteForm && networxConfig.formEnabled
+    frontmatter.inlineQuoteForm && networxConfig.formEnabled && pillar !== "emergency-repairs"
       ? insertInlineQuoteFormTag(adSource)
       : { source: adSource, inserted: false };
   // Quote CTA sits at an early safe section boundary (Ken, 2026-11-11:

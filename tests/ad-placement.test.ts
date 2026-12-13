@@ -19,7 +19,9 @@ import {
   insertInlineQuoteFormTag,
   insertQuoteCtaTag,
   planArticleAdPlacements,
+  splitsNumberedSeries,
 } from "../src/lib/ad-placement.ts";
+import { adPolicyForPillar } from "../src/lib/ad-policy.ts";
 
 const words = (n: number, w = "lorem") => Array.from({ length: n }, () => w).join(" ");
 
@@ -302,3 +304,67 @@ test("every inlineQuoteForm article gets the form once, above an H2", () => {
   assert.ok(pages >= 31, `expected at least 31 inline-form pages, saw ${pages}`);
   assert.equal(placed, pages, `only ${placed}/${pages} inline-form pages got a mid-article form`);
 });
+
+test("numbered series: consecutive members are recognised, plain numbers are not", () => {
+  assert.ok(splitsNumberedSeries("Step 2: Slow the leak from the attic", "Step 3: Clear the roof edge from the ground"));
+  assert.ok(splitsNumberedSeries("Cause 4: A dirty filter", "Cause 5: No fuel is reaching the furnace"));
+  assert.ok(splitsNumberedSeries("Check 1", "Check 2"));
+  assert.ok(splitsNumberedSeries("Step one: shut the valve", "Step two: open a tap"));
+  assert.ok(splitsNumberedSeries("3. Vague, all-inclusive language", "4. \"Code upgrades\" that sound like scope creep"));
+  assert.ok(!splitsNumberedSeries(null, "Step 1: Make it safe"));
+  assert.ok(!splitsNumberedSeries("What not to do", "Step 1: Make it safe"));
+  assert.ok(!splitsNumberedSeries("Step 3: Clear the roof edge", "What not to do"));
+  assert.ok(!splitsNumberedSeries("Step 2: Drain", "Cause 3: Sediment"));
+  assert.ok(!splitsNumberedSeries("The 5 warning signs", "The 6 warning signs"));
+});
+
+test("inline quote form never splits a numbered sequence in a synthetic article", () => {
+  const src = article([
+    { heading: "Step 1: Find the valve", body: words(300) },
+    { heading: "Step 2: Drain it", body: words(300) },
+    { heading: "Step 3: Refill it", body: words(300) },
+    { heading: "Step 4: Test it", body: words(300) },
+    { heading: "When to call a pro", body: words(300) },
+  ]);
+  // Without the rule the 40% target (700 of 1,750 words) is "Step 3".
+  const r = insertInlineQuoteFormTag(src);
+  assert.ok(r.inserted);
+  assert.match(r.source, /\n\n<InlineQuoteSection \/>\n\n## When to call a pro\n/);
+});
+
+test("inline quote form falls back to the deepest boundary before a sequence that runs to the end", () => {
+  const src = article([
+    { heading: "Why it happens", body: words(300) },
+    { heading: "Step 1: Find the valve", body: words(300) },
+    { heading: "Step 2: Drain it", body: words(300) },
+    { heading: "Step 3: Refill it", body: words(300) },
+  ]);
+  const r = insertInlineQuoteFormTag(src);
+  assert.ok(r.inserted);
+  assert.match(r.source, /\n\n<InlineQuoteSection \/>\n\n## Step 1: Find the valve\n/);
+});
+
+for (const [pillar, slug] of [
+  ["advice", "ice-dam-leaking-into-house"],
+  ["advice", "furnace-blowing-cold-air"],
+] as const) {
+  test(`${slug}: inline quote form is not placed inside the numbered sequence`, () => {
+    const file = path.join(process.cwd(), "src/content/articles", pillar, `${slug}.mdx`);
+    const { content } = matter(readFileSync(file, "utf8"));
+    const withAds = insertArticleAdSlots(content, adPolicyForPillar(pillar)).source;
+    for (const s of [content, withAds]) {
+      const r = insertInlineQuoteFormTag(s);
+      assert.ok(r.inserted, `${slug}: form not inserted`);
+      const lines = r.source.split("\n");
+      const at = lines.indexOf("<InlineQuoteSection />");
+      const prevH = [...lines.slice(0, at)].reverse().find((l) => l.startsWith("## "));
+      const nextH = lines.slice(at + 1).find((l) => l.startsWith("## "));
+      assert.ok(prevH && nextH, `${slug}: form not between two H2s`);
+      assert.ok(
+        !splitsNumberedSeries(prevH.slice(3), nextH.slice(3)),
+        `${slug}: form between "${prevH}" and "${nextH}"`
+      );
+      assert.doesNotMatch(nextH, /^## (Step|Cause) \d/, `${slug}: form lands above "${nextH}"`);
+    }
+  });
+}
