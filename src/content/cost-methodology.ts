@@ -173,30 +173,31 @@ export const COST_METHODOLOGY: Record<string, CostMethodologyEntry> = {
     ],
   },
   "garbage-disposal-replacement": {
-    reviewedOn: "October 2026",
+    reviewedOn: "December 2026",
     materialFactors: [
-      "½ HP unit (InSinkErator Badger 1, Moen GX50C): $85–$130.",
-      "¾ HP mid-range (Badger 5, Waste King L-8000): $130–$200.",
-      "1 HP premium (Evolution Excel, stainless): $250–$400.",
+      "⅓ HP unit: $75–$125 (HomeGuide).",
+      "½ HP unit (e.g. InSinkErator Badger 5): $100–$150 (HomeGuide).",
+      "¾ HP unit: $125–$300 (HomeGuide).",
+      "1 HP unit: $175–$400 (HomeGuide).",
       "Plumber's putty, supply gasket, splash guard: $5–$15.",
     ],
     laborFactors: [
-      "Plumber service-call minimum: $135–$285 (2-hour minimum standard).",
+      "Labor to replace: $100–$250 (HomeGuide).",
       "Like-for-like disposal swap: 30–45 minutes of actual work.",
-      "Hardwired-to-plug conversion: 15 extra minutes + $20–$40 plug-in kit.",
+      "Hardwired-to-plug conversion: 15 extra minutes plus a plug-in kit.",
     ],
     permitFactors: [
       "Garbage disposal replacement: no permit in almost every US jurisdiction.",
       "Adding a disposal where none existed (new circuit, dishwasher tee): may require electrical + plumbing permits.",
     ],
     regionalFactors: [
-      "High-cost metros: 20–35% above the typical hired-install range.",
-      "After-hours / weekend rates: typically 1.5–2× standard.",
+      "High-cost metros: above the typical hired-install range.",
+      "After-hours / weekend rates: higher than standard.",
     ],
     complexityFactors: [
       "Corroded/seized old mount ring: +30 minutes of labor + putty cleanup.",
       "Replacing the trap arm and tailpiece because they leak after install: $20–$40 parts.",
-      "Wiring upgrades for a heavier unit (1 HP draws ~9A): consult an electrician.",
+      "Wiring upgrades for a heavier unit: consult an electrician.",
     ],
   },
   "gutter-cleaning-cost": {
