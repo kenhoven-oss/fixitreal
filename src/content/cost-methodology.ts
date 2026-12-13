@@ -179,12 +179,12 @@ export const COST_METHODOLOGY: Record<string, CostMethodologyEntry> = {
       "½ HP unit (e.g. InSinkErator Badger 5): $100–$150 (HomeGuide).",
       "¾ HP unit: $125–$300 (HomeGuide).",
       "1 HP unit: $175–$400 (HomeGuide).",
-      "Plumber's putty, supply gasket, splash guard: $5–$15.",
+      "Mounting gasket: $10–$15; power cord kit: $10–$15 (HomeGuide). Plumber's putty is not priced in the sources checked.",
     ],
     laborFactors: [
       "Labor to replace: $100–$250 (HomeGuide).",
-      "Like-for-like disposal swap: 30–45 minutes of actual work.",
-      "Hardwired-to-plug conversion: 15 extra minutes plus a plug-in kit.",
+      "Like-for-like disposal swap: 1 to 3 hours (HomeGuide); HomeAdvisor estimates about one hour.",
+      "Hardwired-to-plug conversion: a power cord kit ($10–$15, HomeGuide), plus an outlet under the sink if there is none.",
     ],
     permitFactors: [
       "Garbage disposal replacement: no permit in almost every US jurisdiction.",
@@ -195,8 +195,8 @@ export const COST_METHODOLOGY: Record<string, CostMethodologyEntry> = {
       "After-hours / weekend rates: higher than standard.",
     ],
     complexityFactors: [
-      "Corroded/seized old mount ring: +30 minutes of labor + putty cleanup.",
-      "Replacing the trap arm and tailpiece because they leak after install: $20–$40 parts.",
+      "Corroded/seized old mount ring: extra labor and putty cleanup.",
+      "Replacing the trap arm and tailpiece because they leak after install: extra parts.",
       "Wiring upgrades for a heavier unit: consult an electrician.",
     ],
   },
