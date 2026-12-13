@@ -189,3 +189,14 @@ export function quotePageVisible(
 ): boolean {
   return config.formEnabled || vercelEnv === "preview" || vercelEnv === "development" || vercelEnv === undefined;
 }
+
+/**
+ * Whether an article's region gets the Networx lead path (quote CTA box,
+ * referral call line, embedded form). The referral line is a US number and
+ * the quote form matches US homeowners with contractors, so pages written for
+ * Canadian readers (`region: "CA"`) show none of it (FixItReal ticket F-03,
+ * 2026-12-13). Sitewide header and footer navigation are not affected.
+ */
+export function networxServesRegion(region: "US" | "CA" | undefined): boolean {
+  return region !== "CA";
+}
