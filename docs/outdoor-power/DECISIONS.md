@@ -8,6 +8,7 @@ Format: date — decision — who decided — reason.
 - 2026-12-14 — Do not target "lawn mower carburetor" and other shopping or "near me" terms with articles — Claude (Opus) — Live SERP is all retailers; local-service intent.
 - 2026-12-14 — Phase 1 is docs only; engine rebuild and mower module deferred — Ken (chat, 17:16 ET) — Usage allowance at about 70% today.
 - 2026-12-14 — Proceed with the repair center; the ~$500/month aggressive scenario is a worthwhile target — Ken (chat, 17:16 ET) — Plan aims for top-3 rankings, with generator content (highest CPC) prioritised for ad value.
+- 2026-12-14 — Handoff steps 1–2 shipped (PR #102): tool page retitled to troubleshooting intent; article embed gets no-start focus, no hash sync, nested headings; analytics events gain `placement`; `KEYWORD-MAP.md` added — Claude (Opus), Ken said "do it" — Review C2/C3.
 
 ## Reviews actually performed
 

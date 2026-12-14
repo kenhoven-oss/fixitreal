@@ -49,6 +49,8 @@ Both target "won't start", which splits ranking signals between two FixItReal pa
 
 ### C3. Put the diagnostic inside the article, not only on a separate tool page
 
+**Correction (14 Dec, during build):** the article already embedded the full tool; this review missed that. The embedded copy had two bugs (table-of-contents links wiped the visitor's answers through the shared URL hash, and the tool's h2 headings broke the article outline). Fixed in PR #102 with an `embedded` + `focus="wont-start"` mode. Handoff steps 1–2 are done.
+
 The article is what ranks for problem searches. AI overviews answer with lists, so a separate tool URL rarely wins a "won't start" search on its own. The interactive narrowing should sit on the page that ranks.
 
 **Instruction:**
