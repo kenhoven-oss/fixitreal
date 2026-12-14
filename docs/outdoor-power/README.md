@@ -21,7 +21,7 @@ This folder is the single source of truth for the project. Read it before doing 
 ## Status (update at the end of every session)
 
 - 14 Dec 2026: Phase 1 research and architecture written. No site code changed. Independent Opus review requested (see `REVIEW-OPUS.md`). Opus self-review done (not independent): approve with corrections; follow the handoff table in `REVIEW-OPUS-RESULT.md`. Fable has reviewed nothing yet.
-- 14 Dec 2026: handoff steps 1–2 shipped (PR #102). Next: step 3 (index requests), step 4 (engine model number guide).
+- 14 Dec 2026: handoff steps 1–2 shipped (PR #102); step 4 model-number guide (PR #103); carburetor guide (PR #104, text only); HRP registry row (HRP PR #147); competitor gap research (`02-research.md` §5). Next: index requests for the new URLs, then the generator module (scope C4, Opus safety review).
 
 ## Ground rules that apply to every task here
 
