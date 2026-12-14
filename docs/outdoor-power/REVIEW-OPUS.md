@@ -1,6 +1,6 @@
 # Opus architecture review request
 
-Status: NOT YET REVIEWED. When the review happens, record the reviewer, date and outcome in `DECISIONS.md`.
+Status: reviewed 14 Dec 2026 by Opus 5.5 in the same session that wrote the plan (not independent). Result: `REVIEW-OPUS-RESULT.md`. When the review happens, record the reviewer, date and outcome in `DECISIONS.md`.
 
 ## Read first
 

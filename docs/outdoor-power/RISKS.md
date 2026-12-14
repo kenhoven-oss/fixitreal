@@ -10,5 +10,5 @@
 | 6 | Image licensing mistakes | Legal exposure | Original SVGs and Ken's photos first; license record and build check before any external image |
 | 7 | Search Console index-request quota shared across three sites | Slow indexing | Queue new URLs behind existing priorities |
 | 8 | Low CPC niche | Revenue below target | Prioritise generator content; internal links to FixItReal's higher-value pages |
-| 9 | Ken's illustrations directive was cut off ("Use Opus to review complex and…") | A rule may be missing | Ask Ken to re-send the end |
+| 9 | Illustrations directive (full version received 14 Dec): Opus must review complex and safety-critical technical illustrations; Amazon product images only through authorized means | Inaccurate diagrams; image policy breach | Opus diagram check in handoff step 6; text links until Creators API eligibility (`REVIEW-OPUS-RESULT.md` H4) |
 | 10 | Keyword gaps: mower surging and smoking, pressure-washer symptoms not pulled | Roadmap built on partial data | Pull before the relevant build |

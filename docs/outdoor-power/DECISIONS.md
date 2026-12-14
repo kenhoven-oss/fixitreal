@@ -11,4 +11,4 @@ Format: date — decision — who decided — reason.
 
 ## Reviews actually performed
 
-- None yet. Opus architecture review: requested (`REVIEW-OPUS.md`). Fable review: planned for 19–20 Dec 2026 (`REVIEW-FABLE.md`).
+- 2026-12-14 — Opus 5.5 architecture review, result in `REVIEW-OPUS-RESULT.md`. NOT independent: same model and same session that wrote the plan. Verdict: approve with corrections (freeze snow blower engine until 1 Feb, one search intent per URL, diagnostic embedded in articles, generator scope line, projections corrected). Independent Fable review: planned for 19–20 Dec 2026 (`REVIEW-FABLE.md`).
