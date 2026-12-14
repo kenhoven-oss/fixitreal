@@ -80,6 +80,7 @@ const AVOID_ADJACENT = new Set([
   "StateCostLinks",
   "ContractorRedFlagsBlock",
   "DewPointCalculator",
+  "SnowBlowerTroubleshooter",
   "CondensationDecisionTree",
   "FurnaceColdAirDecisionTree",
   "FrozenPipesDecisionTree",
