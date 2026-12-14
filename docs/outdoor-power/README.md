@@ -1,0 +1,31 @@
+# Outdoor Power Equipment Repair Center: project file
+
+Owner: Ken Hoven. Started 14 Dec 2026 from Ken's master directive ("FixItReal.com Outdoor Power Equipment Repair Center") and his follow-up directive on photography and illustrations. Both arrived cut off: the first was re-sent in full; the illustrations directive ends mid-sentence ("Use Opus to review complex and…"), so its last rule is unknown.
+
+This folder is the single source of truth for the project. Read it before doing anything; it exists so nobody (Sonnet, Opus, Fable or a human) has to repeat research.
+
+| File | What it holds |
+|---|---|
+| `01-baseline.md` | Pre-development baseline of the live site and the rollback plan |
+| `02-research.md` | Keyword and competitor findings, with the data source for every number |
+| `03-architecture.md` | Proposed architecture: engine, data model, URLs, parts and affiliate, ads, images and diagrams, SEO and safety gates |
+| `04-roadmap.md` | Prioritised, season-driven build order |
+| `05-projections.md` | Conservative, moderate and aggressive scenarios. All assumptions labelled |
+| `DECISIONS.md` | Decision log (append-only) |
+| `RISKS.md` | Open risks and unresolved questions |
+| `REVIEW-OPUS.md` | Self-contained architecture review request for Opus |
+| `REVIEW-FABLE.md` | Consolidated review package for Fable (weekend of 19–20 Dec 2026) |
+| `research/keywords-2026-12-14.csv` | Raw keyword export (222 rows, OpenRush search index, US) |
+
+## Status (update at the end of every session)
+
+- 14 Dec 2026: Phase 1 research and architecture written. No site code changed. Independent Opus review requested (see `REVIEW-OPUS.md`). Fable has reviewed nothing yet.
+
+## Ground rules that apply to every task here
+
+1. FixItReal's existing URLs, rankings, revenue and running jobs are protected. Incremental, reversible changes only.
+2. No fabricated part numbers, compatibility, specifications, prices, statistics, experience, testing, reviews or credentials. Unverified compatibility → a labelled parts-search link with a "verify your model and engine number" instruction.
+3. Safety is a publication gate (see `03-architecture.md` §8). Never advise bypassing an interlock, guard or safety switch. No generator backfeeding.
+4. Every externally sourced image needs a license record before it ships (`03-architecture.md` §7).
+5. Never claim another model reviewed something unless that review happened and is recorded in `DECISIONS.md`.
+6. Measured numbers and projections are always labelled as such.
