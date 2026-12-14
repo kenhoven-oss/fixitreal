@@ -1,0 +1,223 @@
+keyword,seed,volume,cpc,intent,peak_month,peak_vol,low_vol
+craftsman snowblower won't start,snow blower,590,2.22,transactional,2026-01,2900,20
+toro snow blower won't start,snow blower,480,0.02,transactional,2026-01,1900,20
+ariens snowblower won't start,snow blower,480,0.59,transactional,2026-01,2400,40
+craftsman snowblower won't start after sitting,snow blower,170,0.02,transactional,2026-01,720,10
+cub cadet snow blower won't start,snow blower,480,0.06,transactional,2026-01,1600,10
+snow blower not starting,snow blower,480,0.03,transactional,2026-01,2400,10
+echo leaf blower won't start,snow blower,170,2.05,transactional,2026-11,480,40
+troy bilt snow blower won't start,snow blower,390,0.83,transactional,2026-01,1600,10
+stihl leaf blower won't start,snow blower,170,1.85,transactional,2025-11,320,50
+troy-bilt snow blower won't start,snow blower,320,1.92,transactional,2026-01,1600,10
+leaf blower won't start,snow blower,390,0.14,transactional,2026-11,1000,110
+snowblower auger won't turn,snow blower,170,,transactional,2026-01,720,10
+snowblower won't start after summer,snow blower,110,,transactional,2025-11,720,0
+snowblower starts but wont stay running,snow blower,170,0.03,informational,2026-01,880,10
+my snowblower won't start,snow blower,260,1.47,transactional,2026-01,1000,20
+blower motor is not working,snow blower,260,,transactional,2026-08,480,140
+husqvarna leaf blower won't start,snow blower,170,0.26,transactional,2026-11,390,40
+craftsman leaf blower won't start,snow blower,110,0.04,transactional,2026-11,390,30
+echo blower won't start,snow blower,140,0.06,transactional,2026-08,210,50
+stihl blower won't start,snow blower,140,,transactional,2026-08,210,40
+snowblower won't stay running,snow blower,170,0.02,transactional,2026-01,1000,10
+leaf blower doesn't start,snow blower,140,0.03,transactional,2026-11,390,30
+homelite weed wacker will not start,snow blower,140,,transactional,2026-05,260,30
+be pressure washers,pressure washer,1900,1.43,transactional,2026-05,2900,880
+under pressure pressure washing,pressure washer,480,14.62,commercial,2026-04,720,260
+manatee pressure washer supply,pressure washer,320,2.35,commercial,2025-11,480,260
+washer lines,pressure washer,320,0.82,transactional,2026-11,390,260
+panhandle pressure washing,pressure washer,320,,commercial,2026-04,480,210
+pressure wash gutters,pressure washer,590,1.86,transactional,2026-05,880,320
+panhandle power wash supply,pressure washer,480,5.32,commercial,2026-08,590,390
+hydrowash pressure washing,pressure washer,480,1.15,commercial,2026-05,880,260
+splash pressure washing,pressure washer,170,,commercial,2026-10,210,50
+earthwise pressure washer,pressure washer,260,0.49,transactional,2026-06,480,90
+how water pressure washer,pressure washer,110,4.57,informational,2026-02,170,90
+atlantic pressure washers,pressure washer,480,14.18,commercial,2026-04,880,260
+exterior house pressure washing,pressure washer,480,8.88,commercial,2026-10,880,170
+pressure washing house exterior,pressure washer,480,15.13,commercial,2026-10,880,170
+do pressure washers use a lot of water,pressure washer,140,,informational,2026-06,260,40
+pressure washer surging,pressure washer,140,,transactional,2026-05,260,50
+pressure washing damage,pressure washer,210,,commercial,2026-08,320,110
+hydra pressure washing,pressure washer,210,1.27,commercial,2026-05,320,110
+pressure washing spring tx,pressure washer,390,7.62,commercial,2026-03,720,260
+pressure washing franchise,pressure washer,170,6.54,commercial,2026-03,390,110
+pressure washing water recovery system,pressure washer,110,5.47,transactional,2026-11,140,70
+pressure washer accidents,pressure washer,110,,informational,2026-07,140,50
+pressure washers rated,pressure washer,140,1.95,transactional,2026-05,260,50
+gladiator pressure washing,pressure washer,140,,commercial,2026-04,260,50
+pressure washer supply center,pressure washer,320,9.53,navigational,2026-05,390,170
+pressure washer pump water,pressure washer,210,1.1,transactional,2026-03,320,170
+power washer water supply,pressure washer,210,0.33,transactional,2026-05,480,30
+pressure washer water supply,pressure washer,210,0.33,transactional,2026-05,480,30
+washer fluid line,pressure washer,260,0.28,transactional,2026-02,320,170
+pressure washing contracts,pressure washer,210,11.46,commercial,2026-03,390,170
+pressure washer leaking water from bottom,pressure washer,110,,informational,2026-05,210,30
+pressure washers of alabama,pressure washer,170,,commercial,2026-07,260,110
+h2o pressure washing,pressure washer,140,74.14,commercial,2026-06,210,70
+northern pressure washers,pressure washer,140,1.19,navigational,2026-04,210,90
+can pressure washers get wet,pressure washer,140,,informational,2026-06,260,50
+pressure washing huntington,pressure washer,140,3.18,informational,2026-03,260,70
+washer leaking water underneath,pressure washer,110,0.27,transactional,2026-11,260,70
+psi for pressure washing driveway,pressure washer,110,1.48,transactional,2026-06,170,50
+poseidon pressure washing,pressure washer,110,21.3,commercial,2026-03,260,70
+pressure wash carolina,pressure washer,110,11.5,commercial,2026-06,170,40
+stihl chainsaw won't start,chainsaw,590,0.02,transactional,2026-08,880,320
+chainsaw doesn't start,chainsaw,880,0.02,informational,2026-10,1300,480
+echo chainsaw won't start,chainsaw,170,,transactional,2026-08,320,90
+stihl weed eater won't start,chainsaw,480,,transactional,2026-07,880,50
+stihl trimmer won't start,chainsaw,480,,transactional,2026-07,880,50
+stihl weed eater will not start,chainsaw,480,,informational,2026-07,880,50
+stihl weedeater won't start,chainsaw,480,,transactional,2026-07,880,50
+stihl chainsaw not starting,chainsaw,320,,informational,2026-07,480,140
+stihl chainsaw will not start,chainsaw,320,3.4,informational,2026-07,480,140
+stihl chainsaw doesn't start,chainsaw,320,3.4,transactional,2026-07,480,140
+stihl chainsaw does not start,chainsaw,320,3.4,informational,2026-07,480,140
+stihl ms250 won't start,chainsaw,210,,transactional,2026-08,320,90
+chainsaw won't stay running,chainsaw,260,,informational,2026-10,320,170
+husqvarna chainsaw won't start,chainsaw,170,0.07,transactional,2026-07,260,70
+why won't my stihl chainsaw start,chainsaw,170,,informational,2026-06,260,50
+my stihl chainsaw won't start,chainsaw,140,,transactional,2026-08,260,30
+my stihl chainsaw wont start,chainsaw,170,0.51,transactional,2026-08,260,30
+vevor chainsaw won t start,chainsaw,140,1.19,transactional,2026-10,260,30
+stihl chainsaw won't stay running,chainsaw,110,0.02,transactional,2026-10,140,70
+stihl chainsaw will not stay running,chainsaw,110,0.05,informational,2026-10,140,70
+poulan chainsaw won't start,chainsaw,110,,transactional,2026-10,140,50
+chainsaw starts but won't stay running,chainsaw,110,0.19,informational,2026-11,210,30
+stihl weed eater won't stay running,chainsaw,110,,transactional,2026-07,210,10
+lawn mower,lawn mower,368000,0.73,transactional,2026-04,673000,135000
+automatic lawn mower,lawn mower,135000,1.54,transactional,2026-07,201000,27100
+toro lawn mower,lawn mower,74000,0.61,transactional,2026-04,165000,18100
+ryobi lawn mower,lawn mower,40500,0.35,transactional,2026-05,74000,12100
+mower,lawn mower,49500,0.96,transactional,2026-08,74000,27100
+craftsman lawn mower,lawn mower,33100,0.52,transactional,2026-05,60500,8100
+lawn mower repair,lawn mower,40500,2.68,commercial,2026-08,74000,9900
+gas lawn mower,lawn mower,33100,0.56,transactional,2026-05,60500,9900
+john deere zero turn mowers,lawn mower,33100,1.39,transactional,2026-03,90500,12100
+zero turn lawn mower,lawn mower,33100,0.87,transactional,2025-12,60500,14800
+husqvarna lawn mower,lawn mower,33100,0.67,transactional,2026-04,74000,8100
+reel mower,lawn mower,27100,0.56,transactional,2026-05,60500,6600
+lowes lawn mower,lawn mower,40500,0.48,transactional,2026-04,90500,8100
+john deere lawn mowers,lawn mower,27100,1.2,transactional,2026-05,40500,12100
+lawn mower ryobi,lawn mower,40500,0.35,transactional,2026-05,74000,12100
+lawn mower fixer,lawn mower,40500,2.49,commercial,2026-08,60500,9900
+greenworks lawn mower,lawn mower,22200,1.11,transactional,2026-05,33100,5400
+electric mower,lawn mower,18100,1.07,transactional,2026-05,33100,4400
+craftsman lawn mower parts,lawn mower,9900,0.75,transactional,2026-07,18100,1900
+best electric lawn mower,lawn mower,12100,1.11,commercial,2026-05,27100,2900
+dewalt lawn mower,lawn mower,14800,0.41,transactional,2026-05,27100,4400
+manual lawn mower,lawn mower,14800,0.34,transactional,2026-05,22200,3600
+lawn mower parts,lawn mower,9900,0.91,transactional,2026-06,18100,2900
+manscaped lawn mower 4.0,lawn mower,12100,1.92,transactional,2025-12,18100,9900
+stihl lawn mower,lawn mower,18100,0.86,transactional,2026-04,49500,2900
+troy bilt lawn mower,lawn mower,18100,0.55,transactional,2026-05,33100,6600
+briggs and stratton lawn mower,lawn mower,18100,0.59,transactional,2026-04,40500,8100
+milwaukee lawn mower,lawn mower,14800,0.8,transactional,2026-05,22200,5400
+husqvarna automower,lawn mower,14800,1.3,transactional,2026-04,27100,6600
+husqvarna weed eater,lawn mower,18100,0.63,transactional,2026-08,33100,4400
+mexican lawn mower,lawn mower,14800,,transactional,2026-01,22200,8100
+best zero turn mower,lawn mower,18100,0.8,commercial,2026-04,33100,4400
+ryobi electric lawn mower,lawn mower,9900,0.4,transactional,2026-06,14800,2900
+toro smartstow lawn mower,lawn mower,18100,0.41,transactional,2026-04,110000,110
+cordless lawn mower,lawn mower,9900,0.73,transactional,2026-08,14800,2900
+ryobi mower,lawn mower,6600,0.36,transactional,2026-06,12100,1900
+best lawn mower,lawn mower,9900,1.23,commercial,2026-04,22200,2400
+snapper lawn mower,lawn mower,12100,0.6,transactional,2026-06,22200,3600
+gas powered lawn mower,lawn mower,12100,0.67,transactional,2026-08,27100,3600
+electric hedge trimmer,lawn mower,8100,0.79,transactional,2026-08,12100,2400
+electric lawn mower cordless,lawn mower,8100,0.94,transactional,2026-04,22200,2400
+honda lawn mower parts,lawn mower,4400,0.91,transactional,2026-08,8100,1300
+cheap lawn mowers,lawn mower,12100,0.52,transactional,2026-04,27100,1900
+toro lawn mower parts,lawn mower,6600,0.79,transactional,2026-05,12100,1600
+best battery powered lawn mower,lawn mower,6600,1.0,commercial,2026-05,12100,1300
+kubota lawn mowers zero turn,lawn mower,14800,1.32,transactional,2026-06,22200,4400
+lymow one plus robotic lawn mower,lawn mower,4400,3.59,transactional,2026-05,18100,0
+worx lawn mower,lawn mower,4400,1.11,transactional,2026-05,9900,880
+husqvarna leaf blower,lawn mower,8100,0.83,transactional,2026-11,22200,4400
+craftsman leaf blower,lawn mower,8100,0.63,transactional,2026-11,18100,2900
+cub cadet lawn mower,lawn mower,8100,0.72,transactional,2026-05,14800,3600
+reel lawn mower,lawn mower,5400,0.43,transactional,2026-05,9900,1600
+used lawn mowers,lawn mower,9900,0.56,transactional,2026-04,22200,1900
+murray lawn mower,lawn mower,8100,0.27,transactional,2026-05,14800,2400
+electric push mower,lawn mower,6600,0.85,transactional,2026-05,12100,1000
+lawn mower spark plug,lawn mower,8100,0.43,transactional,2026-05,18100,1900
+batteries for ryobi lawn mower,lawn mower,3600,0.38,transactional,2026-05,6600,880
+manscaped lawn mower,lawn mower,5400,4.05,transactional,2026-11,12100,3600
+ryobi 40v lawn mower,lawn mower,6600,0.3,transactional,2026-06,12100,1900
+echo lawn mower,lawn mower,6600,0.4,transactional,2026-06,9900,1300
+yarbo lawn mower,lawn mower,1600,2.48,transactional,2026-06,3600,590
+dewalt mower,lawn mower,4400,0.6,transactional,2026-06,8100,1000
+powersmart lawn mower,lawn mower,6600,0.57,transactional,2026-07,9900,1300
+toro electric lawn mower,lawn mower,4400,0.6,transactional,2026-05,8100,1300
+milwaukee mower,lawn mower,6600,0.88,transactional,2026-04,12100,1900
+harbor freight lawn mower,lawn mower,6600,0.35,transactional,2026-05,12100,1000
+exmark zero turn mower,lawn mower,8100,0.99,transactional,2026-06,14800,1600
+lowes electric lawn mower,lawn mower,5400,0.93,transactional,2026-05,9900,1300
+lawn mower carburetor,lawn mower,8100,0.44,transactional,2026-05,14800,1900
+best self propelled lawn mower,lawn mower,6600,0.63,commercial,2026-04,14800,1300
+best electric mower,lawn mower,4400,1.19,commercial,2026-04,9900,880
+yardmax lawn mower,lawn mower,4400,0.31,transactional,2026-04,9900,880
+manual reel mower,lawn mower,8100,0.39,transactional,2026-08,18100,880
+best push lawn mower,lawn mower,8100,0.61,commercial,2026-04,18100,1300
+mammotion luba 3 awd robotic lawn mower,lawn mower,9900,1.59,transactional,2026-04,40500,0
+john deere push mower,lawn mower,5400,0.57,transactional,2026-04,12100,1600
+small lawn mower,lawn mower,5400,0.53,transactional,2026-05,12100,1600
+kubota lawn mowers,lawn mower,6600,1.08,transactional,2026-06,9900,2400
+senix lawn mower,lawn mower,3600,1.4,transactional,2026-04,6600,880
+yard machine lawn mower,lawn mower,6600,0.52,transactional,2026-05,12100,1900
+best battery lawn mower,lawn mower,5400,0.92,commercial,2026-04,12100,1300
+vevor push lawn sweeper,lawn mower,4400,0.97,transactional,2026-11,8100,880
+best self propelled gas lawn mower,lawn mower,5400,0.66,commercial,2026-04,12100,880
+commercial lawn mower,lawn mower,6600,1.15,transactional,2026-08,9900,2900
+ryobi lawn mower 40v,lawn mower,5400,0.27,transactional,2026-04,14800,1600
+ryobi lawn mower battery,lawn mower,5400,0.48,transactional,2026-05,12100,1600
+ace hardware lawn mowers,lawn mower,5400,0.53,transactional,2026-04,12100,880
+lawn mower jack,lawn mower,6600,0.47,transactional,2026-08,12100,1300
+craftsman lawn mower blades,lawn mower,4400,0.35,transactional,2026-05,8100,720
+best gas lawn mower,lawn mower,5400,0.66,commercial,2026-05,9900,1000
+toro recycler lawn mower,lawn mower,6600,0.57,transactional,2026-05,14800,1000
+menards lawn mowers,lawn mower,6600,0.75,transactional,2026-05,18100,480
+lawn mower engine,lawn mower,5400,0.68,transactional,2026-05,8100,2400
+electric reel mower,lawn mower,3600,0.58,transactional,2026-06,6600,720
+makita lawn mower,lawn mower,2900,0.84,transactional,2026-05,5400,1000
+craftsman mower,lawn mower,4400,0.73,transactional,2026-04,8100,1000
+craftsman self propelled lawn mower,lawn mower,4400,0.45,transactional,2026-05,8100,880
+dewalt electric lawn mower,lawn mower,2900,0.53,transactional,2026-06,5400,720
+husqvarna lawn mower parts,lawn mower,3600,1.09,transactional,2026-04,8100,880
+manscaped lawn mower 5.0 ultra,lawn mower,3600,3.73,transactional,2026-06,9900,1300
+chainsaw won't start,trimmer,880,0.02,informational,2026-10,1300,480
+ryobi string trimmer will not start,trimmer,140,,informational,2026-05,390,20
+ryobi string trimmer won't start,trimmer,140,,transactional,2026-05,390,20
+garage won t close nothing blocking sensor,trimmer,140,49.05,transactional,2026-06,210,70
+lawn mower won't start,riding mower,5400,0.11,informational,2026-05,9900,880
+lawn mower starts then dies,riding mower,2400,0.04,informational,2026-05,5400,390
+lawn mower not starting,riding mower,1300,0.06,informational,2026-05,2900,260
+my lawn mower won't start,riding mower,1000,0.21,transactional,2026-05,2400,170
+mower won't start,riding mower,1000,0.08,informational,2026-05,1900,110
+lawn mower won't stay running,riding mower,880,0.02,transactional,2026-05,1600,110
+toro lawn mower won't start,riding mower,1000,1.38,transactional,2026-05,1900,260
+lawn mower won't start after winter,riding mower,720,0.08,transactional,2026-04,3600,30
+lawn mower will not stay running,riding mower,880,0.02,informational,2026-05,1600,110
+lawn mower won't turn over,riding mower,880,0.09,transactional,2026-04,1900,170
+ryobi lawn mower not starting,riding mower,480,3.64,informational,2026-05,880,90
+riding lawn mower will not start,riding mower,590,0.13,informational,2026-05,1300,110
+craftsman lawn mower not starting,riding mower,260,,informational,2026-05,480,40
+craftsman riding mower won't start,riding mower,110,4.34,transactional,2026-05,210,30
+honda lawn mower won't start,riding mower,480,0.24,transactional,2026-04,1000,140
+toro lawn mower not starting,riding mower,590,0.28,informational,2026-04,1300,110
+mower starts then dies,riding mower,590,0.07,informational,2026-04,1300,70
+john deere mower won't start,riding mower,110,0.67,transactional,2026-04,260,20
+lawn mower turns over but wont start,riding mower,320,,informational,2026-05,590,70
+troy bilt riding mower won t start no clicking noise,riding mower,210,,transactional,2026-05,390,20
+craftsman lawn mower won't start,riding mower,480,0.83,transactional,2026-05,880,110
+lawn mower will start but wont stay running,riding mower,390,0.02,informational,2026-05,880,50
+self propelled lawn mower not propelling,riding mower,170,1.3,transactional,2026-05,390,10
+lawn mower starts but won't stay running,riding mower,480,0.16,transactional,2026-08,880,50
+lawn mower won't start troubleshooting,riding mower,110,0.19,transactional,2026-04,320,20
+craftsman riding lawn mower won t start no clicking,riding mower,260,,transactional,2026-08,480,40
+riding mower turns over but wont start,riding mower,140,0.05,informational,2026-05,320,20
+craftsman riding lawn mower won't start no clicking,riding mower,260,,transactional,2026-08,480,40
+toro push mower won't start,riding mower,260,,transactional,2026-04,590,40
+ryobi 40v lawn mower won't start,riding mower,170,,transactional,2026-04,320,40
+snow blower won't start,leaf blower,1900,0.22,transactional,2026-01,12100,210
+outdoor unit not running,leaf blower,170,,informational,2026-08,480,30

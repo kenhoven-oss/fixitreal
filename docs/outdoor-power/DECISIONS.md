@@ -1,0 +1,14 @@
+# Decision log (append-only)
+
+Format: date — decision — who decided — reason.
+
+- 2026-12-14 — Build the outdoor power repair center inside FixItReal, not as a new site — Ken (directive), Claude recommended — New domain starts with no authority; FixItReal already earns traffic and has the snow blower tool.
+- 2026-12-14 — Snow blowers first, generators and carburetor cleaning in January, lawn mowers before March — Claude (Opus), per directive season order — Measured seasonal peaks (`02-research.md`).
+- 2026-12-14 — Generalise the existing snow blower engine rather than write a new one; golden-output test required before the old module is removed — Claude (Opus), proposal pending Opus review — Protects the live tool and its shared links.
+- 2026-12-14 — Do not target "lawn mower carburetor" and other shopping or "near me" terms with articles — Claude (Opus) — Live SERP is all retailers; local-service intent.
+- 2026-12-14 — Phase 1 is docs only; engine rebuild and mower module deferred — Ken (chat, 17:16 ET) — Usage allowance at about 70% today.
+- 2026-12-14 — Proceed with the repair center; the ~$500/month aggressive scenario is a worthwhile target — Ken (chat, 17:16 ET) — Plan aims for top-3 rankings, with generator content (highest CPC) prioritised for ad value.
+
+## Reviews actually performed
+
+- None yet. Opus architecture review: requested (`REVIEW-OPUS.md`). Fable review: planned for 19–20 Dec 2026 (`REVIEW-FABLE.md`).
