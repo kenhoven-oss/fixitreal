@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { MACHINES, brandsFor, getBrand, getMachine, getSource } from "@/lib/snow-blower/compat";
 import { SAFETY } from "@/lib/snow-blower/safety";
@@ -232,7 +233,11 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
               className="mt-1 w-full rounded-md border border-ink-300 px-3 py-2"
             />
             <p className="mt-1 text-sm text-ink-500">
-              Stays on your device. It is not saved, sent or added to the page address.
+              Stays on your device. It is not saved, sent or added to the page address.{" "}
+              <Link href="/advice/small-engine-model-number" className="underline">
+                Where to find it
+              </Link>
+              .
             </p>
           </div>
           {brand && (

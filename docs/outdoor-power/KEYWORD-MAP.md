@@ -10,7 +10,9 @@ Check this before creating or retitling any outdoor power page. Each target sear
 | snow blower not throwing snow | Not yet assigned. Covered by the tool's "throws little or no snow" symptom | Candidate article (pull data first) |
 | generator won't start; generator starts then dies; generator only runs on choke | Not yet assigned | Generator module (scope: `REVIEW-OPUS-RESULT.md` C4) |
 | clean small engine / lawn mower / snowblower / generator carburetor | Not yet assigned (one shared component guide) | Re-verify the 33,100 figure first |
-| find engine model number; where is the model number on a lawn mower / snow blower | Not yet assigned | Guide planned (`REVIEW-OPUS-RESULT.md` H5) |
+| find engine model number; where is the model number on a lawn mower / snow blower; Toro / Craftsman model number location | `/advice/small-engine-model-number` | Live 14 Dec 2026 (PR #103) |
+| lawn mower smoking; lawn mower smoking white | Not yet assigned | Mower build (second-priority symptom) |
+| pressure washer unloader valve | Not yet assigned | Pressure washer build |
 
 Not targeted: shopping terms ("lawn mower carburetor"), "near me" repair terms, brand × model combinations.
 

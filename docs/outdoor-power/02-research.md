@@ -62,3 +62,21 @@ Brand + symptom searches are numerous but individually small (typically 110–1,
 - Reddit / YouTube channel analysis beyond their SERP presence.
 - Pressure washer and tiller keyword clusters were pulled but returned mostly brand/shopping terms; a symptom-level pull ("pressure washer pulsing", "unloader valve") is still needed.
 - Mower "surging" and "white smoke" clusters (directive examples) were not in the returned sets; pull before the mower build.
+
+## 4. Addendum, 14 Dec 2026 evening (second keyword pull, OpenRush `research_keywords`, US)
+
+**Carburetor figure re-verified.** "clean lawn mower carburetor" returns 33,100/month average from the keyword tool itself (peak 74,000 in Apr–May 2026, low 2,400 in Nov). Several phrasings ("clean a lawn mower carburetor", "clean carburetor on lawn mower") return the identical number and trend: these are one grouped bucket, not separate demand. Count it once. "how to clean a carburetor on a lawn mower" is a separate bucket at 2,900.
+
+**Grouped variants inflate cluster totals slightly.** Collapsing rows with identical volume and trend: mower no-start 21,920 → ~20,780; snow blower 6,170 → ~6,000; chainsaw 5,120 → ~3,170. `05-projections.md` used the raw totals; the effect is within the projection's uncertainty but chainsaw demand is lower than first stated.
+
+| Cluster (new pull) | Head term avg / month | Peak | Notes |
+|---|---|---|---|
+| Lawn mower smoking | "lawn mower smoking white" 1,900; "lawn mower smoking" 1,000; "why is my lawn mower smoking" 880 | 3,600 (Apr–Aug) | Best mower symptom found after no-start; CPC ~$0.03 |
+| Lawn mower surging | "lawn mower surging" 320; "lawn mower engine surging" 210 | 720 (May) | Small |
+| Only runs on choke | "lawn mower only runs with choke on" 110 | 210 (May) | Small; fold into a carburetor/starts-then-dies page |
+| Snow blower not throwing snow | 170 | 880 (Jan) | Already covered by the tool's "throws little or no snow" symptom |
+| Snow blower parts (shopping) | "cub cadet snow blower shear pins" 1,000; "toro snow blower carburetor" 720 | 5,400 / 2,900 (Jan) | Parts intent: link from the shear pin and carburetor causes, do not target with articles |
+| Pressure washer | "pressure washer unloader valve" 4,400 (CPC $1.39); "pressure washer pulsing" 70 | 8,100 (May) | Unloader valve is the pressure washer opportunity, not "pulsing" |
+| Model number location | Toro and Craftsman variants ~90 each; "lawn mower model number" 30 | Apr–Jun | Small, as expected; the guide exists to support parts links (review H5), not for traffic |
+
+**Implication for the mower build (Feb–Mar):** symptom priority is no-start (largest), smoking (second), then starts-then-dies with surging and choke folded in. Carburetor cleaning stays the biggest single page.
