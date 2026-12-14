@@ -40,7 +40,29 @@ function Choice({
   );
 }
 
-export function SnowBlowerTroubleshooter() {
+/** The "won't start" symptom for each power type, used when the tool is embedded in the won't-start article. */
+const WONT_START: Record<"gas" | "battery" | "corded", string> = {
+  gas: "wont-start-gas",
+  battery: "wont-turn-on-battery",
+  corded: "wont-turn-on-corded",
+};
+
+type Props = {
+  /**
+   * Set when the tool sits inside an article. The tool then leaves the page
+   * address alone (so the article's table-of-contents links keep working and
+   * never wipe the visitor's answers), uses headings one level lower, and
+   * links to the full tool page with the visitor's answers.
+   */
+  embedded?: boolean;
+  /** Pre-select this symptom family once a machine is picked (embedded use). */
+  focus?: "wont-start";
+};
+
+export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}) {
+  const H2: "h2" | "h3" = embedded ? "h3" : "h2";
+  const H3: "h3" | "h4" = embedded ? "h4" : "h3";
+  const placement = embedded ? "article" : "tool";
   const [state, setState] = useState<ToolState>({ answers: {} });
   const [ready, setReady] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -51,6 +73,7 @@ export function SnowBlowerTroubleshooter() {
   // Restore from the URL hash once the page is in the browser.
   // Deferred one tick so the first client render matches the server HTML.
   useEffect(() => {
+    if (embedded) return; // embedded copies never read or write the page address
     const t = setTimeout(() => {
       // Only restore when there is something to restore, so an early click is never overwritten.
       if (window.location.hash.length > 1) setState(decodeState(window.location.hash));
@@ -65,16 +88,16 @@ export function SnowBlowerTroubleshooter() {
       clearTimeout(t);
       window.removeEventListener("hashchange", onHash);
     };
-  }, []);
+  }, [embedded]);
 
   // Keep the hash in step with the state so the result can be bookmarked.
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || embedded) return;
     const h = encodeState(state);
     encodeStateRef.current = h;
     const next = h ? `#${h}` : window.location.pathname + window.location.search;
     window.history.replaceState(null, "", next);
-  }, [state, ready]);
+  }, [state, ready, embedded]);
 
   const update = useCallback((patch: Partial<ToolState>) => {
     setState((s) => ({ ...s, ...patch }));
@@ -103,14 +126,16 @@ export function SnowBlowerTroubleshooter() {
   function pickMachine(m: MachineType) {
     setNotice(null);
     setFb({});
-    setState({ machine: m, answers: {} });
+    const preset = focus === "wont-start" ? WONT_START[getMachine(m).power] : undefined;
+    setState({ machine: m, symptom: preset, answers: {} });
+    if (preset) track("snowblower_symptom", { machine: m, symptom: preset, placement });
   }
 
   function pickSymptom(id: string) {
     setNotice(null);
     setFb({});
     update({ symptom: id, answers: {} });
-    if (machine) track("snowblower_symptom", { machine, symptom: id });
+    if (machine) track("snowblower_symptom", { machine, symptom: id, placement });
   }
 
   function answer(qid: string, oid: string) {
@@ -134,6 +159,7 @@ export function SnowBlowerTroubleshooter() {
       symptom: symptom?.id ?? "unknown",
       cause: cause.id,
       outcome,
+      placement,
     });
   }
 
@@ -143,9 +169,9 @@ export function SnowBlowerTroubleshooter() {
     <div className="space-y-8" id="troubleshooter">
       {/* 1. Machine type */}
       <section aria-labelledby="sb-step-1">
-        <h2 id="sb-step-1" className="font-serif text-2xl text-navy-900">
+        <H2 id="sb-step-1" className="font-serif text-2xl text-navy-900">
           1. What kind of snow blower is it?
-        </h2>
+        </H2>
         <p className="mt-1 text-ink-600">Pick the closest match. If you are not sure, read the descriptions.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {MACHINES.map((m) => (
@@ -160,9 +186,9 @@ export function SnowBlowerTroubleshooter() {
       {/* 2. Brand and model (optional) */}
       {machine && (
         <section aria-labelledby="sb-step-2">
-          <h2 id="sb-step-2" className="font-serif text-2xl text-navy-900">
+          <H2 id="sb-step-2" className="font-serif text-2xl text-navy-900">
             2. Brand and model <span className="text-base font-normal text-ink-500">(optional)</span>
-          </h2>
+          </H2>
           <p className="mt-1 text-ink-600">
             Only brands that sell this type are shown. Skipping this does not change the checks below.
           </p>
@@ -241,9 +267,9 @@ export function SnowBlowerTroubleshooter() {
       {/* 3. Symptom */}
       {machine && (
         <section aria-labelledby="sb-step-3">
-          <h2 id="sb-step-3" className="font-serif text-2xl text-navy-900">
+          <H2 id="sb-step-3" className="font-serif text-2xl text-navy-900">
             3. What is it doing?
-          </h2>
+          </H2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {symptoms.map((s) => (
               <Choice key={s.id} selected={state.symptom === s.id} onClick={() => pickSymptom(s.id)}>
@@ -264,9 +290,9 @@ export function SnowBlowerTroubleshooter() {
       {/* 4. Questions */}
       {symptom && machine && questions.length > 0 && (
         <section aria-labelledby="sb-step-4">
-          <h2 id="sb-step-4" className="font-serif text-2xl text-navy-900">
+          <H2 id="sb-step-4" className="font-serif text-2xl text-navy-900">
             4. A few quick questions <span className="text-base font-normal text-ink-500">(optional)</span>
-          </h2>
+          </H2>
           <p className="mt-1 text-ink-600">
             Answers only reorder the list below. &ldquo;Not sure&rdquo; never hides a check.
           </p>
@@ -291,9 +317,9 @@ export function SnowBlowerTroubleshooter() {
       {symptom && machine && ranked.length > 0 && (
         <section aria-labelledby="sb-results" className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="sb-results" className="font-serif text-2xl text-navy-900">
+            <H2 id="sb-results" className="font-serif text-2xl text-navy-900">
               Checks to try, in order
-            </h2>
+            </H2>
             <button
               type="button"
               onClick={() => window.print()}
@@ -343,10 +369,10 @@ export function SnowBlowerTroubleshooter() {
               return (
                 <li key={c.id} className="rounded-md border border-ink-200 bg-white p-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-serif text-xl text-navy-900">
+                    <H3 className="font-serif text-xl text-navy-900">
                       <span className="mr-2 text-amber-700">{r.position}.</span>
                       {c.title}
-                    </h3>
+                    </H3>
                     {r.matchedObservation && (
                       <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
                         Matches what you described
@@ -432,6 +458,16 @@ export function SnowBlowerTroubleshooter() {
             running, or you are not comfortable with a step, stop and call an authorized service dealer.
           </p>
         </section>
+      )}
+
+      {embedded && machine && (
+        <p className="text-sm text-ink-700">
+          Different problem, or want a link you can bookmark?{" "}
+          <a href={`/tools/snow-blower-troubleshooter#${encodeState(state)}`} className="underline">
+            Open the full snow blower troubleshooter
+          </a>{" "}
+          with your answers.
+        </p>
       )}
     </div>
   );

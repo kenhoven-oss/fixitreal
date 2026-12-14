@@ -13,9 +13,9 @@ import { SYMPTOMS } from "@/lib/snow-blower/symptoms";
 import { CAUSES } from "@/lib/snow-blower/causes";
 
 export const metadata = buildMetadata({
-  title: "Snow Blower Troubleshooter: Find Out Why It Won't Start",
+  title: "Snow Blower Troubleshooting Tool: Diagnose It Step by Step",
   description:
-    "Pick your snow blower type and what it is doing. Get safe checks in order, from fuel and spark to batteries, shear pins and clogs, with sources.",
+    "Pick your snow blower type and the problem: no start, surging, no throw, a stuck auger or a dead battery. Get safe checks in order, with sources.",
   path: "/tools/snow-blower-troubleshooter",
 });
 
