@@ -13,13 +13,14 @@ This folder is the single source of truth for the project. Read it before doing 
 | `05-projections.md` | Conservative, moderate and aggressive scenarios. All assumptions labelled |
 | `DECISIONS.md` | Decision log (append-only) |
 | `RISKS.md` | Open risks and unresolved questions |
-| `REVIEW-OPUS.md` | Self-contained architecture review request for Opus |
+| `REVIEW-OPUS.md` | Architecture review request |
+| `REVIEW-OPUS-RESULT.md` | Review result, required corrections and the revised execution order (supersedes `04-roadmap.md` where they differ) |
 | `REVIEW-FABLE.md` | Consolidated review package for Fable (weekend of 19–20 Dec 2026) |
 | `research/keywords-2026-12-14.csv` | Raw keyword export (222 rows, OpenRush search index, US) |
 
 ## Status (update at the end of every session)
 
-- 14 Dec 2026: Phase 1 research and architecture written. No site code changed. Independent Opus review requested (see `REVIEW-OPUS.md`). Fable has reviewed nothing yet.
+- 14 Dec 2026: Phase 1 research and architecture written. No site code changed. Independent Opus review requested (see `REVIEW-OPUS.md`). Opus self-review done (not independent): approve with corrections; follow the handoff table in `REVIEW-OPUS-RESULT.md`. Fable has reviewed nothing yet.
 
 ## Ground rules that apply to every task here
 

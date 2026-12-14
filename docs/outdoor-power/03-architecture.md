@@ -65,7 +65,8 @@ The tool is client-side; every tool page also renders, server-side: what the too
 - Photos: Ken's own photos first. External images only with a license record.
 - License record (`docs/outdoor-power/image-licenses.csv`, created when the first external image is added): filename, source URL, owner, license, commercial use (y/n), modification allowed (y/n), attribution text, verified date, verified by, pages using it.
 - Build check (to add): any image under `public/images/outdoor-power/` without a license row (or an `original` / `ken-photo` marker) fails `check-all`.
-- Not finished: Ken's illustrations directive was cut off at "Use Opus to review complex and…". The remaining rule is unknown.
+- Opus reviews complex and safety-critical technical illustrations before publication (Ken's illustrations directive, full version).
+- Amazon product images: authorized means only (Creators API once eligible); no scraping or caching. See `REVIEW-OPUS-RESULT.md` H3–H4 for image-search export and Amazon image rules.
 
 ## 8. Safety gate
 
