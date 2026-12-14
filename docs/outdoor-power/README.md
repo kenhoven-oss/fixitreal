@@ -21,6 +21,7 @@ This folder is the single source of truth for the project. Read it before doing 
 ## Status (update at the end of every session)
 
 - 14 Dec 2026: Phase 1 research and architecture written. No site code changed. Independent Opus review requested (see `REVIEW-OPUS.md`). Opus self-review done (not independent): approve with corrections; follow the handoff table in `REVIEW-OPUS-RESULT.md`. Fable has reviewed nothing yet.
+- 14 Dec 2026: handoff steps 1–2 shipped (PR #102). Next: step 3 (index requests), step 4 (engine model number guide).
 
 ## Ground rules that apply to every task here
 
