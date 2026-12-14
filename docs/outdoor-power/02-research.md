@@ -80,3 +80,45 @@ Brand + symptom searches are numerous but individually small (typically 110–1,
 | Model number location | Toro and Craftsman variants ~90 each; "lawn mower model number" 30 | Apr–Jun | Small, as expected; the guide exists to support parts links (review H5), not for traffic |
 
 **Implication for the mower build (Feb–Mar):** symptom priority is no-start (largest), smoking (second), then starts-then-dies with surging and choke folded in. Carburetor cleaning stays the biggest single page.
+
+## 5. Competitor weakness and keyword gaps (14 Dec 2026, 18:05 ET)
+
+Method: OpenRush `compare_keyword_coverage` (FixItReal vs lawnmowerfixed.com, lawnstuff.com, firewood-for-life.com, northsidepower.com, farmsunseed.com: 1,690 gap terms, top 100 by volume read) and a first run against wildwoodsmallenginerepair.com, jackssmallengines.com, ereplacementparts.com, repairclinic.com (top 100 dominated by "near me" and brand terms, discarded). Live SERPs fetched 23:06 UTC for four terms.
+
+### Gaps where the ranking competitor is weak (position 10–30)
+
+| Term | Avg / month | Who ranks, where | Fit for FixItReal |
+|---|---|---|---|
+| clean a lawn mower carburetor | 33,100 | lawnmowerfixed.com #14 | Now targeted (`/advice/clean-small-engine-carburetor`, PR #104) |
+| how to sharpen a chainsaw (+ by hand, sharpening a chainsaw) | 9,900 + 6,600 | firewood-for-life.com #17–23 | Strong: maintenance how-to, sharpening tools and chains are natural affiliate items |
+| change oil on lawn mower (5 variants) | 5,400 (CPC $1.91) | lawnmowerfixed.com #20–30 | Strong: maintenance how-to, oil is an affiliate item, spring peak |
+| how to start a Stihl chainsaw (10 variants) | 5,400 | firewood-for-life.com #20–24 | Good, from the Stihl manual; brand page justified by distinct procedure |
+| generator quieter | 14,800 | northsidepower.com #24 | Possible but safety-heavy (CO, never enclose a running generator); Opus review required |
+| generac generators repair | 14,800 (CPC $19.94) | northsidepower.com #29 | Mostly local-service intent; troubleshooting angle only |
+| gas chainsaws / inexpensive lawn mowers | 12,100–22,200 | firewood-for-life, lawnstuff #16–26 | Buying-guide intent; only with real sourcing (FixItReal `/tools/best-*` policy) |
+| cord of firewood dimensions | 9,900–14,800 | firewood-for-life.com #25–30 | Not FixItReal's lane; skip |
+
+### What the live results pages show
+
+| Query | Page one | Weakness |
+|---|---|---|
+| clean lawn mower carburetor | urbanorganicyield.com (2009), mexcavator.com (Nov 2026), Facebook, two YouTube videos; AI overview | #1 is a 2009 page; no manufacturer-sourced text page in the top 5 |
+| lawn mower smoking white (1,900) | Two Reddit threads, a Q&A, mexcavator.com, JustAnswer (2022), Facebook; AI overview cites Bethel Power, Briggs & Stratton | No authoritative text page ranks; strong mower target |
+| string trimmer won't start | JustAnswer (2010) #1, RepairClinic (Milwaukee page), forums, a 2019 blog | Old Q&A on top |
+| pressure washer unloader valve (4,400) | Parts sellers, Walmart, eBay, one explainer (thetotalwash.com) | Shopping-led; room for one "what it does / signs it failed" explainer |
+
+### Patterns across competitors
+
+1. Old content holds top spots (JustAnswer 2010, a 2009 carburetor page).
+2. Forums and social posts fill page one (Reddit, Facebook, JustAnswer), which means Google lacks a good text answer.
+3. Repair-shop sites (wildwoodsmallenginerepair.com, northsidepower.com) put their effort into "near me" city pages, not how-to depth.
+4. Parts sellers rank for symptom terms but don't diagnose.
+5. Nobody offers a step-by-step diagnostic tool.
+6. Few pages cite manufacturer documentation.
+7. Watch: mexcavator.com appears on two of four SERPs with Sep–Nov 2026 pages; a new, fast-moving competitor.
+
+### Added to the roadmap (not built)
+
+- Mower build (Feb–Mar): add "change lawn mower oil" and "lawn mower smoking white" pages alongside the no-start tool.
+- Chainsaw build: lead with "how to sharpen a chainsaw" and "how to start a Stihl chainsaw" (manual-sourced), then troubleshooting.
+- Pressure washer build: lead with the unloader valve explainer.
