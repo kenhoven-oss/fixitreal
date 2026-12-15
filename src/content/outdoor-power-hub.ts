@@ -36,7 +36,7 @@ export const HUB_EQUIPMENT: HubEquipment[] = [
       description:
         "Pick your machine type and what it is doing. Get the checks in order, with the safety step and source for each.",
     },
-    guides: ["snow-blower-wont-start", "snow-blower-auger-not-turning"],
+    guides: ["snow-blower-wont-start", "snow-blower-not-throwing-snow", "snow-blower-auger-not-turning"],
     planned: ["Not throwing snow", "Starts then dies"],
   },
   {
