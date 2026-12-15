@@ -17,3 +17,7 @@ Status: NOT YET REVIEWED.
 ## Expected output
 
 Findings by severity, each with the file and the fix. Record the review in `DECISIONS.md`.
+3. **Hub, parts-search framework and expansion plan (15 Dec 2026, written and built by Claude Sonnet 5.5, not by Fable).**
+   - `06-hub-and-expansion-plan.md`: strategy, gates, phase order, cannibalization map.
+   - `/outdoor-power`, `src/content/outdoor-power-hub.ts`, `src/content/outdoor-power-parts.ts`, `src/components/outdoor-power/PartsSearchLinks.tsx`, `tests/outdoor-power-parts.test.ts`.
+   - Check: compatibility and safety wording for shear pins, belts, starters, carburetor and fuel filter; any claim that reads as a fit guarantee; whether the "Check before you buy" and "Safety" text is accurate and sufficient; whether the parts blocks sit only where the page explains the fault; the homepage section (hero untouched); the expansion order, especially riding mowers, chainsaws and generators.

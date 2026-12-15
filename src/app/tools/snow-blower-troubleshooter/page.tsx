@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { SnowBlowerTroubleshooter } from "@/components/tools/SnowBlowerTroubleshooter";
@@ -6,6 +7,7 @@ import {
   ShearPinDiagram,
   StartingControlsDiagram,
 } from "@/components/tools/snow-blower/Diagrams";
+import { PartsSearchLinks } from "@/components/outdoor-power/PartsSearchLinks";
 import { buildMetadata } from "@/lib/metadata";
 import { faqSchema, jsonLdScript, webApplicationSchema } from "@/lib/jsonld";
 import { SOURCES } from "@/lib/snow-blower/compat";
@@ -129,6 +131,24 @@ export default function SnowBlowerTroubleshooterPage() {
               );
             })}
           </div>
+        </div>
+      </Section>
+
+      <Section padding="md" size="lg">
+        <div className="max-w-3xl">
+          <h2 className="font-serif text-2xl text-navy-900">Replacement parts, after you have found the fault</h2>
+          <p className="mt-3 text-ink-700">
+            Use the tool first. If it points to a worn or broken part, these are searches for the parts people
+            most often need, with what to check before you order. They are not a list of what you should buy.
+          </p>
+          <PartsSearchLinks group="snow-blower-wear" intro showSources={false} title="Snow blower parts: check before you buy" />
+          <p className="text-ink-700">
+            More guides for mowers, trimmers, chainsaws, generators and pressure washers are in the{" "}
+            <Link href="/outdoor-power" className="underline decoration-amber-500">
+              outdoor power equipment hub
+            </Link>
+            .
+          </p>
         </div>
       </Section>
 

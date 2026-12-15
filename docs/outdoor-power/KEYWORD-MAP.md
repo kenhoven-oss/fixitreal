@@ -20,6 +20,7 @@ Check this before creating or retitling any outdoor power page. Each target sear
 | snow blower auger not turning; snow blower shear pins | `/advice/snow-blower-auger-not-turning` | Live (PR #112) |
 | lawn mower won't start; lawn mower won't start after winter | `/advice/lawn-mower-wont-start` | Live (PR #113) |
 | string trimmer won't start; weed eater won't start | `/advice/string-trimmer-wont-start` | Live (PR #114) |
+| outdoor power equipment repair; outdoor power equipment troubleshooting; small engine troubleshooting (broad hub intent only) | `/outdoor-power` | Live 15 Dec 2026. Navigation hub: links to every symptom page, never restates a checklist. Symptom searches stay with their own URLs above |
 
 Not targeted: shopping terms ("lawn mower carburetor"), "near me" repair terms, brand × model combinations.
 

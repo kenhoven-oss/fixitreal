@@ -203,6 +203,13 @@ export default async function ToolsHub() {
         <p className="mt-2 text-ink-700 max-w-3xl">
           Tell us what it is doing and get the checks to try, in order, with the safety steps and sources for each.
         </p>
+        <p className="mt-2 text-sm text-ink-600 max-w-3xl">
+          More equipment guides are in the{" "}
+          <Link href="/outdoor-power" className="text-navy-700 underline">
+            outdoor power equipment hub
+          </Link>
+          .
+        </p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <Card
             href="/tools/snow-blower-troubleshooter"
