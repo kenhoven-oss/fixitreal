@@ -42,9 +42,8 @@ export const HUB_EQUIPMENT: HubEquipment[] = [
   {
     id: "lawn-mowers",
     name: "Lawn mowers",
-    blurb: "Starting, starts then dies, smoke, oil changes.",
-    guides: ["lawn-mower-wont-start", "lawn-mower-starts-then-dies", "lawn-mower-smoking", "change-lawn-mower-oil"],
-    planned: ["Surging and rough running"],
+    blurb: "Starting, starts then dies, surging, smoke, oil changes.",
+    guides: ["lawn-mower-wont-start", "lawn-mower-starts-then-dies", "lawn-mower-surging", "lawn-mower-smoking", "change-lawn-mower-oil"],
   },
   {
     id: "riding-mowers",
