@@ -10,7 +10,7 @@ Check this before creating or retitling any outdoor power page. Each target sear
 | snow blower not throwing snow | Not yet assigned. Covered by the tool's "throws little or no snow" symptom | Candidate article (pull data first) |
 | clean lawn mower carburetor; how to clean a carburetor on a lawn mower; carburetor cleaning snowblower; generator carburetor cleaning; lawn mower only runs with choke on | `/advice/clean-small-engine-carburetor` | Live 14 Dec 2026 (PR #104); 33,100 re-verified |
 | find engine model number; where is the model number on a lawn mower / snow blower; Toro / Craftsman model number location | `/advice/small-engine-model-number` | Live 14 Dec 2026 (PR #103) |
-| pressure washer unloader valve (4,400); unloader valve repair (1,600); fix unloader valve (1,300); replacement (1,000); adjust (320); what does it do (210); where is it (170) — variants overlap, not summed | `/advice/pressure-washer-unloader-valve` | PR pending (review) |
+| pressure washer unloader valve (4,400); unloader valve repair (1,600); fix unloader valve (1,300); replacement (1,000); adjust (320); what does it do (210); where is it (170) — variants overlap, not summed | `/advice/pressure-washer-unloader-valve` | PR pending |
 
 | generator won't start; generator not starting; generator running but no power | `/advice/generator-wont-start` | Live 14 Dec 2026 (PR #106) |
 | how to sharpen a chainsaw; sharpening a chainsaw | `/advice/how-to-sharpen-a-chainsaw` | Live 14 Dec 2026 (PR #107) |
