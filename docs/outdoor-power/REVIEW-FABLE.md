@@ -21,3 +21,7 @@ Findings by severity, each with the file and the fix. Record the review in `DECI
    - `06-hub-and-expansion-plan.md`: strategy, gates, phase order, cannibalization map.
    - `/outdoor-power`, `src/content/outdoor-power-hub.ts`, `src/content/outdoor-power-parts.ts`, `src/components/outdoor-power/PartsSearchLinks.tsx`, `tests/outdoor-power-parts.test.ts`.
    - Check: compatibility and safety wording for shear pins, belts, starters, carburetor and fuel filter; any claim that reads as a fit guarantee; whether the "Check before you buy" and "Safety" text is accurate and sufficient; whether the parts blocks sit only where the page explains the fault; the homepage section (hero untouched); the expansion order, especially riding mowers, chainsaws and generators.
+
+4. **Small-engine center, spring timing and model-specific verdict (15 Dec 2026, written by Claude Sonnet 5.5, not by Fable).**
+   - `07-small-engine-center-and-spring-strategy.md` and `research/keywords-spring-2026-12-15.csv`.
+   - Check: whether January publishing is justified by the data; whether the 100-impression rule for brand pages is right; whether the shared tool design (power-type first question, no diesel, interlock pathway that never describes bypassing) is safe and worth building; whether the riding mower scope line is strict enough; whether any statement about manufacturer documents goes beyond what was opened.
