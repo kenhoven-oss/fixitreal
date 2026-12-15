@@ -51,3 +51,6 @@ next-env.d.ts
 
 # Local permit/code research inputs are kept; agent scratch is not.
 research/local/_*.json
+
+# Local cache of manufacturer documents (copyrighted; never committed)
+reference-cache/
