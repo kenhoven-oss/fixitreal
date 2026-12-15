@@ -84,7 +84,7 @@ export const PARTS: Record<PartId, Part> = {
     safetyCritical: true,
     label: "Search Amazon for shear pins",
     sources: [
-      { label: "Cub Cadet: Shear Pins FAQ", url: "https://www.cubcadet.com/en_US/popular-faqs/shear-pins-faq.html" },
+      { label: "Cub Cadet: Shear Pins FAQ", url: "https://www.cubcadet.ca/en/shear-pins-faq.html" },
       {
         label: "Ariens: What are shear pins and why do I need them?",
         url: "https://www.ariens.com/en-us/company/blog/277/what-are-shear-pins-and-why-do-i-need-them",
@@ -172,8 +172,7 @@ export const PARTS: Record<PartId, Part> = {
     safetyCritical: true,
     label: "Search Amazon for auger belts",
     sources: [
-      { label: "Snow Joe support: Snow Blower Troubleshooting", url: "https://support.shopjoe.com/hc/en-us/articles/50125346748692-Snow-Blower-Troubleshooting" },
-      { label: "Sears PartsDirect: How to replace a snowblower shear pin", url: "https://www.searspartsdirect.com/diy/repair-guide/how-to-replace-a-snowblower-shear-pin" },
+      { label: "Toro 38606 operator's manual, troubleshooting (belts)", url: "https://www.toro.com/getpub/42056" },
     ],
   },
   starter: {
@@ -199,7 +198,6 @@ export const PARTS: Record<PartId, Part> = {
     rule: "Power the machine down, and keep hands off the auger edges. Wear gloves when handling worn parts.",
     safetyCritical: false,
     label: "Search Amazon for scraper bars",
-    sources: [{ label: "Snow Joe support: Snow Blower Troubleshooting", url: "https://support.shopjoe.com/hc/en-us/articles/50125346748692-Snow-Blower-Troubleshooting" }],
   },
   "skid-shoes": {
     id: "skid-shoes",
@@ -212,7 +210,6 @@ export const PARTS: Record<PartId, Part> = {
     rule: "Set the machine on a level surface, key out, plug wire off, and block it as your manual shows before you remove anything.",
     safetyCritical: false,
     label: "Search Amazon for skid shoes",
-    sources: [{ label: "Ariens owner's manual (model 815034), skid shoe replacement", url: "https://www.manualslib.com/manual/831913/Ariens-815034.html?page=17" }],
   },
 };
 
