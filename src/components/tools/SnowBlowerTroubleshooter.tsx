@@ -57,7 +57,7 @@ type Props = {
    */
   embedded?: boolean;
   /** Pre-select this symptom family once a machine is picked (embedded use). */
-  focus?: "wont-start";
+  focus?: "wont-start" | "auger";
 };
 
 export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}) {
@@ -127,7 +127,8 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
   function pickMachine(m: MachineType) {
     setNotice(null);
     setFb({});
-    const preset = focus === "wont-start" ? WONT_START[getMachine(m).power] : undefined;
+    const preset =
+      focus === "wont-start" ? WONT_START[getMachine(m).power] : focus === "auger" ? "auger-not-turning" : undefined;
     setState({ machine: m, symptom: preset, answers: {} });
     if (preset) track("snowblower_symptom", { machine: m, symptom: preset, placement });
   }
