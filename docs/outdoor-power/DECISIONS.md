@@ -107,3 +107,6 @@ Format: date — decision — who decided — reason.
 - Smoking: both Cub Cadet claims (unreadable pages) removed; the three-quarters oil tip credited to Toro 124447; fuel-in-oil note added from Briggs.
 - Register: 22 sources and C070 to C097 added; Honda 00X31Z037240 corrected to the EB3000c, EGO to the SNT2400E European edition. Opus review found 11 must-fix items (CO shutoff wording, a misquote, unreadable Husqvarna ride-on, Snow Joe and Fix.com pages still relied on, an uncited ProLine manual); all applied. Unreadable-source claims were removed rather than kept.
 - Not changed: Snow Joe and Fix.com statements that remain unverifiable (403) are left where they only support minor, hedged points. A later pass can replace them.
+
+## 2026-12-15: Ken's Take on the last three repeating pages
+- how-to-start-a-stihl-chainsaw, pressure-washer-unloader-valve, string-trimmer-wont-start no longer repeat "ethanol-free gas / drain the carburetor". Each now gives advice tied to its own page (chain brake check; unloader as last suspect; rule out flooding first). No personal experience claimed. Written by Sonnet per Ken's 14:27 ET instruction; no source changes.
