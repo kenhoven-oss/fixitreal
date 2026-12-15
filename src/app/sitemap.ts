@@ -53,6 +53,7 @@ const STATIC_LASTMOD: Record<string, Date> = {
   "/tools/diy-project-cost-tracker": d("2026-05-27"),
   "/tools/home-cleaning-cost-calculator": d("2026-05-27"),
   "/tools/snow-blower-troubleshooter": d("2026-12-14"),
+  "/outdoor-power": d("2026-12-15"),
   "/resources/sample-home-inspection-report": d("2026-11-07"),
 };
 
@@ -106,6 +107,7 @@ const staticRoutes: Route[] = [
   { path: "/tools/diy-project-cost-tracker", priority: 0.85, changeFrequency: "monthly" },
   { path: "/tools/home-cleaning-cost-calculator", priority: 0.85, changeFrequency: "monthly" },
   { path: "/tools/snow-blower-troubleshooter", priority: 0.85, changeFrequency: "monthly" },
+  { path: "/outdoor-power", priority: 0.85, changeFrequency: "monthly" },
   { path: "/about", priority: 0.5, changeFrequency: "yearly" },
   { path: "/about/editorial-standards", priority: 0.4, changeFrequency: "yearly" },
   { path: "/about/methodology", priority: 0.5, changeFrequency: "monthly" },
