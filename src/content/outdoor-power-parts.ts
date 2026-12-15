@@ -138,7 +138,7 @@ export const PARTS: Record<PartId, Part> = {
     name: "Fuel cap",
     search: "fuel cap",
     appliesTo: ["lawn-mower", "small-engine"],
-    why: "If loosening the cap lets a stalling engine keep running, the cap's vent is probably plugged. Toro's manuals say to clean the vent hole or replace the cap.",
+    why: "A plugged fuel cap vent can stall an engine. Toro's manuals say to clean the vent hole or replace the cap. Replace the cap only if cleaning does not help or the cap or seal is damaged.",
     warning:
       "Caps differ in size, thread, venting and sealing between tank designs. Take the old cap with you or match it to your manual. A cap that does not seal can leak fuel, and a cap without the right venting can stall the engine again.",
     rule: "Let the engine cool and work outdoors before you open the tank. Fuel is flammable: no flame, spark or smoking nearby. Use a cap made for your tank and fuel.",
