@@ -78,3 +78,10 @@ Format: date — decision — who decided — reason.
 - Scope is deliberately narrow: only checks that a manufacturer source supports (Briggs UK stalling/surging/running-rough list, Briggs governor page for pneumatic cooling fins), plus a "what not to adjust" section (Toro 20382 and 02612 governor line; Briggs says current carburetors are factory set). Commonly cited causes with no manufacturer source (vacuum leaks, lean mixture, governor spring tuning) are left out rather than presented as fact.
 - Opus reviewed against `reference-cache/*.txt`. Five must-fix items applied: fins attributed to the governor page not the Briggs list; no claim that the manual says which governor you have; fuel removal by running dry or hand pump, never siphon; two missing Toro citations added; "manufacturers say otherwise" narrowed to what was checked.
 - Register: two new Briggs UK source row and claims C029 to C036. `normalize()` now strips apostrophes so curly and straight quotes match.
+
+## 2026-12-15 (late) — Surging article: carburetor update (Ken, 13:28 ET)
+- Added Briggs & Stratton "how to clean a carburetor" and "carburetor rebuild or overhaul" pages to the reference library (BRIGGS-CLEAN-CARB, BRIGGS-CARB-REBUILD; claims C037 to C046).
+- The article now treats a contaminated or restricted carburetor as something to diagnose after the basic checks, not a stated cause (Briggs does not list it for surging). It separates cleaning, repair (rebuild), replacement and adjustment. "Factory set" is not "maintenance-free": Briggs calls cleaning regular maintenance and rebuilding acceptable routine servicing, and says only older non-EPA carburetors are adjustable.
+- Our own rule, labelled as ours: no carburetor, kit or governor part is bought before the basic checks are done. The parts block stays spark plug only.
+- Ken's Take rewritten so it differs from the starts-then-dies page and invents no personal experience.
+- Opus review against raw text: 3 must-fix (a frequency claim with no source, cleaner safety steps and eye protection, a source-scope slip in the FAQ) plus optional wording items, all applied.
