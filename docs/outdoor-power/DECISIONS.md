@@ -37,3 +37,11 @@ Format: date — decision — who decided — reason.
 - Decision: brand and model pages are not built now. Sourced "Brand notes" sections go inside symptom pages. A brand page needs at least 100 impressions in 28 days on that brand's queries and enough manufacturer material.
 - Decision: no HomeRepairPlanner overlap. HRP's ownership file already assigns all outdoor power content to FixItReal.
 - Data: `research/keywords-spring-2026-12-15.csv` (41 rows, OpenRush US, 15 Dec 2026).
+
+## 2026-12-15 (late afternoon) — Candidate A shipped early
+- Built `/advice/riding-mower-wont-start` (candidate A) instead of waiting for 5 to 16 Jan. Reason: earlier publication gives Google more time before the March to April ramp, and Ken asked to continue Phase 1 without delay.
+- Sources: Cub Cadet, Troy-Bilt, Husqvarna and Toro manufacturer pages, plus Cub Cadet RZT, Exmark and Honda GX120 manuals via ManualsLib. Manufacturer-specific statements are attributed by name, not presented as true for every mower.
+- Decision: no parts block on this page. The existing parts registry has no riding-mower group, and the faults here are electrical or interlock faults that we keep out of parts search. A riding mower group needs its own safety rules and a test, so it waits.
+- Decision: no interlock diagram yet. A safety-critical SVG needs an Opus review first, so it follows in a separate PR.
+- Hub entry added (`riding-mowers` now lists the guide; "Clicks but will not crank" removed from planned). `/advice/lawn-mower-wont-start` gained one related link.
+- Independent fresh-context Opus-class subagent review of `/advice/riding-mower-wont-start` (separate agent, not the author's context): no critical findings. Seven should-fix items applied before publishing: fuel and plug-wire warnings at the step, Toro table named as the Wheel Horse XL 440H manual, Husqvarna battery caveat moved before the list, Honda GX120 fuse source reframed as a different engine, key-off and no-metal-tool-across-terminals cautions, PTO and interlock explained, KensTake rewritten (no unsourced "most common" claim, no verbatim repeat of the push mower page). Minor items applied too. The reviewer read summaries of the sources, not raw text.
