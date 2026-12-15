@@ -8,6 +8,15 @@ import { SAFETY } from "@/lib/snow-blower/safety";
 import { getSymptom } from "@/lib/snow-blower/symptoms";
 import { questionsFor, rankCauses, redirectFor, stepsFor, symptomsFor } from "@/lib/snow-blower/engine";
 import { decodeState, encodeState, type ToolState } from "@/lib/snow-blower/url-state";
+import {
+  MIN_VISIBLE_MS,
+  classifyOutcome,
+  completeProps,
+  createOnceGate,
+  isGenuineCompletion,
+  isHalfVisible,
+  startProps,
+} from "@/lib/analytics/tool-events";
 import type { Answers, Cause, MachineType, SafetyId } from "@/lib/snow-blower/types";
 
 const WHO_LABEL: Record<Cause["who"], string> = {
@@ -20,6 +29,8 @@ const DIFFICULTY_LABEL: Record<Cause["difficulty"], string> = {
   moderate: "Moderate",
   hard: "Hard",
 };
+
+const TOOL_NAME = "snow-blower-troubleshooter";
 
 const btn =
   "rounded-md border border-ink-300 bg-white px-4 py-3 text-left text-base text-ink-800 hover:border-navy-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-700";
@@ -70,6 +81,10 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
   const [model, setModel] = useState(""); // stays on this device; never stored or sent
   const encodeStateRef = useRef("");
   const [fb, setFb] = useState<Record<string, "yes" | "no">>({});
+  // Outdoor power analytics: once per symptom per page view. See src/lib/analytics/tool-events.ts.
+  const startGate = useRef(createOnceGate());
+  const completeGate = useRef(createOnceGate());
+  const resultsRef = useRef<HTMLElement>(null);
 
   // Restore from the URL hash once the page is in the browser.
   // Deferred one tick so the first client render matches the server HTML.
@@ -124,20 +139,35 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
     return Array.from(ids);
   }, [ranked, machineInfo]);
 
+  function trackStart(m: string, symptomId: string) {
+    if (!startGate.current(`${m}:${symptomId}`)) return;
+    try {
+      track("tool_start", startProps({ tool: TOOL_NAME, machine: m, symptom: symptomId, placement }));
+    } catch {
+      /* analytics must never break the tool */
+    }
+  }
+
   function pickMachine(m: MachineType) {
     setNotice(null);
     setFb({});
     const preset =
       focus === "wont-start" ? WONT_START[getMachine(m).power] : focus === "auger" ? "auger-not-turning" : undefined;
     setState({ machine: m, symptom: preset, answers: {} });
-    if (preset) track("snowblower_symptom", { machine: m, symptom: preset, placement });
+    if (preset) {
+      track("snowblower_symptom", { machine: m, symptom: preset, placement });
+      trackStart(m, preset);
+    }
   }
 
   function pickSymptom(id: string) {
     setNotice(null);
     setFb({});
     update({ symptom: id, answers: {} });
-    if (machine) track("snowblower_symptom", { machine, symptom: id, placement });
+    if (machine) {
+      track("snowblower_symptom", { machine, symptom: id, placement });
+      trackStart(machine, id);
+    }
   }
 
   function answer(qid: string, oid: string) {
@@ -147,6 +177,7 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
     if (r) {
       setNotice(r.message);
       setState((s) => ({ ...s, symptom: r.to, answers: {} }));
+      if (machine) trackStart(machine, r.to);
       return;
     }
     setNotice(null);
@@ -164,6 +195,61 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
       placement,
     });
   }
+
+  // Genuine completion: a result was shown and was at least half visible for one second.
+  // A recommendation to see a dealer counts. Definition and rules: src/lib/analytics/tool-events.ts.
+  const answeredCount = Object.values(state.answers).filter((v) => v && v !== "unsure").length;
+  useEffect(() => {
+    const el = resultsRef.current;
+    if (!el || !machine || !symptom || ranked.length === 0 || typeof IntersectionObserver === "undefined") return;
+    const checks = ranked.map((r) => ({ who: r.cause.who }));
+    const outcome = classifyOutcome(checks);
+    if (!outcome) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((e) =>
+          isHalfVisible({
+            isIntersecting: e.isIntersecting,
+            ratio: e.intersectionRatio,
+            visibleHeight: e.intersectionRect.height,
+            viewportHeight: window.innerHeight,
+          }),
+        );
+        if (visible && timer === undefined) {
+          timer = setTimeout(() => {
+            if (!isGenuineCompletion({ symptomChosen: true, checks, visibleMs: MIN_VISIBLE_MS })) return;
+            if (!completeGate.current(`${machine}:${symptom.id}`)) return;
+            try {
+              track(
+                "tool_complete",
+                completeProps({
+                  tool: TOOL_NAME,
+                  machine,
+                  symptom: symptom.id,
+                  placement,
+                  outcome,
+                  checksShown: ranked.length,
+                  questionsAnswered: answeredCount,
+                }),
+              );
+            } catch {
+              /* analytics must never break the tool */
+            }
+          }, MIN_VISIBLE_MS);
+        } else if (!visible && timer !== undefined) {
+          clearTimeout(timer);
+          timer = undefined;
+        }
+      },
+      { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] },
+    );
+    io.observe(el);
+    return () => {
+      if (timer !== undefined) clearTimeout(timer);
+      io.disconnect();
+    };
+  }, [ranked, machine, symptom, placement, answeredCount]);
 
   const brandList = machine ? brandsFor(machine) : [];
 
@@ -321,7 +407,7 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
 
       {/* Results */}
       {symptom && machine && ranked.length > 0 && (
-        <section aria-labelledby="sb-results" className="space-y-6">
+        <section ref={resultsRef} aria-labelledby="sb-results" className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <H2 id="sb-results" className="font-serif text-2xl text-navy-900">
               Checks to try, in order
