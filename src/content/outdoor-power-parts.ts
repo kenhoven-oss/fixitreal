@@ -42,6 +42,7 @@ export type PartId =
   | "spark-plug"
   | "carburetor"
   | "fuel-filter"
+  | "fuel-cap"
   | "drive-belt"
   | "auger-belt"
   | "starter"
@@ -131,6 +132,22 @@ export const PARTS: Record<PartId, Part> = {
     rule: "Fuel is flammable. Work outdoors, engine cool, no flame, spark or smoking nearby, and catch drained fuel in a container made for fuel.",
     safetyCritical: true,
     label: "Search Amazon for fuel filters and fuel line",
+  },
+  "fuel-cap": {
+    id: "fuel-cap",
+    name: "Fuel cap",
+    search: "fuel cap",
+    appliesTo: ["lawn-mower", "small-engine"],
+    why: "If loosening the cap lets a stalling engine keep running, the cap's vent is probably plugged. Toro's manuals say to clean the vent hole or replace the cap.",
+    warning:
+      "Caps differ in size, thread, venting and sealing between tank designs. Take the old cap with you or match it to your manual. A cap that does not seal can leak fuel, and a cap without the right venting can stall the engine again.",
+    rule: "Let the engine cool and work outdoors before you open the tank. Fuel is flammable: no flame, spark or smoking nearby. Use a cap made for your tank and fuel.",
+    safetyCritical: true,
+    label: "Search Amazon for fuel caps",
+    sources: [
+      { label: "Toro 20833 operator's manual, troubleshooting", url: "https://www.manualslib.com/manual/1154359/Toro-20833.html?page=22" },
+      { label: "Toro 20831 operator's manual, troubleshooting", url: "https://www.manualslib.com/manual/1151948/Toro-20831.html?page=23" },
+    ],
   },
   "drive-belt": {
     id: "drive-belt",
@@ -239,6 +256,11 @@ export const PART_GROUPS: Record<string, { equipment: PartEquipment; title: stri
     equipment: "snow-blower",
     title: "Replacement parts, after you have found the fault",
     parts: ["shear-pins", "auger-belt", "drive-belt", "scraper-bar", "skid-shoes", "spark-plug", "fuel-filter", "starter"],
+  },
+  "lawn-mower-stall": {
+    equipment: "lawn-mower",
+    title: "Parts, after the checks point to one",
+    parts: ["fuel-cap", "spark-plug", "fuel-filter"],
   },
   "small-engine-fuel": {
     equipment: "small-engine",
