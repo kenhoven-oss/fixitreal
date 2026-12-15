@@ -23,6 +23,7 @@ This folder is the single source of truth for the project. Read it before doing 
 - 14 Dec 2026: Phase 1 research and architecture written. No site code changed. Independent Opus review requested (see `REVIEW-OPUS.md`). Opus self-review done (not independent): approve with corrections; follow the handoff table in `REVIEW-OPUS-RESULT.md`. Fable has reviewed nothing yet.
 - 14 Dec 2026: handoff steps 1–2 shipped (PR #102); step 4 model-number guide (PR #103); carburetor guide (PR #104, text only); HRP registry row (HRP PR #147); competitor gap research (`02-research.md` §5). Evening: generator, chainsaw sharpening, mower oil, mower smoke and Stihl start guides live (PRs #106-#111, incl. Ken's fuel tip); auger, mower no-start and trimmer no-start in review (PRs #112-#114). Next: Search Console index requests for all new URLs (quota exhausted 14 Dec), pressure washer unloader valve explainer, diagrams (Opus check).
 - 15 Dec 2026: hub `/outdoor-power`, parts-search framework (`src/content/outdoor-power-parts.ts`), homepage section and cross-links built at Ken's request; plan in `06-hub-and-expansion-plan.md`. Not yet reviewed by Fable (19–20 Dec). Next: live verification, Search Console requests (quota), Ken's photos, Phase 1 symptom articles.
+- 15 Dec 2026 (afternoon): spring timing, small-engine center and model-specific verdict written in `07-small-engine-center-and-spring-strategy.md`. Spring pages A, B and C scheduled Jan to Feb 2027. Queued for Fable (`REVIEW-FABLE.md` item 4).
 
 ## Ground rules that apply to every task here
 

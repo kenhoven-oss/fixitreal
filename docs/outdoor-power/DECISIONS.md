@@ -28,3 +28,12 @@ Format: date — decision — who decided — reason.
 - Sources: AR North America, CAT Pumps data sheets, Generac/DeWalt/Delta/Graco manuals, Briggs & Stratton FAQ, Sears PartsDirect, CDC, Kaiser Permanente, Merck.
 - Independent fresh-context safety review done (same reviewer agent as #106–#114): no critical findings; all should-fix and minor items applied (pump-test cautions, removed unsourced 2,000 PSI arithmetic, attribution fixes, trigger lock, burn warning).
 - Ken's Take limited to his stated engine fuel tip (ethanol-free gas; drain carburetor before winter).
+
+## 2026-12-15 (afternoon) — Spring timing, small-engine center, model-specific verdict
+- Ken asked (10:51 ET) for earlier spring content, a centralized small-engine center, an equipment-specific diagnostic tool, and a verdict on model-specific guides. Full analysis in `07-small-engine-center-and-spring-strategy.md`. Not yet reviewed by Fable.
+- Decision: spring pages (riding mower no-start, lawn mower starts then dies, lawn mower surging) move to January and early February 2027, ahead of the March to May climb. The "6 to 10 weeks to rank" figure is an assumption to check on 1 Feb.
+- Decision: no second center URL. `/outdoor-power` is the center and stays navigational.
+- Decision: shared small-engine diagnostic tool with power-type pathways (four-stroke gas, two-stroke gas, battery, corded electric) is approved for design in Feb 2027, after the C1 freeze. Diesel excluded for lack of demand or planned equipment.
+- Decision: brand and model pages are not built now. Sourced "Brand notes" sections go inside symptom pages. A brand page needs at least 100 impressions in 28 days on that brand's queries and enough manufacturer material.
+- Decision: no HomeRepairPlanner overlap. HRP's ownership file already assigns all outdoor power content to FixItReal.
+- Data: `research/keywords-spring-2026-12-15.csv` (41 rows, OpenRush US, 15 Dec 2026).
