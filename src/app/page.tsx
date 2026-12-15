@@ -451,6 +451,68 @@ export default async function Home() {
       )}
 
       {/* ==============================================================
+           OUTDOOR POWER EQUIPMENT — directly under Popular repair decisions
+           (moved up 15 Dec 2026 so it is easy to find in snow and storm season).
+           Nothing in the hero or above it changes. Links to the hub
+           (/outdoor-power), the snow blower tool and the equipment guides.
+           ============================================================== */}
+      <Section padding="xl" className="bg-ink-50">
+        <div className="mb-8 max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700">
+            Outdoor power equipment
+          </p>
+          <h2 className="mt-2 font-serif text-3xl md:text-4xl text-navy-900 leading-tight">
+            Outdoor Power Equipment Troubleshooting &amp; Repair
+          </h2>
+          <p className="mt-4 text-ink-700 leading-relaxed">
+            Snow blower, mower, trimmer, chainsaw, generator or pressure washer not working? Find the cause
+            first, then buy the right part. Step-by-step checks in the order to try them, with the safety
+            step for each.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          <Link
+            href="/tools/snow-blower-troubleshooter"
+            className="block rounded-lg border border-ink-200 bg-white p-6 no-underline transition-colors hover:border-navy-300 hover:shadow-sm"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">Troubleshooter</p>
+            <h3 className="mt-2 font-serif text-xl leading-snug text-navy-900">Snow Blower Troubleshooter</h3>
+            <p className="mt-2 text-sm text-ink-600 leading-relaxed">
+              Won&apos;t start, won&apos;t throw, auger not turning. Pick your machine type and get the checks in order.
+            </p>
+          </Link>
+          <Link
+            href="/advice/lawn-mower-wont-start"
+            className="block rounded-lg border border-ink-200 bg-white p-6 no-underline transition-colors hover:border-navy-300 hover:shadow-sm"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">Guide</p>
+            <h3 className="mt-2 font-serif text-xl leading-snug text-navy-900">Lawn mower won&apos;t start</h3>
+            <p className="mt-2 text-sm text-ink-600 leading-relaxed">
+              Old gas, a closed fuel valve, the blade bar, a dirty plug or air filter. The checks in order.
+            </p>
+          </Link>
+          <Link
+            href="/advice/generator-wont-start"
+            className="block rounded-lg border border-ink-200 bg-white p-6 no-underline transition-colors hover:border-navy-300 hover:shadow-sm"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">Guide</p>
+            <h3 className="mt-2 font-serif text-xl leading-snug text-navy-900">Portable generator won&apos;t start</h3>
+            <p className="mt-2 text-sm text-ink-600 leading-relaxed">
+              Low oil, a closed fuel valve, the choke setting, old fuel. The checks in order.
+            </p>
+          </Link>
+        </div>
+        <p className="mt-6">
+          <Link
+            href="/outdoor-power"
+            className="text-sm font-semibold text-navy-700 hover:text-navy-900 border-b-2 border-amber-500 pb-0.5"
+          >
+            All outdoor power equipment guides and tools →
+          </Link>
+        </p>
+      </Section>
+
+      {/* ==============================================================
            PILLARS — primary entry points for category browsing.
            Auto-renders site.pillars so adding a new pillar appears here.
            Eyebrow labels map per slug; falls back to "Browse" for safety.
@@ -536,67 +598,6 @@ export default async function Home() {
           </Link>
         </div>
         <CategoryGrid />
-      </Section>
-
-      {/* ==============================================================
-           OUTDOOR POWER EQUIPMENT — below the hero and the main browse
-           blocks, so nothing above the fold changes. Links to the hub
-           (/outdoor-power), the snow blower tool and the equipment guides.
-           ============================================================== */}
-      <Section padding="xl" className="bg-ink-50">
-        <div className="mb-8 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700">
-            Outdoor power equipment
-          </p>
-          <h2 className="mt-2 font-serif text-3xl md:text-4xl text-navy-900 leading-tight">
-            Outdoor Power Equipment Troubleshooting &amp; Repair
-          </h2>
-          <p className="mt-4 text-ink-700 leading-relaxed">
-            Snow blower, mower, trimmer, chainsaw, generator or pressure washer not working? Find the cause
-            first, then buy the right part. Step-by-step checks in the order to try them, with the safety
-            step for each.
-          </p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          <Link
-            href="/tools/snow-blower-troubleshooter"
-            className="block rounded-lg border border-ink-200 bg-white p-6 no-underline transition-colors hover:border-navy-300 hover:shadow-sm"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">Troubleshooter</p>
-            <h3 className="mt-2 font-serif text-xl leading-snug text-navy-900">Snow Blower Troubleshooter</h3>
-            <p className="mt-2 text-sm text-ink-600 leading-relaxed">
-              Won&apos;t start, won&apos;t throw, auger not turning. Pick your machine type and get the checks in order.
-            </p>
-          </Link>
-          <Link
-            href="/advice/lawn-mower-wont-start"
-            className="block rounded-lg border border-ink-200 bg-white p-6 no-underline transition-colors hover:border-navy-300 hover:shadow-sm"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">Guide</p>
-            <h3 className="mt-2 font-serif text-xl leading-snug text-navy-900">Lawn mower won&apos;t start</h3>
-            <p className="mt-2 text-sm text-ink-600 leading-relaxed">
-              Old gas, a closed fuel valve, the blade bar, a dirty plug or air filter. The checks in order.
-            </p>
-          </Link>
-          <Link
-            href="/advice/generator-wont-start"
-            className="block rounded-lg border border-ink-200 bg-white p-6 no-underline transition-colors hover:border-navy-300 hover:shadow-sm"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">Guide</p>
-            <h3 className="mt-2 font-serif text-xl leading-snug text-navy-900">Portable generator won&apos;t start</h3>
-            <p className="mt-2 text-sm text-ink-600 leading-relaxed">
-              Low oil, a closed fuel valve, the choke setting, old fuel. The checks in order.
-            </p>
-          </Link>
-        </div>
-        <p className="mt-6">
-          <Link
-            href="/outdoor-power"
-            className="text-sm font-semibold text-navy-700 hover:text-navy-900 border-b-2 border-amber-500 pb-0.5"
-          >
-            All outdoor power equipment guides and tools →
-          </Link>
-        </p>
       </Section>
 
       {/* ==============================================================
