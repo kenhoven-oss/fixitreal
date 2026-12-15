@@ -33,3 +33,4 @@ This folder is the single source of truth for the project. Read it before doing 
 4. Every externally sourced image needs a license record before it ships (`03-architecture.md` §7).
 5. Never claim another model reviewed something unless that review happened and is recorded in `DECISIONS.md`.
 6. Measured numbers and projections are always labelled as such.
+- 08 tracking plan, 09 diagnostic tool estimator design, 10 illustration library: plans written 15 Dec 2026, not built.
