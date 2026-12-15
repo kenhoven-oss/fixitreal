@@ -197,6 +197,22 @@ export default async function ToolsHub() {
         </div>
       </Section>
 
+      {/* Troubleshooters */}
+      <Section padding="md" size="lg">
+        <h2 className="font-serif text-2xl text-navy-900">Troubleshooters</h2>
+        <p className="mt-2 text-ink-700 max-w-3xl">
+          Tell us what it is doing and get the checks to try, in order, with the safety steps and sources for each.
+        </p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <Card
+            href="/tools/snow-blower-troubleshooter"
+            eyebrow="Winter · Gas, battery and corded"
+            title="Snow Blower Troubleshooter"
+            description="Won't start, won't throw, auger not turning, battery cutting out. Ordered checks for your machine type, drawn from manufacturer manuals and CPSC guidance."
+          />
+        </div>
+      </Section>
+
       {/* Cost tools */}
       <Section padding="md" size="lg">
         <h2 className="font-serif text-2xl text-navy-900">Cost tools</h2>
