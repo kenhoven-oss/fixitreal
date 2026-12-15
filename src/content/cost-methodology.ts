@@ -284,13 +284,13 @@ export const COST_METHODOLOGY: Record<string, CostMethodologyEntry> = {
       "Relocating the rough-in or replacing the closet flange in a remodel: permit + inspection may be required.",
     ],
     regionalFactors: [
-      "Northeast / West Coast metros: 20–35% above the typical hired-install range.",
+      "Northeast / West Coast metros: toward the top of the hired range; see the regional table (our estimate; neither cited guide gives regional figures).",
       "Rural service-area surcharge: 1–2 hour drive time billed at the hourly rate.",
       "Weekend or after-hours emergency rates: typically 1.5–2× standard.",
     ],
     complexityFactors: [
-      "Rotted subfloor at the flange: $200–$800 carpentry on top.",
-      "Closet flange replacement: $80–$220 parts + 1 extra hour.",
+      "Rotted subfloor at the flange: $400–$1,500 including tile removal and re-tiling (our estimate).",
+      "Closet flange replacement: $150–$350 added (our estimate).",
       "Rough-in conversion (10\\\" → 12\\\" or vice versa): may require a new toilet model.",
     ],
   },
