@@ -12,16 +12,22 @@ Outdoor power pages = `/outdoor-power`, every article slug listed in `src/conten
 | Organic clicks, impressions | Search Console, page filter on the category URL list | Available. |
 | Average position | Search Console, same filter | Available. Report per page and per query group, not one blended number. |
 | Indexed pages | Search Console URL Inspection (per URL) and the Pages report | Manual. Log yes or no per URL with the date. About 10 inspection requests a day, shared across Ken's sites. |
-| Affiliate click-through rate | Vercel `affiliate_click` (placement `parts-search`) divided by parts-block views | **Gap.** Clicks are tracked. Views are not, so there is no denominator. Add a `parts_block_view` event, fired once per page view when the block is on screen. |
-| Diagnostic tool starts and completions | Vercel custom events | **Gap.** The snow blower tool sends `snowblower_symptom` (a start) and `snowblower_feedback` (an outcome, optional). No true completion event. Define: start = first symptom chosen, completion = a result shown (cause list or redirect). Keep feedback as a separate, optional event. |
+| Affiliate click-through rate | Vercel `affiliate_click` (placement `parts-search`) divided by `parts_block_view` | **Built 15 Dec 2026.** `parts_block_view` fires once per block per page view after the block is half visible for one second. |
+| Diagnostic tool starts and completions | Vercel `tool_start` and `tool_complete` | **Built 15 Dec 2026** (snow blower tool). Definitions below. `snowblower_symptom` and `snowblower_feedback` still fire and are unchanged. |
 | Returning visitors | Vercel Web Analytics or Google Analytics, filtered to the category paths | To confirm which tool already counts returning visitors. |
 | AdSense revenue | AdSense reports, filtered by URL channel for the category paths | **Not active.** Ads stay off until approval. Ads are never placed on tools, hubs or the homepage. |
 
-## Changes needed in code (small, separate PR, Sonnet builds, no content change)
-1. `parts_block_view` event in `PartsSearchLinks` (group id, page path). No personal data.
-2. `tool_start` and `tool_complete` events with a `tool` name, replacing the snow-blower-only names in a way that keeps the old events working so the existing data is not broken.
-3. One shared `outdoor-power` page-category value on events so Vercel can filter without maintaining a path list.
-Rule: events never carry free text, model numbers or anything personal. Same as the current tool.
+## Event definitions (built; rules live in `src/lib/analytics/tool-events.ts`, tested)
+All carry `category: "outdoor-power"` and no free text, model numbers or personal data.
+- `tool_start`: the visitor picked a symptom (or a machine on an embedded tool that presets the symptom). Once per symptom per page view. A redirect to another symptom is a start for the new symptom. Opening the page or choosing only a machine is not a start.
+- `tool_complete` (a **genuine completion**): a symptom was chosen, at least one check was shown, and the result section was at least half visible for one continuous second (a section taller than the screen counts when it fills half the viewport). Once per symptom per page view. It does not require answering the optional questions, clicking anything, or fixing the machine.
+- A recommendation to get professional service is a genuine completion. The `outcome` property separates it: `self-fix` (first check is DIY), `professional` (first check is a dealer job), `mixed` (a later check is a dealer job). Report completions with and without `professional` so a safe referral is not mistaken for failure.
+- `snowblower_feedback` outcome "yes" means a check helped. It is a separate, optional signal, not the completion event.
+- `parts_block_view`: a parts-search block at least half visible for one second, once per block per page view. Properties: `group`, `page`.
+Verified locally in a real browser at 375px and 1280px (events seen in the analytics queue). 9 unit tests.
+
+## How to read them in Vercel
+Filter by `category = outdoor-power`. Completion rate = `tool_complete` / `tool_start` by `symptom`. Affiliate CTR = `affiliate_click` where `placement = parts-search` / `parts_block_view`, by page. Events begin counting when this ships; there is no earlier baseline for these three.
 
 ## Baselines and schedule
 - Baseline: first Search Console pull for the category list on the day the code ships (record in the Project change-log).

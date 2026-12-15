@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AffiliateAnchor } from "@/components/ui/AffiliateAnchor";
+import { PartsBlockViewBeacon } from "@/components/analytics/PartsBlockViewBeacon";
 import {
   PARTS,
   PART_GROUPS,
@@ -48,6 +49,7 @@ export function PartsSearchLinks({ group, parts, equipment, title, intro = false
 
   return (
     <aside role="note" aria-label={heading} className="my-8 rounded-lg border border-ink-200 bg-ink-50/70 p-5">
+      <PartsBlockViewBeacon group={group ?? (ids.join(",") || "custom")} />
       <p className="text-xs font-semibold uppercase tracking-[0.15em] text-amber-700">{heading}</p>
       {intro && (
         <p className="mt-2 text-sm leading-relaxed text-ink-700">
