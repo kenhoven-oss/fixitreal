@@ -85,3 +85,13 @@ Format: date — decision — who decided — reason.
 - Our own rule, labelled as ours: no carburetor, kit or governor part is bought before the basic checks are done. The parts block stays spark plug only.
 - Ken's Take rewritten so it differs from the starts-then-dies page and invents no personal experience.
 - Opus review against raw text: 3 must-fix (a frequency claim with no source, cleaner safety steps and eye protection, a source-scope slip in the FAQ) plus optional wording items, all applied.
+
+## 2026-12-15 (late) — Candidate: /advice/snow-blower-not-throwing-snow (Ken, 13:28 ET)
+- Intent: engine runs, augers or impeller turn, snow is not thrown or thrown short. Distinct from auger-not-turning (shear pins, handed off by link) and won't-start. KEYWORD-MAP row now Live (880 peak, 170 average); the keyword was removed from the auger article.
+- Sources read as raw text: Toro 928 OAE (getpub/200161), Toro Power Clear 721 (getpub/80844), Husqvarna ka-70374, Briggs snow guide, Ariens shear pins, CPSC snow thrower alert. Six sources and claims C047 to C069 added to the register.
+- Check 2 follows the first four causes in Toro's 928 OAE table (throttle, speed, swath, heavy or wet snow). Chute clog is cause five, so Ken's Take says so. Model-specific statements name the model.
+- Deliberate omission: the 928 manual's run-and-bump method of clearing a chute is not repeated. We recommend the conservative default (engine off, tool only) and say that other manuals describe other ways.
+- Own rule, labelled as ours: no belt or blades are bought before the free checks fail. Ken's Take is built from that rule; no personal repair experience is claimed.
+- Tooling fix: next-mdx-remote ignores JS expressions in props, so `showSources={false}` never worked. `PartsSearchLinks` now has a plain boolean `hideSources`; the three mower and snow articles use it. Built HTML shows no "Based on" lines on them (before, mower pages showed Husqvarna snow blower and Snow Joe sources).
+- Embedding the full troubleshooter was rejected: with no focus it prints every source, including the unverifiable Snow Joe page (403). The article links to the tool instead.
+- Opus review against raw text: 3 must-fix (Ken's Take cause list, Toro 721 injury statement scoped to that model, FAQ model blend) and optional wording items, applied. The `snow-blower-wear` parts group is wider than this page needs; narrowing it is a later change.

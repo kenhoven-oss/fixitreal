@@ -21,6 +21,11 @@ type Props = {
   intro?: boolean;
   /** Hide the per-part "Based on" source lines. The hub does, because the guides that explain each part carry them. */
   showSources?: boolean;
+  /**
+   * Same as showSources={false}, as a plain attribute. MDX articles must use this one: the article renderer
+   * blocks JavaScript expressions in props, so showSources={false} is ignored there and the sources stay on.
+   */
+  hideSources?: boolean;
 };
 
 /**
@@ -36,7 +41,8 @@ type Props = {
  * - Quiet styling, like ProductPicks: a bordered box, not an advertisement.
  * - Disclosure sits beside the links it covers.
  */
-export function PartsSearchLinks({ group, parts, equipment, title, intro = false, showSources = true }: Props) {
+export function PartsSearchLinks({ group, parts, equipment, title, intro = false, showSources: showSourcesProp = true, hideSources = false }: Props) {
+  const showSources = showSourcesProp && !hideSources;
   const g = group ? PART_GROUPS[group] : undefined;
   if (group && !g) {
     throw new Error(`<PartsSearchLinks group="${group}"> has no entry in src/content/outdoor-power-parts.ts`);
