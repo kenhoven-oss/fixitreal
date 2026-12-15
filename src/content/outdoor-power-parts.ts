@@ -138,9 +138,9 @@ export const PARTS: Record<PartId, Part> = {
     name: "Fuel cap",
     search: "fuel cap",
     appliesTo: ["lawn-mower", "small-engine"],
-    why: "Toro's 20833 manual lists a plugged fuel cap vent hole as a cause of an engine that starts hard or loses power, and says to clean the vent hole or replace the cap. Replace the cap only if cleaning does not help or the cap or seal is damaged.",
+    why: "Toro's 20833 manual lists a plugged fuel cap vent hole as a cause of an engine that starts hard or loses power, and says to clean the vent hole or replace the cap. Our advice: try cleaning first, and replace the cap if cleaning does not help or the cap or seal is damaged.",
     warning:
-      "Caps differ in size, thread, venting and sealing between tank designs. Take the old cap with you or match it to your manual. A cap that does not seal can leak fuel, and a cap without the right venting can stall the engine again.",
+      "Caps differ in size, thread, venting and sealing between tank designs. Take the old cap with you or match it to your manual. A cap that does not seal can leak fuel, and a cap without the right venting may not solve the problem (our caution).",
     rule: "Let the engine cool and work outdoors before you open the tank. Fuel is flammable: no flame, spark or smoking nearby. Use a cap made for your tank and fuel.",
     safetyCritical: true,
     label: "Search Amazon for fuel caps",
