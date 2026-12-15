@@ -8,11 +8,18 @@ Check this before creating or retitling any outdoor power page. Each target sear
 | snow blower troubleshooting; snow blower troubleshooter; snow blower diagnosis | `/tools/snow-blower-troubleshooter` | Live; retitled 14 Dec 2026 to drop "won't start" |
 | snow blower auger won't turn; snowblower auger not turning | Not yet assigned. Covered by the tool's "auger is not turning" symptom | Candidate article (pull fresh data first) |
 | snow blower not throwing snow | Not yet assigned. Covered by the tool's "throws little or no snow" symptom | Candidate article (pull data first) |
-| generator won't start; generator starts then dies; generator only runs on choke | Not yet assigned | Generator module (scope: `REVIEW-OPUS-RESULT.md` C4) |
 | clean lawn mower carburetor; how to clean a carburetor on a lawn mower; carburetor cleaning snowblower; generator carburetor cleaning; lawn mower only runs with choke on | `/advice/clean-small-engine-carburetor` | Live 14 Dec 2026 (PR #104); 33,100 re-verified |
 | find engine model number; where is the model number on a lawn mower / snow blower; Toro / Craftsman model number location | `/advice/small-engine-model-number` | Live 14 Dec 2026 (PR #103) |
-| lawn mower smoking; lawn mower smoking white | Not yet assigned | Mower build (second-priority symptom) |
 | pressure washer unloader valve | Not yet assigned | Pressure washer build |
+
+| generator won't start; generator not starting; generator running but no power | `/advice/generator-wont-start` | Live 14 Dec 2026 (PR #106) |
+| how to sharpen a chainsaw; sharpening a chainsaw | `/advice/how-to-sharpen-a-chainsaw` | Live 14 Dec 2026 (PR #107) |
+| change oil on lawn mower; how to change lawn mower oil | `/advice/change-lawn-mower-oil` | Live 14 Dec 2026 (PR #108) |
+| lawn mower smoking; lawn mower smoking white | `/advice/lawn-mower-smoking` | Live 14 Dec 2026 (PR #109) |
+| how to start a stihl chainsaw | `/advice/how-to-start-a-stihl-chainsaw` | Live 14 Dec 2026 (PR #110) |
+| snow blower auger not turning; snow blower shear pins | `/advice/snow-blower-auger-not-turning` | PR #112 (pending review) |
+| lawn mower won't start; lawn mower won't start after winter | `/advice/lawn-mower-wont-start` | PR #113 (pending review) |
+| string trimmer won't start; weed eater won't start | `/advice/string-trimmer-wont-start` | PR #114 (pending review) |
 
 Not targeted: shopping terms ("lawn mower carburetor"), "near me" repair terms, brand × model combinations.
 
