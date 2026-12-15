@@ -17,7 +17,7 @@ Data: OpenRush, United States, pulled 14 and 15 Dec 2026 (`research/keywords-202
 | Cluster | Avg / month | Peak | Competition and SERP | Status |
 |---|---|---|---|---|
 | lawn mower won't start | 5,400 | May 9,900 | Mixed; AI overview | Live: `/advice/lawn-mower-wont-start` |
-| lawn mower starts then dies | 2,400 | May 5,400 | Not yet checked in a live SERP | **Candidate B** |
+| lawn mower starts then dies | 2,400 | May 5,400 | Weak to moderate (15 Dec). Page one: a 2024 blog ("16 ways"), a parts seller's 2022 post, JustAnswer 2024, a John Deere-specific blog, a 2013 forum thread, a parts seller. AI overview (leads with clogged carburetor or stale fuel, oil level, air filter, fuel cap vent), videos, PAA and "riding lawn mower starts then dies" as a related search. | **Candidate B** |
 | riding mower won't start (+ "riding lawn mower") | 480 each, same cluster | Apr 1,000 | LOW. Page one: a parts seller's Nov 2026 article, JustAnswer 2023, a small site, a 2022 forum, a parts seller, ThriftyFun 2013. AI overview present, leads with interlocks and battery. | **Candidate A** |
 | riding mower no clicking | 260 | Apr 480 | Same SERP family | Section of A, not its own page |
 | lawn mower surging (+ ~20 variants, 50 to 210 each) | 320 | May 720 | Weak. Page one: mowing.expert (Dec 2025), 2002 and 2013 forum threads, Reddit, DIYChatroom 2023, JustAnswer 2010. AI overview present. | **Candidate C** |
