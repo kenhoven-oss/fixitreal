@@ -42,6 +42,7 @@ Filter by `category = outdoor-power`. Completion rate = `tool_complete` / `tool_
 - Brand or model pages need the 100 impression threshold plus enough manufacturer material (see doc 07).
 - Fable reviews the monthly numbers and decides category-level investment. Sonnet does the routine work.
 
-## Open items
-- Confirm where returning visitors are already measured.
-- Decide who pulls the Search Console numbers each month (the Search Console connector via Windsor, or Ken's Chrome).
+## Open items (answered 15 Dec 2026)
+- **Where are returning visitors measured?** Nowhere yet. FixItReal runs Vercel Web Analytics only (no GA4). We believe Vercel's visitor IDs rotate daily, but that is not verified. Measuring returning visitors needs either a GA4 install or a privacy-reviewed first-party flag. Both have cookie and consent implications, so this is a decision for Ken and Fable, not something to build silently.
+- **Who pulls the monthly Search Console numbers?** The Windsor.ai reads are paused (12 accounts connected on a plan that allows 1), so use the OpenRush `get_search_performance` tool, which works now, or Ken's Chrome. Do not upgrade Windsor without Ken's approval.
+- **Baseline (28 days to 15 Dec 2026):** outdoor power pages had 0 clicks and 0 impressions in Search Console; site total was 1,130 clicks and 227,752 impressions. Vercel showed no `tool_start`, `tool_complete` or `parts_block_view` events yet.

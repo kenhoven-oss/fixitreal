@@ -74,8 +74,8 @@ export const HUB_EQUIPMENT: HubEquipment[] = [
   {
     id: "generators",
     name: "Portable generators",
-    blurb: "Starting. Always run outdoors, away from windows and doors.",
-    guides: ["generator-wont-start"],
+    blurb: "Starting, and runs but no power. Always run outdoors, away from windows and doors.",
+    guides: ["generator-wont-start", "generator-running-no-power"],
   },
   {
     id: "pressure-washers",

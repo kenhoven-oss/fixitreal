@@ -12,7 +12,8 @@ Check this before creating or retitling any outdoor power page. Each target sear
 | find engine model number; where is the model number on a lawn mower / snow blower; Toro / Craftsman model number location | `/advice/small-engine-model-number` | Live 14 Dec 2026 (PR #103) |
 | pressure washer unloader valve (4,400); unloader valve repair (1,600); fix unloader valve (1,300); replacement (1,000); adjust (320); what does it do (210); where is it (170) — variants overlap, not summed | `/advice/pressure-washer-unloader-valve` | Live (PR #117) |
 
-| generator won't start; generator not starting; generator running but no power | `/advice/generator-wont-start` | Live 14 Dec 2026 (PR #106) |
+| generator won't start; generator not starting | `/advice/generator-wont-start` | Live 14 Dec 2026 (PR #106) |
+| generator running but no power; generator is running but no power; generator running but no power output / in house; brand variants (Generac, Honda, Champion) | `/advice/generator-running-no-power` | **Live 15 Dec 2026.** 320 avg, peak 590 in Jan; variants 50 to 70 each. SERP weak (forums, YouTube, JustAnswer, small sites). Safe checks only; AVR, brush and field-flash steps excluded on purpose. Split out of `/advice/generator-wont-start`, which keeps a short pointer. |
 | how to sharpen a chainsaw; sharpening a chainsaw | `/advice/how-to-sharpen-a-chainsaw` | Live 14 Dec 2026 (PR #107) |
 | change oil on lawn mower; how to change lawn mower oil | `/advice/change-lawn-mower-oil` | Live 14 Dec 2026 (PR #108) |
 | lawn mower smoking; lawn mower smoking white | `/advice/lawn-mower-smoking` | Live 14 Dec 2026 (PR #109) |
