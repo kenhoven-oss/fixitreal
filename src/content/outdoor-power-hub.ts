@@ -49,9 +49,9 @@ export const HUB_EQUIPMENT: HubEquipment[] = [
   {
     id: "riding-mowers",
     name: "Riding mowers",
-    blurb: "Planned. Only the problems that differ from push mowers, such as no-crank and blades that will not engage.",
-    guides: [],
-    planned: ["Clicks but will not crank", "Blades will not engage"],
+    blurb: "Only the problems that differ from push mowers: safety switches, battery, no-crank.",
+    guides: ["riding-mower-wont-start"],
+    planned: ["Blades will not engage"],
   },
   {
     id: "string-trimmers",
