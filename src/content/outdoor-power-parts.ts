@@ -138,15 +138,14 @@ export const PARTS: Record<PartId, Part> = {
     name: "Fuel cap",
     search: "fuel cap",
     appliesTo: ["lawn-mower", "small-engine"],
-    why: "A plugged fuel cap vent can stall an engine. Toro's manuals say to clean the vent hole or replace the cap. Replace the cap only if cleaning does not help or the cap or seal is damaged.",
+    why: "Toro's 20833 manual lists a plugged fuel cap vent hole as a cause of an engine that starts hard or loses power, and says to clean the vent hole or replace the cap. Replace the cap only if cleaning does not help or the cap or seal is damaged.",
     warning:
       "Caps differ in size, thread, venting and sealing between tank designs. Take the old cap with you or match it to your manual. A cap that does not seal can leak fuel, and a cap without the right venting can stall the engine again.",
     rule: "Let the engine cool and work outdoors before you open the tank. Fuel is flammable: no flame, spark or smoking nearby. Use a cap made for your tank and fuel.",
     safetyCritical: true,
     label: "Search Amazon for fuel caps",
     sources: [
-      { label: "Toro 20833 operator's manual, troubleshooting", url: "https://www.manualslib.com/manual/1154359/Toro-20833.html?page=22" },
-      { label: "Toro 20831 operator's manual, troubleshooting", url: "https://www.manualslib.com/manual/1151948/Toro-20831.html?page=23" },
+      { label: "Toro 20833 operator's manual (Form 3327-277), Troubleshooting", url: "https://www.toro.com/getpub/21644" },
     ],
   },
   "drive-belt": {
@@ -260,7 +259,7 @@ export const PART_GROUPS: Record<string, { equipment: PartEquipment; title: stri
   "lawn-mower-stall": {
     equipment: "lawn-mower",
     title: "Parts, after the checks point to one",
-    parts: ["fuel-cap", "spark-plug", "fuel-filter"],
+    parts: ["fuel-cap", "spark-plug"],
   },
   "small-engine-fuel": {
     equipment: "small-engine",
