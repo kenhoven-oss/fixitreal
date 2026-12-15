@@ -140,10 +140,14 @@ export const PARTS: Record<PartId, Part> = {
     appliesTo: ["lawn-mower", "small-engine"],
     why: "If loosening the cap lets a stalling engine keep running, the cap's vent is probably plugged. Toro's manuals say to clean the vent hole or replace the cap.",
     warning:
-      "Caps differ in size, thread, venting and sealing between tank designs. Take the old cap with you or match it to your manual. A cap that does not seal can leak fuel, and a cap that does not vent will stall the engine again.",
+      "Caps differ in size, thread, venting and sealing between tank designs. Take the old cap with you or match it to your manual. A cap that does not seal can leak fuel, and a cap without the right venting can stall the engine again.",
     rule: "Let the engine cool and work outdoors before you open the tank. Fuel is flammable: no flame, spark or smoking nearby. Use a cap made for your tank and fuel.",
     safetyCritical: true,
     label: "Search Amazon for fuel caps",
+    sources: [
+      { label: "Toro 20833 operator's manual, troubleshooting", url: "https://www.manualslib.com/manual/1154359/Toro-20833.html?page=22" },
+      { label: "Toro 20831 operator's manual, troubleshooting", url: "https://www.manualslib.com/manual/1151948/Toro-20831.html?page=23" },
+    ],
   },
   "drive-belt": {
     id: "drive-belt",
