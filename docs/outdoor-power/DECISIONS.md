@@ -105,5 +105,5 @@ Format: date — decision — who decided — reason.
 - Snow blower won't start: unsupported "10 to 15 minutes" and "leading cause" removed; Toro ManualsLib citations replaced with Toro 38606 (getpub/42056); oil check added; plug advice now follows Toro (replace a fouled plug).
 - Snow blower auger: dead Cub Cadet link replaced with the Canada FAQ; "protect the gearbox and belts" re-sourced (Cub Cadet, Ariens: gear case); belt statements re-sourced to Toro 38606; the gearbox diagnosis stays Fix.com-only and is now labelled as a retailer claim we could not confirm.
 - Smoking: both Cub Cadet claims (unreadable pages) removed; the three-quarters oil tip credited to Toro 124447; fuel-in-oil note added from Briggs.
-- Register: 22 sources and C070 to C097 added; 0 errors, 92 quotes matched against local raw text.
+- Register: 22 sources and C070 to C097 added; Honda 00X31Z037240 corrected to the EB3000c, EGO to the SNT2400E European edition. Opus review found 11 must-fix items (CO shutoff wording, a misquote, unreadable Husqvarna ride-on, Snow Joe and Fix.com pages still relied on, an uncited ProLine manual); all applied. Unreadable-source claims were removed rather than kept.
 - Not changed: Snow Joe and Fix.com statements that remain unverifiable (403) are left where they only support minor, hedged points. A later pass can replace them.
