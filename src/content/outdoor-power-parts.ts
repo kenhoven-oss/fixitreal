@@ -256,6 +256,11 @@ export const PART_GROUPS: Record<string, { equipment: PartEquipment; title: stri
     title: "Replacement parts, after you have found the fault",
     parts: ["shear-pins", "auger-belt", "drive-belt", "scraper-bar", "skid-shoes", "spark-plug", "fuel-filter", "starter"],
   },
+  "lawn-mower-surge": {
+    equipment: "lawn-mower",
+    title: "Parts, after the checks point to one",
+    parts: ["spark-plug"],
+  },
   "lawn-mower-stall": {
     equipment: "lawn-mower",
     title: "Parts, after the checks point to one",
