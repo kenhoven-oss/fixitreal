@@ -110,3 +110,10 @@ Format: date — decision — who decided — reason.
 
 ## 2026-12-15: Ken's Take on the last three repeating pages
 - how-to-start-a-stihl-chainsaw, pressure-washer-unloader-valve, string-trimmer-wont-start no longer repeat "ethanol-free gas / drain the carburetor". Each now gives advice tied to its own page (chain brake check; unloader as last suspect; rule out flooding first). No personal experience claimed. Written by Sonnet per Ken's 14:27 ET instruction; no source changes.
+
+## 2026-12-15: Generator "running but no power" gets its own page
+- New page `/advice/generator-running-no-power`. Demand: "generator running but no power" averages 320 searches a month in the US (590 in January), low competition. That is a different intent from "won't start", so it gets its own URL (one search intent per URL).
+- The keyword moved out of `/advice/generator-wont-start`, which keeps a short pointer. KEYWORD-MAP updated.
+- Content is limited to checks the manuals describe (indicator lights, breakers, GFCI, load, cord, restart). No AVR, brush, field-flashing, transfer-switch or backfeed procedures, on purpose. The page says why.
+- Claims C098 to C117 added to the register. Requires an independent safety review against raw manual text before merge.
+- Opus raw-source review: 6 must-fix accuracy items (an unsupported "engine keeps running", model attribution for the Honda breaker and Champion brush/AVR statements, cord wording, restart step) all applied; claims C118 to C125 added for statements that had no register row.
