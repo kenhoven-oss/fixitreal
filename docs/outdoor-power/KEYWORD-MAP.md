@@ -17,9 +17,9 @@ Check this before creating or retitling any outdoor power page. Each target sear
 | change oil on lawn mower; how to change lawn mower oil | `/advice/change-lawn-mower-oil` | Live 14 Dec 2026 (PR #108) |
 | lawn mower smoking; lawn mower smoking white | `/advice/lawn-mower-smoking` | Live 14 Dec 2026 (PR #109) |
 | how to start a stihl chainsaw | `/advice/how-to-start-a-stihl-chainsaw` | Live 14 Dec 2026 (PR #110) |
-| snow blower auger not turning; snow blower shear pins | `/advice/snow-blower-auger-not-turning` | PR #112 (pending review) |
-| lawn mower won't start; lawn mower won't start after winter | `/advice/lawn-mower-wont-start` | PR #113 (pending review) |
-| string trimmer won't start; weed eater won't start | `/advice/string-trimmer-wont-start` | PR #114 (pending review) |
+| snow blower auger not turning; snow blower shear pins | `/advice/snow-blower-auger-not-turning` | Live (PR #112) |
+| lawn mower won't start; lawn mower won't start after winter | `/advice/lawn-mower-wont-start` | Live (PR #113) |
+| string trimmer won't start; weed eater won't start | `/advice/string-trimmer-wont-start` | Live (PR #114) |
 
 Not targeted: shopping terms ("lawn mower carburetor"), "near me" repair terms, brand × model combinations.
 
