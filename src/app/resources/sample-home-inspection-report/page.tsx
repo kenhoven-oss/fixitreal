@@ -258,7 +258,7 @@ const REPORT: ReportSection[] = [
         n: 17,
         title: "AFCI breaker won't test",
         finding:
-          "Circuit breaker 17 labeled nook is a AFCI type breaker. This breaker does not test by normal means. This is a safety hazard.",
+          "Circuit breaker 17 labeled nook is [an] AFCI type breaker. This breaker does not test by normal means. This is a safety hazard.",
         plain:
           "An arc-fault breaker protecting a living-area circuit fails its self-test. Must be replaced.",
         cost: "$150–$350 for an electrician to replace the breaker.",
