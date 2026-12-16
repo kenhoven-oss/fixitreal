@@ -55,7 +55,7 @@ export default async function OutdoorPowerHub() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(schema)} />
 
       <Section padding="md" size="lg">
         <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Outdoor power equipment", href: HUB_PATH }]} />
