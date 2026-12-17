@@ -101,6 +101,16 @@ test("shear pin and gearbox are not offered for single-stage machines", () => {
   }
 });
 
+test("auger not turning: the clog check comes first until an answer points elsewhere", () => {
+  for (const m of MACHINES) {
+    if (!symptomsFor(m.id).some((s) => s.id === "auger-not-turning")) continue;
+    assert.equal(rankCauses("auger-not-turning", m.id, {})[0].cause.id, "clog", m.id);
+    assert.equal(rankCauses("auger-not-turning", m.id, { "q-which": "unsure" })[0].cause.id, "clog", m.id);
+  }
+  // One auger still turning points at that side's shear pin, so it moves up.
+  assert.equal(rankCauses("auger-not-turning", "gas-two", { "q-which": "one" })[0].cause.id, "shear-pin");
+});
+
 test("two-auger options are hidden for single-stage machines", () => {
   const s = SYMPTOMS.find((x) => x.id === "auger-not-turning")!;
   const single = questionsFor(s, "gas-single")[0].options.map((o) => o.id);
