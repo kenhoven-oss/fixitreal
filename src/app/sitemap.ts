@@ -52,7 +52,7 @@ const STATIC_LASTMOD: Record<string, Date> = {
   "/tools/home-renovation-cost-estimator": d("2026-05-27"),
   "/tools/diy-project-cost-tracker": d("2026-05-27"),
   "/tools/home-cleaning-cost-calculator": d("2026-05-27"),
-  "/tools/snow-blower-troubleshooter": d("2026-12-14"),
+  "/tools/snow-blower-troubleshooter": d("2026-12-16"),
   "/outdoor-power": d("2026-12-15"),
   "/resources/sample-home-inspection-report": d("2026-11-07"),
 };

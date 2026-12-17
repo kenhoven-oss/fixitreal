@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { MACHINES, brandsFor, getBrand, getMachine, getSource } from "@/lib/snow-blower/compat";
@@ -8,6 +8,7 @@ import { SAFETY } from "@/lib/snow-blower/safety";
 import { getSymptom } from "@/lib/snow-blower/symptoms";
 import { questionsFor, rankCauses, redirectFor, stepsFor, symptomsFor } from "@/lib/snow-blower/engine";
 import { decodeState, encodeState, type ToolState } from "@/lib/snow-blower/url-state";
+import { checkSafety, nextCheck, openCheck, topSafety } from "@/lib/tools/snow-blower-display";
 import {
   MIN_VISIBLE_MS,
   classifyOutcome,
@@ -17,7 +18,7 @@ import {
   isHalfVisible,
   startProps,
 } from "@/lib/analytics/tool-events";
-import type { Answers, Cause, MachineType, SafetyId } from "@/lib/snow-blower/types";
+import type { Answers, Cause, MachineType, SourceId } from "@/lib/snow-blower/types";
 
 const WHO_LABEL: Record<Cause["who"], string> = {
   diy: "Reasonable to do yourself",
@@ -52,6 +53,58 @@ function Choice({
   );
 }
 
+/** A closed-by-default section for optional or extra content. Always printed in full unless it is a set of choices. */
+function Disclosure({
+  label,
+  small = false,
+  printed = false,
+  children,
+}: {
+  label: React.ReactNode;
+  small?: boolean;
+  printed?: boolean;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div className={small ? "" : "rounded-md border border-ink-200 bg-white print:hidden"}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className={
+          small
+            ? "min-h-11 text-sm font-medium text-navy-800 underline decoration-amber-500 print:hidden"
+            : "flex min-h-11 w-full items-center justify-between gap-3 px-4 py-3 text-left font-medium text-ink-800"
+        }
+      >
+        <span>{label}</span>
+        {!small && <span aria-hidden="true">{open ? "−" : "+"}</span>}
+      </button>
+      <div id={id} className={`${open ? "" : "hidden"} ${printed ? "print:block" : ""} ${small ? "" : "px-4 pb-4"}`}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function SourceLinks({ ids }: { ids: SourceId[] }) {
+  return (
+    <>
+      {ids.map((s, i) => (
+        <span key={s}>
+          {i > 0 && ", "}
+          <a href={getSource(s).url} rel="noopener noreferrer" target="_blank" className="underline">
+            {getSource(s).label}
+          </a>
+        </span>
+      ))}
+    </>
+  );
+}
+
 /** The "won't start" symptom for each power type, used when the tool is embedded in the won't-start article. */
 const WONT_START: Record<"gas" | "battery" | "corded", string> = {
   gas: "wont-start-gas",
@@ -81,6 +134,9 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
   const [model, setModel] = useState(""); // stays on this device; never stored or sent
   const encodeStateRef = useRef("");
   const [fb, setFb] = useState<Record<string, "yes" | "no">>({});
+  // The check the visitor opened. undefined = not chosen yet (the first is open); null = they closed it.
+  const [picked, setPicked] = useState<string | null | undefined>(undefined);
+  const moveTo = useRef<string | null>(null);
   // Outdoor power analytics: once per symptom per page view. See src/lib/analytics/tool-events.ts.
   const startGate = useRef(createOnceGate());
   const completeGate = useRef(createOnceGate());
@@ -131,13 +187,19 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
     [symptom, machine, state.answers],
   );
 
-  const safetyIds = useMemo(() => {
-    const ids = new Set<SafetyId>();
-    if (machineInfo?.power === "gas") ids.add("co");
-    for (const r of ranked) for (const s of r.cause.safety) ids.add(s);
-    // Show the power-down block for this machine's power, whichever service blocks apply.
-    return Array.from(ids);
-  }, [ranked, machineInfo]);
+  const power = machineInfo?.power;
+  const topIds = useMemo(() => (power ? topSafety(ranked, power) : []), [ranked, power]);
+  const checkIds = ranked.map((r) => r.cause.id);
+  const openId = openCheck(checkIds, picked);
+
+  // After "No", bring the next check to the top of the screen and move focus to it.
+  useEffect(() => {
+    if (!moveTo.current || moveTo.current !== openId) return;
+    const el = document.getElementById(`sb-check-${moveTo.current}`);
+    moveTo.current = null;
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: "start" });
+  }, [openId]);
 
   function trackStart(m: string, symptomId: string) {
     if (!startGate.current(`${m}:${symptomId}`)) return;
@@ -151,6 +213,7 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
   function pickMachine(m: MachineType) {
     setNotice(null);
     setFb({});
+    setPicked(undefined);
     const preset =
       focus === "wont-start" ? WONT_START[getMachine(m).power] : focus === "auger" ? "auger-not-turning" : undefined;
     setState({ machine: m, symptom: preset, answers: {} });
@@ -163,6 +226,7 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
   function pickSymptom(id: string) {
     setNotice(null);
     setFb({});
+    setPicked(undefined);
     update({ symptom: id, answers: {} });
     if (machine) {
       track("snowblower_symptom", { machine, symptom: id, placement });
@@ -173,6 +237,7 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
   function answer(qid: string, oid: string) {
     if (!symptom) return;
     const answers: Answers = { ...state.answers, [qid]: oid };
+    setPicked(undefined); // the order may change, so show the new first check
     const r = redirectFor(symptom, answers);
     if (r) {
       setNotice(r.message);
@@ -185,7 +250,13 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
   }
 
   function feedback(cause: Cause, outcome: "yes" | "no") {
-    setFb((f) => ({ ...f, [cause.id]: outcome }));
+    const next = { ...fb, [cause.id]: outcome };
+    setFb(next);
+    const to = outcome === "no" ? nextCheck(checkIds, cause.id, next) : null;
+    if (to) {
+      moveTo.current = to;
+      setPicked(to);
+    }
     // Only the machine type, symptom, cause id and outcome are sent. No free text, no model number.
     track("snowblower_feedback", {
       machine: machine ?? "unknown",
@@ -271,96 +342,11 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
         </div>
       </section>
 
-      {/* 2. Brand and model (optional) */}
+      {/* 2. Symptom */}
       {machine && (
         <section aria-labelledby="sb-step-2">
           <H2 id="sb-step-2" className="font-serif text-2xl text-navy-900">
-            2. Brand and model <span className="text-base font-normal text-ink-500">(optional)</span>
-          </H2>
-          <p className="mt-1 text-ink-600">
-            Only brands that sell this type are shown. Skipping this does not change the checks below.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {brandList.map((b) => (
-              <button
-                key={b.id}
-                type="button"
-                aria-pressed={state.brand === b.id}
-                onClick={() => update({ brand: state.brand === b.id ? undefined : b.id })}
-                className={`rounded-full border px-4 py-2 text-sm ${
-                  state.brand === b.id ? "border-navy-800 bg-navy-50" : "border-ink-300 bg-white hover:border-navy-700"
-                }`}
-              >
-                {b.label}
-              </button>
-            ))}
-            <button
-              type="button"
-              aria-pressed={state.brand === undefined}
-              onClick={() => update({ brand: undefined })}
-              className={`rounded-full border px-4 py-2 text-sm ${
-                state.brand === undefined ? "border-navy-800 bg-navy-50" : "border-ink-300 bg-white hover:border-navy-700"
-              }`}
-            >
-              Other / not listed
-            </button>
-          </div>
-          <div className="mt-4 max-w-sm">
-            <label htmlFor="sb-model" className="block text-sm font-medium text-ink-700">
-              Model number
-            </label>
-            <input
-              id="sb-model"
-              type="text"
-              inputMode="text"
-              autoComplete="off"
-              value={model}
-              onChange={(e) => setModel(e.target.value.slice(0, 40))}
-              placeholder="Printed on the machine's label"
-              className="mt-1 w-full rounded-md border border-ink-300 px-3 py-2"
-            />
-            <p className="mt-1 text-sm text-ink-500">
-              Stays on your device. It is not saved, sent or added to the page address.{" "}
-              <Link href="/advice/small-engine-model-number" className="underline">
-                Where to find it
-              </Link>
-              .
-            </p>
-          </div>
-          {brand && (
-            <div className="mt-4 rounded-md bg-ink-50 p-4 text-sm text-ink-700">
-              {brand.supportUrl ? (
-                <p>
-                  {brand.manualUrlVerified ? "Official manuals: " : "Official support and manuals: "}
-                  <a href={brand.supportUrl} rel="noopener noreferrer" target="_blank" className="underline">
-                    {brand.label}
-                  </a>
-                  {model ? ` (look up model ${model.trim()})` : ""}. Your manual is the final word on fuel, plug type and starting steps for your model.
-                </p>
-              ) : (
-                <p>
-                  We could not confirm an official support page for {brand.label}, so none is linked. Search for your
-                  model number plus &ldquo;owner&apos;s manual&rdquo; and use the manufacturer&apos;s own site.
-                </p>
-              )}
-              {brand.notes?.map((n) => (
-                <p key={n.text} className="mt-2">
-                  {n.text}{" "}
-                  <a href={getSource(n.source).url} rel="noopener noreferrer" target="_blank" className="underline">
-                    Source
-                  </a>
-                </p>
-              ))}
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* 3. Symptom */}
-      {machine && (
-        <section aria-labelledby="sb-step-3">
-          <H2 id="sb-step-3" className="font-serif text-2xl text-navy-900">
-            3. What is it doing?
+            2. What is it doing?
           </H2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {symptoms.map((s) => (
@@ -379,35 +365,123 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
         </p>
       )}
 
-      {/* 4. Questions */}
-      {symptom && machine && questions.length > 0 && (
-        <section aria-labelledby="sb-step-4">
-          <H2 id="sb-step-4" className="font-serif text-2xl text-navy-900">
-            4. A few quick questions <span className="text-base font-normal text-ink-500">(optional)</span>
-          </H2>
-          <p className="mt-1 text-ink-600">
-            Answers only reorder the list below. &ldquo;Not sure&rdquo; never hides a check.
-          </p>
-          <div className="mt-4 space-y-6">
-            {questions.map((q) => (
-              <fieldset key={q.id}>
-                <legend className="font-medium text-ink-900">{q.prompt}</legend>
-                <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                  {q.options.map((o) => (
-                    <Choice key={o.id} selected={state.answers[q.id] === o.id} onClick={() => answer(q.id, o.id)}>
-                      {o.label}
-                    </Choice>
-                  ))}
-                </div>
-              </fieldset>
-            ))}
-          </div>
-        </section>
+      {/* Optional: brand and model */}
+      {symptom && machine && (
+        <div className="space-y-3">
+          <Disclosure label={`Brand and model (optional)${brand ? `: ${brand.label}` : ""}`}>
+            <p className="text-sm text-ink-600">
+              Only brands that sell this type are shown. Skipping this does not change the checks.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {brandList.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  aria-pressed={state.brand === b.id}
+                  onClick={() => update({ brand: state.brand === b.id ? undefined : b.id })}
+                  className={`rounded-full border px-4 py-2 text-sm ${
+                    state.brand === b.id
+                      ? "border-navy-800 bg-navy-50"
+                      : "border-ink-300 bg-white hover:border-navy-700"
+                  }`}
+                >
+                  {b.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                aria-pressed={state.brand === undefined}
+                onClick={() => update({ brand: undefined })}
+                className={`rounded-full border px-4 py-2 text-sm ${
+                  state.brand === undefined
+                    ? "border-navy-800 bg-navy-50"
+                    : "border-ink-300 bg-white hover:border-navy-700"
+                }`}
+              >
+                Other / not listed
+              </button>
+            </div>
+            <div className="mt-4 max-w-sm">
+              <label htmlFor="sb-model" className="block text-sm font-medium text-ink-700">
+                Model number
+              </label>
+              <input
+                id="sb-model"
+                type="text"
+                inputMode="text"
+                autoComplete="off"
+                value={model}
+                onChange={(e) => setModel(e.target.value.slice(0, 40))}
+                placeholder="Printed on the machine's label"
+                className="mt-1 w-full rounded-md border border-ink-300 px-3 py-2"
+              />
+              <p className="mt-1 text-sm text-ink-500">
+                Stays on your device. It is not saved, sent or added to the page address.{" "}
+                <Link href="/advice/small-engine-model-number" className="underline">
+                  Where to find it
+                </Link>
+                .
+              </p>
+            </div>
+            {brand && (
+              <div className="mt-4 rounded-md bg-ink-50 p-4 text-sm text-ink-700">
+                {brand.supportUrl ? (
+                  <p>
+                    {brand.manualUrlVerified ? "Official manuals: " : "Official support and manuals: "}
+                    <a href={brand.supportUrl} rel="noopener noreferrer" target="_blank" className="underline">
+                      {brand.label}
+                    </a>
+                    {model ? ` (look up model ${model.trim()})` : ""}. Your manual is the final word on fuel, plug type
+                    and starting steps for your model.
+                  </p>
+                ) : (
+                  <p>
+                    We could not confirm an official support page for {brand.label}, so none is linked. Search for your
+                    model number plus &ldquo;owner&apos;s manual&rdquo; and use the manufacturer&apos;s own site.
+                  </p>
+                )}
+                {brand.notes?.map((n) => (
+                  <p key={n.text} className="mt-2">
+                    {n.text}{" "}
+                    <a href={getSource(n.source).url} rel="noopener noreferrer" target="_blank" className="underline">
+                      Source
+                    </a>
+                  </p>
+                ))}
+              </div>
+            )}
+          </Disclosure>
+
+          {/* Optional: questions that reorder the checks */}
+          {questions.length > 0 && (
+            <Disclosure
+              label={`Answer ${questions.length === 1 ? "a quick question" : `${questions.length} quick questions`} to put matching checks first (optional)${
+                answeredCount > 0 ? `: ${answeredCount} answered` : ""
+              }`}
+            >
+              <p className="text-sm text-ink-600">&ldquo;Not sure&rdquo; never hides a check.</p>
+              <div className="mt-4 space-y-6">
+                {questions.map((q) => (
+                  <fieldset key={q.id}>
+                    <legend className="font-medium text-ink-900">{q.prompt}</legend>
+                    <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                      {q.options.map((o) => (
+                        <Choice key={o.id} selected={state.answers[q.id] === o.id} onClick={() => answer(q.id, o.id)}>
+                          {o.label}
+                        </Choice>
+                      ))}
+                    </div>
+                  </fieldset>
+                ))}
+              </div>
+            </Disclosure>
+          )}
+        </div>
       )}
 
-      {/* Results */}
-      {symptom && machine && ranked.length > 0 && (
-        <section ref={resultsRef} aria-labelledby="sb-results" className="space-y-6">
+      {/* Results: one open check at a time. Closed checks and extra detail still print. */}
+      {symptom && machine && power && ranked.length > 0 && (
+        <section ref={resultsRef} aria-labelledby="sb-results" className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <H2 id="sb-results" className="font-serif text-2xl text-navy-900">
               Checks to try, in order
@@ -421,124 +495,137 @@ export function SnowBlowerTroubleshooter({ embedded = false, focus }: Props = {}
             </button>
           </div>
           <p className="text-ink-600">
-            Ordered by what you told us, then by what is cheapest and safest to check first. This is not a
-            probability: it does not tell you how likely each one is.
+            Cheapest and safest first. The order does not tell you how likely each cause is.
           </p>
 
-          {/* Safety first */}
-          <div className="space-y-4" aria-label="Safety">
-            {safetyIds.map((id) => {
-              const block = SAFETY[id];
-              return (
-                <aside key={id} role="note" className="rounded-md border border-red-300 bg-red-50 px-5 py-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-red-700">Safety</p>
-                  <p className="mt-1 font-semibold text-ink-900">{block.title}</p>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-800">
-                    {block.lines.map((l) => (
-                      <li key={l}>{l}</li>
-                    ))}
-                  </ul>
-                  <p className="mt-2 text-xs text-ink-600">
-                    Sources:{" "}
-                    {block.sources.map((s, i) => (
-                      <span key={s}>
-                        {i > 0 && ", "}
-                        <a href={getSource(s).url} rel="noopener noreferrer" target="_blank" className="underline">
-                          {getSource(s).label}
-                        </a>
-                      </span>
-                    ))}
-                  </p>
-                </aside>
-              );
-            })}
-          </div>
+          {topIds.length > 0 && (
+            <aside role="note" aria-label="Safety" className="rounded-md border border-red-300 bg-red-50 px-5 py-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-red-700">Safety first</p>
+              <ul className="mt-2 space-y-3 text-ink-800">
+                {topIds.map((id) => (
+                  <li key={id}>
+                    <span className="font-semibold text-ink-900">{SAFETY[id].title}.</span> {SAFETY[id].lines.join(" ")}
+                  </li>
+                ))}
+              </ul>
+              <Disclosure small printed label="Safety sources">
+                <p className="text-xs text-ink-600">
+                  <SourceLinks ids={Array.from(new Set(topIds.flatMap((id) => SAFETY[id].sources)))} />
+                </p>
+              </Disclosure>
+            </aside>
+          )}
 
-          <ol className="space-y-6">
+          <ol className="space-y-3">
             {ranked.map((r) => {
               const c = r.cause;
-              const power = machineInfo!.power;
+              const open = openId === c.id;
+              const own = checkSafety(c, power);
+              const last = nextCheck(checkIds, c.id, fb) === null;
               return (
-                <li key={c.id} className="rounded-md border border-ink-200 bg-white p-5">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <H3 className="font-serif text-xl text-navy-900">
-                      <span className="mr-2 text-amber-700">{r.position}.</span>
-                      {c.title}
-                    </H3>
-                    {r.matchedObservation && (
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
-                        Matches what you described
+                <li key={c.id} className="rounded-md border border-ink-200 bg-white">
+                  <H3 className="font-serif text-xl text-navy-900">
+                    <button
+                      type="button"
+                      id={`sb-check-${c.id}`}
+                      aria-expanded={open}
+                      aria-controls={`sb-panel-${c.id}`}
+                      onClick={() => setPicked(open ? null : c.id)}
+                      className="flex min-h-11 w-full scroll-mt-24 items-baseline justify-between gap-3 rounded-md px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-700"
+                    >
+                      <span>
+                        <span className="mr-2 text-amber-700">{r.position}.</span>
+                        {c.title}
+                        {r.matchedObservation && (
+                          <span className="ml-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 font-sans text-xs font-medium text-amber-900">
+                            Matches your answers
+                          </span>
+                        )}
+                        {fb[c.id] === "no" && (
+                          <span className="ml-2 inline-block rounded-full bg-ink-100 px-2 py-0.5 font-sans text-xs font-medium text-ink-700">
+                            Tried
+                          </span>
+                        )}
                       </span>
-                    )}
-                  </div>
-                  <p className="mt-2 text-ink-700">{c.why}</p>
-                  <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm text-ink-700 sm:grid-cols-3">
-                    <div>
-                      <dt className="font-medium">Difficulty</dt>
-                      <dd>{DIFFICULTY_LABEL[c.difficulty]}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium">Time allowance</dt>
-                      <dd>{c.minutes}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium">Who should do it</dt>
-                      <dd>{WHO_LABEL[c.who]}</dd>
-                    </div>
-                  </dl>
-                  {c.tools.length > 0 && (
-                    <p className="mt-3 text-sm text-ink-700">
-                      <span className="font-medium">You will need:</span> {c.tools.join(", ")}
+                      <span aria-hidden="true" className="font-sans print:hidden">
+                        {open ? "−" : "+"}
+                      </span>
+                    </button>
+                  </H3>
+                  <div id={`sb-panel-${c.id}`} className={`px-5 pb-5 ${open ? "" : "hidden print:block"}`}>
+                    <p className="text-sm text-ink-600">
+                      {DIFFICULTY_LABEL[c.difficulty]} · {c.minutes} · {WHO_LABEL[c.who]}
                     </p>
-                  )}
-                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-ink-800">
-                    {stepsFor(c, power).map((s) => (
-                      <li key={s.text}>{s.text}</li>
-                    ))}
-                  </ol>
-                  <p className="mt-3 text-ink-800">
-                    <span className="font-medium">How to tell it worked:</span> {c.verify}
-                  </p>
-                  <p className="mt-1 text-ink-800">
-                    <span className="font-medium">If it did not:</span> {c.ifNotFixed}
-                  </p>
-                  <p className="mt-3 text-xs text-ink-500">
-                    Based on:{" "}
-                    {c.sources.map((s, i) => (
-                      <span key={s}>
-                        {i > 0 && ", "}
-                        <a href={getSource(s).url} rel="noopener noreferrer" target="_blank" className="underline">
-                          {getSource(s).label}
-                        </a>
-                      </span>
-                    ))}
-                  </p>
-                  <div className="print:hidden mt-4 border-t border-ink-100 pt-3">
-                    {fb[c.id] ? (
-                      <p role="status" className="text-sm text-ink-700">
-                        {fb[c.id] === "yes"
-                          ? "Glad it worked. Thanks. We count only that this check helped, nothing about you."
-                          : "Thanks. Move on to the next check below."}
-                      </p>
-                    ) : (
-                      <div className="flex flex-wrap items-center gap-3 text-sm">
-                        <span className="font-medium">Did this solution fix your problem?</span>
-                        <button
-                          type="button"
-                          onClick={() => feedback(c, "yes")}
-                          className="rounded-md border border-ink-300 px-3 py-1.5 hover:border-navy-700"
-                        >
-                          Yes
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => feedback(c, "no")}
-                          className="rounded-md border border-ink-300 px-3 py-1.5 hover:border-navy-700"
-                        >
-                          No
-                        </button>
+                    {own.length > 0 && (
+                      <div role="note" className="mt-3 border-l-4 border-red-400 bg-red-50 px-4 py-3 text-ink-800">
+                        {own.map((id) => (
+                          <p key={id}>
+                            <span className="font-semibold text-ink-900">{SAFETY[id].title}.</span>{" "}
+                            {SAFETY[id].lines.join(" ")}
+                          </p>
+                        ))}
                       </div>
                     )}
+                    <ol className="mt-3 list-decimal space-y-2 pl-5 text-ink-800">
+                      {stepsFor(c, power).map((s) => (
+                        <li key={s.text}>{s.text}</li>
+                      ))}
+                    </ol>
+                    <div className="mt-3">
+                      <Disclosure small printed label="More detail">
+                        <div className="space-y-2 text-sm text-ink-700">
+                          <p>
+                            <span className="font-medium">Why:</span> {c.why}
+                          </p>
+                          {c.tools.length > 0 && (
+                            <p>
+                              <span className="font-medium">You will need:</span> {c.tools.join(", ")}
+                            </p>
+                          )}
+                          <p>
+                            <span className="font-medium">How to tell it worked:</span> {c.verify}
+                          </p>
+                          <p>
+                            <span className="font-medium">If it did not:</span> {c.ifNotFixed}
+                          </p>
+                          <p className="text-xs text-ink-500">
+                            Based on:{" "}
+                            <SourceLinks
+                              ids={Array.from(new Set([...c.sources, ...own.flatMap((id) => SAFETY[id].sources)]))}
+                            />
+                          </p>
+                        </div>
+                      </Disclosure>
+                    </div>
+                    <div className="print:hidden mt-3 border-t border-ink-100 pt-3">
+                      {fb[c.id] ? (
+                        <p role="status" className="text-sm text-ink-700">
+                          {fb[c.id] === "yes"
+                            ? "Glad it worked. Thanks. We count only that this check helped, nothing about you."
+                            : last
+                              ? c.ifNotFixed
+                              : "Thanks. Move on to the next check below."}
+                        </p>
+                      ) : (
+                        <div className="flex flex-wrap items-center gap-3 text-sm">
+                          <span className="font-medium">Did this solution fix your problem?</span>
+                          <button
+                            type="button"
+                            onClick={() => feedback(c, "yes")}
+                            className="min-h-11 rounded-md border border-ink-300 px-4 py-2 hover:border-navy-700"
+                          >
+                            Yes
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => feedback(c, "no")}
+                            className="min-h-11 rounded-md border border-ink-300 px-4 py-2 hover:border-navy-700"
+                          >
+                            {last ? "No" : "No, next check"}
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </li>
               );
