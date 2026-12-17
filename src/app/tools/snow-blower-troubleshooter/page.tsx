@@ -70,16 +70,7 @@ export default function SnowBlowerTroubleshooterPage() {
             Snow blower troubleshooter
           </h1>
           <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink-700">
-            <p>
-              Tell us what kind of machine you have and what it is doing. You get the checks to try, in order, with
-              the safety steps that go with each one and what to do if it does not work.
-            </p>
-            <p>
-              Every check comes from a manufacturer manual, a manufacturer support page or U.S. Consumer Product
-              Safety Commission guidance, and each one lists its sources. We do not show repair costs or part prices
-              here because we have not verified them. The order is a judgment about what is cheapest and safest to
-              check first, not a statistic about how often each fault happens.
-            </p>
+            <p>Pick your machine and the problem. Get safe checks to try, one at a time, in order.</p>
           </div>
         </div>
       </Section>
@@ -170,6 +161,11 @@ export default function SnowBlowerTroubleshooterPage() {
         <div className="max-w-3xl">
           <h2 className="font-serif text-2xl text-navy-900">How this tool was built</h2>
           <div className="mt-3 space-y-3 text-ink-700">
+            <p>
+              Each check lists its sources under &ldquo;More detail&rdquo;. We do not show repair costs or part
+              prices here because we have not verified them. The order is a judgment about what is cheapest and safest to
+              check first, not a statistic about how often each fault happens.
+            </p>
             <p>
               The checks and the order come from the sources below. Where a point rested only on a retailer or
               parts-seller page, the text says so or leaves the point out. Brand and machine-type pairings include only
