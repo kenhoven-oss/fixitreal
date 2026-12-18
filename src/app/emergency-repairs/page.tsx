@@ -23,7 +23,7 @@ const hubFaq = [
   {
     question: "What should I do first if water is leaking from the ceiling?",
     answer:
-      "Shut off the water main if water is flowing actively. Move valuables away from the drip zone. Place a bucket. Then poke a small hole at the lowest point of the bulge — drywall holding standing water will eventually collapse, and a controlled drain is much less destructive than a ceiling falling on furniture. Call a plumber once the active flow is stopped.",
+      "Shut off the water main if water is flowing actively. Move valuables away from the drip zone. Switch off the breaker for that room from a dry floor. Place a bucket. Then poke a small hole at the lowest point of the bulge, away from light fixtures — drywall holding standing water will eventually collapse, and a controlled drain is much less destructive than a ceiling falling on furniture. Call a plumber once the active flow is stopped.",
   },
   {
     question: "When should I call the fire department vs. a contractor?",
