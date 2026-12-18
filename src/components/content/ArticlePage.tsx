@@ -11,6 +11,7 @@ import { PullQuote } from "@/components/content/PullQuote";
 import { QuickAnswer } from "@/components/content/QuickAnswer";
 import { Citation } from "@/components/content/Citation";
 import { AffiliateDisclosure } from "@/components/content/AffiliateDisclosure";
+import { hasAffiliateContent } from "@/lib/affiliate-detect";
 import { KeyTakeaway } from "@/components/content/KeyTakeaway";
 import { CostEstimateBox } from "@/components/content/CostEstimateBox";
 import { CostMethodology } from "@/components/content/CostMethodology";
@@ -147,10 +148,10 @@ export async function ArticlePage({ article }: ArticlePageProps) {
    * which is exactly how a disclosure stops being read. Tying it to the
    * content means it is conspicuous where it matters and absent where it
    * would be noise. `content` is the raw MDX, so it covers both inline
-   * markdown links and <ProductPicks> blocks.
+   * markdown links and <ProductPicks> blocks. It also covers
+   * <PartsSearchLinks> blocks, whose links are tagged Amazon searches.
    */
-  const hasAffiliateLinks =
-    /amzn\.to\/|amazon\.[a-z.]+\/[^\s")']*[?&]tag=|<ProductPicks\b/.test(content);
+  const hasAffiliateLinks = hasAffiliateContent(content);
 
   const [relatedDecisionTitle, relatedCostTitle, relatedAdviceTitles] =
     await Promise.all([
