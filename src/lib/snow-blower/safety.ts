@@ -33,7 +33,7 @@ export const SAFETY: Record<SafetyId, SafetyBlock> = {
       "Release the controls, take out the safety key if there is one, and remove the battery pack or packs.",
       "Wait for the auger to stop before you go near the auger area.",
     ],
-    sources: ["snowjoe-support"],
+    sources: ["ego-snt2400-manual"],
   },
   "service-corded": {
     id: "service-corded",
@@ -42,7 +42,7 @@ export const SAFETY: Record<SafetyId, SafetyBlock> = {
       "Release the controls and unplug the cord from the outlet or extension cord.",
       "Wait for the auger to stop before you go near the auger area.",
     ],
-    sources: ["snowjoe-support", "cr-2013"],
+    sources: ["cpsc-alert", "cr-2013"],
   },
   clog: {
     id: "clog",
@@ -69,7 +69,7 @@ export const SAFETY: Record<SafetyId, SafetyBlock> = {
       "Run a gas engine only outdoors. The exhaust contains carbon monoxide, and the U.S. Consumer Product Safety Commission has linked carbon monoxide poisoning to leaving a snow thrower engine running in an enclosed area.",
       "Roll the machine outside before you start it, and keep it running only outdoors.",
     ],
-    sources: ["cpsc-archive-co"],
+    sources: ["cpsc-alert"],
   },
   "shear-pin-parts": {
     id: "shear-pin-parts",
@@ -77,22 +77,24 @@ export const SAFETY: Record<SafetyId, SafetyBlock> = {
     lines: [
       "Use only the shear pin made for your machine. Never substitute an ordinary bolt. A shear pin is built to break at a set load so the gearbox survives a jam, and a stronger pin or a hardware-store bolt moves the damage into the gearbox.",
     ],
-    sources: ["cubcadet-shear-pins", "ariens-shear-pins", "fix-auger-no-turn"],
+    sources: ["cubcadet-shear-pins", "ariens-shear-pins"],
   },
   lithium: {
     id: "lithium",
     title: "If a battery or charger looks damaged",
     lines: [
       "Do not use or charge a battery, charger, compartment or cord that looks damaged, and stop and contact the manufacturer's customer care.",
+      "This is our advice, not a manufacturer's statement. EGO's SNT2400E manual (European edition) says to use only the battery packs and chargers it lists and to have damaged parts repaired.",
     ],
-    sources: ["snowjoe-support"],
+    sources: ["ego-snt2400-manual"],
   },
   cord: {
     id: "cord",
     title: "Cords",
     lines: [
       "Use only the outdoor extension cord type and length your manual lists. Do not use a damaged, frayed or undersized cord.",
+      "Toro's 38606 manual says to replace a worn or damaged power cord, and the U.S. Consumer Product Safety Commission says to be aware of where the power cord is at all times.",
     ],
-    sources: ["snowjoe-support"],
+    sources: ["toro-manual-38606", "cpsc-alert"],
   },
 };
