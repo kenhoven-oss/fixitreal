@@ -197,3 +197,57 @@ test("URL state round-trips and rejects junk", () => {
 test("POWERS covered by at least one symptom each", () => {
   for (const p of POWERS) assert.ok(SYMPTOMS.some((s) => s.power.includes(p)));
 });
+
+/* ---- auger not turning: check order (owner-approved 2026-12-18) ---- */
+
+const augerOrder = (m: Parameters<typeof rankCauses>[1], which?: string) =>
+  rankCauses("auger-not-turning", m, which ? { "q-which": which } : {}).map((r) => r.cause.id);
+
+test("auger not turning: ice is checked before shear pins, clog stays first", () => {
+  const full = ["clog", "frozen-auger", "shear-pin", "drive-belt", "gearbox"];
+  assert.deepEqual(augerOrder("gas-two"), full);
+  assert.deepEqual(augerOrder("gas-two", "unsure"), full);
+  assert.deepEqual(augerOrder("gas-three"), full);
+  assert.deepEqual(augerOrder("battery-two"), full);
+  for (const m of ["gas-single", "battery-single", "corded"] as const) {
+    assert.deepEqual(augerOrder(m), ["clog", "frozen-auger", "drive-belt"], m);
+  }
+});
+
+test("auger not turning: order for each answer", () => {
+  assert.deepEqual(augerOrder("gas-two", "none"), ["clog", "frozen-auger", "drive-belt", "shear-pin", "gearbox"]);
+  assert.deepEqual(augerOrder("gas-two", "one"), ["shear-pin", "clog", "frozen-auger", "drive-belt", "gearbox"]);
+  assert.deepEqual(augerOrder("gas-two", "bang"), ["clog", "shear-pin", "frozen-auger", "drive-belt", "gearbox"]);
+  assert.deepEqual(augerOrder("gas-two", "impeller"), ["clog", "shear-pin", "gearbox", "frozen-auger", "drive-belt"]);
+  // Only one auger turning still puts that side's shear pin first, on every machine that has two augers.
+  for (const m of ["gas-two", "gas-three", "battery-two"] as const) assert.equal(augerOrder(m, "one")[0], "shear-pin", m);
+});
+
+test("corded machines get the frozen-auger check with the unplug step and its warnings", () => {
+  const ranked = rankCauses("auger-not-turning", "corded", {});
+  const frozen = ranked.find((r) => r.cause.id === "frozen-auger");
+  assert.ok(frozen, "frozen-auger missing for corded");
+  const steps = stepsFor(frozen.cause, "corded").map((s) => s.text);
+  assert.ok(steps.some((t) => /unplug the cord/i.test(t)), "no unplug step");
+  assert.ok(!steps.some((t) => /spark plug wire off|remove the battery pack/i.test(t)), "another power's step shown");
+  assert.ok(frozen.cause.safety.includes("service-corded"));
+  assert.ok(frozen.cause.safety.includes("clog"));
+});
+
+test("start and clog wording fixes", () => {
+  const start = CAUSES.find((c) => c.id === "start-controls")!;
+  const primer = start.steps.map((s) => s.text).find((t) => /primer/i.test(t))!;
+  assert.match(primer, /Toro's Power Max 38606 manual says 3/);
+  assert.match(primer, /Use only the starting routine in your manual/);
+  assert.doesNotMatch(primer, /Husqvarna|two\)/);
+  assert.equal(start.ifNotFixed, "Go on to the fuel check.");
+  const clog = CAUSES.find((c) => c.id === "clog")!;
+  assert.ok(clog.steps.some((s) => s.text.startsWith("Reconnect the spark plug wire, battery or cord, then restart outdoors following your manual.")));
+  assert.ok(!clog.steps.some((s) => /then restart\. .*restart/i.test(s.text) || /Reconnect or restart/.test(s.text)));
+});
+
+test("no cause text claims what is most common", () => {
+  for (const { where, text } of allText()) {
+    assert.ok(!/\bnext most common\b/i.test(text), `${where}: ${text}`);
+  }
+});

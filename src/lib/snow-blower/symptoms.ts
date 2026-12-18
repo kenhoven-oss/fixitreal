@@ -337,9 +337,9 @@ export const SYMPTOMS: Symptom[] = [
       },
     ],
     causes: [
-      { causeId: "clog", baseRank: 1, prefers: { "q-which": ["none", "bang"] } },
-      { causeId: "shear-pin", baseRank: 2, prefers: { "q-which": ["one", "bang"] } },
-      { causeId: "frozen-auger", baseRank: 3, prefers: { "q-which": ["none"] } },
+      { causeId: "clog", baseRank: 1, prefers: { "q-which": ["none", "bang", "impeller"] } },
+      { causeId: "frozen-auger", baseRank: 2, prefers: { "q-which": ["none"] } },
+      { causeId: "shear-pin", baseRank: 3, prefers: { "q-which": ["one", "bang", "impeller"] } },
       { causeId: "drive-belt", baseRank: 4, prefers: { "q-which": ["none"] } },
       { causeId: "gearbox", baseRank: 5, prefers: { "q-which": ["impeller"] } },
     ],
