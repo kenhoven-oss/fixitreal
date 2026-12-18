@@ -77,7 +77,12 @@ export function isMachineType(value: string): value is MachineType {
   return MACHINES.some((m) => m.id === value);
 }
 
-/** Sources registry. Every URL here was loaded or returned by a search on 2026-12-14. */
+/**
+ * Sources registry. Every URL here was loaded or returned by a search on 2026-12-14.
+ * Re-checked 2026-12-18: third-party copies and pages the site could not read
+ * were removed. The Toro, EGO, Cub Cadet and CPSC entries point at the official
+ * documents registered in docs/reference-library/sources.csv.
+ */
 export const SOURCES: Source[] = [
   {
     id: "cpsc-alert",
@@ -88,11 +93,6 @@ export const SOURCES: Source[] = [
     id: "cpsc-2023",
     label: "U.S. CPSC: Cozy Up to Winter with These CPSC Safety Tips",
     url: "https://www.cpsc.gov/Newsroom/News-Releases/2023/Cozy-Up-to-Winter-with-These-CPSC-Safety-Tips-for-Outdoor-Activities",
-  },
-  {
-    id: "cpsc-archive-co",
-    label: "U.S. CPSC: Snow Thrower Safety Alert (archived copy, carbon monoxide note)",
-    url: "https://webarchive.library.unt.edu/eot2008/20090826230313/http://www.cpsc.gov/cpscpub/pubs/5117.html",
   },
   {
     id: "cr-2013",
@@ -110,24 +110,19 @@ export const SOURCES: Source[] = [
     url: "https://www.husqvarna.com/us/support/how-to-replace-auger-shear-pins-on-a-snow-blower-ka-70376/",
   },
   {
-    id: "toro-manual-38600",
-    label: "Toro operator's manual (model 38600), troubleshooting page",
-    url: "https://www.manualslib.com/manual/2394580/Toro-38600.html?page=18",
+    id: "toro-manual-38606",
+    label: "Toro Power Max operator's manual (model 38606, Form 3355-529 Rev G), troubleshooting table",
+    url: "https://www.toro.com/getpub/42056",
   },
   {
-    id: "toro-manual-38606",
-    label: "Toro operator's manual (model 38606), troubleshooting page",
-    url: "https://www.manualslib.com/manual/1155919/Toro-38606.html?page=24",
+    id: "toro-manual-38741",
+    label: "Toro Power Clear 721 R/E operator's manual (models 38741 and 38742, Form 3385-215 Rev A)",
+    url: "https://www.toro.com/getpub/80844",
   },
   {
     id: "ego-snt2400-manual",
-    label: "EGO POWER+ SNT2400 operator's manual, troubleshooting page",
-    url: "https://manualslib.mx/manual/419247/Ego-Powerplus-Snt2400.html?page=34",
-  },
-  {
-    id: "snowjoe-support",
-    label: "Snow Joe support: Snow Blower Troubleshooting",
-    url: "https://support.shopjoe.com/hc/en-us/articles/50125346748692-Snow-Blower-Troubleshooting",
+    label: "EGO SNT2400E operator's manual, European edition (EGO's own site)",
+    url: "https://egopowerplus.ch/sites/default/files/2025-05/OP_EGO_SNT2400E_EV05.31_240619.pdf",
   },
   {
     id: "ariens-shear-pins",
@@ -136,23 +131,8 @@ export const SOURCES: Source[] = [
   },
   {
     id: "cubcadet-shear-pins",
-    label: "Cub Cadet: Shear Pins FAQ",
-    url: "https://www.cubcadet.com/en_US/popular-faqs/shear-pins-faq.html",
-  },
-  {
-    id: "fix-one-auger",
-    label: "Fix.com: Snow blower when only one auger turns",
-    url: "https://fix.com/repair/lawn-and-garden/snow-blower/only-one-auger-turns",
-  },
-  {
-    id: "fix-auger-no-turn",
-    label: "Fix.com: Snow blower when the auger does not turn",
-    url: "https://fix.com/repair/lawn-and-garden/snow-blower/impeller-turns-but-auger-does-not",
-  },
-  {
-    id: "sears-shear-pin",
-    label: "Sears PartsDirect: How to replace a snowblower shear pin",
-    url: "https://www.searspartsdirect.com/diy/repair-guide/how-to-replace-a-snowblower-shear-pin",
+    label: "Cub Cadet (Canada): Snow blower shear pins FAQ",
+    url: "https://www.cubcadet.ca/en/shear-pins-faq.html",
   },
   {
     id: "farmfleet-wont-start",
@@ -218,7 +198,7 @@ export const BRANDS: Brand[] = [
     notes: [
       {
         symptom: "wont-turn-on-battery",
-        text: "EGO's manual says that on the SNT2400 the auger-switch trigger must be pressed while the battery LED is blinking green, and an orange or red LED means the battery is overheated.",
+        text: "EGO's SNT2400E manual (European edition) says the auger-switch trigger must be pressed while the machine's LED indicator blinks green, and that a battery LED flashing orange or shining red means the battery is overheated.",
         source: "ego-snt2400-manual",
       },
     ],
@@ -269,13 +249,6 @@ export const BRANDS: Brand[] = [
     machines: ["battery-single", "corded"],
     supportUrl: "https://support.shopjoe.com/",
     manualUrlVerified: false,
-    notes: [
-      {
-        symptom: "wont-turn-on-battery",
-        text: "Snow Joe's start sequence for its cordless and corded models: hold the safety button, pull the ON/OFF trigger or squeeze the switch bar, release the safety button once the machine is running, and keep the trigger or lever held.",
-        source: "snowjoe-support",
-      },
-    ],
   },
   {
     id: "toro",
@@ -286,8 +259,8 @@ export const BRANDS: Brand[] = [
     notes: [
       {
         symptom: "wont-start-gas",
-        text: "Toro's manuals call for fresh fuel, no more than 30 days old, and list a blocked fuel-cap vent among the causes of hard starting.",
-        source: "toro-manual-38600",
+        text: "Toro's 38606 manual calls for fresh fuel, no more than 30 days old, and lists a restricted fuel vent cap among the causes of hard starting.",
+        source: "toro-manual-38606",
       },
     ],
   },

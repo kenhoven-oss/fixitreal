@@ -34,19 +34,14 @@ export type MachineInfo = {
 export type SourceId =
   | "cpsc-alert"
   | "cpsc-2023"
-  | "cpsc-archive-co"
   | "cr-2013"
   | "husqvarna-wont-start"
   | "husqvarna-shear-pins"
-  | "toro-manual-38600"
   | "toro-manual-38606"
+  | "toro-manual-38741"
   | "ego-snt2400-manual"
-  | "snowjoe-support"
   | "ariens-shear-pins"
   | "cubcadet-shear-pins"
-  | "fix-one-auger"
-  | "fix-auger-no-turn"
-  | "sears-shear-pin"
   | "farmfleet-wont-start";
 
 export type Source = { id: SourceId; label: string; url: string };

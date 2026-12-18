@@ -251,3 +251,37 @@ test("no cause text claims what is most common", () => {
     assert.ok(!/\bnext most common\b/i.test(text), `${where}: ${text}`);
   }
 });
+
+/* ---- sources the site could not read (removed 2026-12-18) ---- */
+
+const UNREAD = /manualslib|shopjoe|snow ?joe|fix\.com|sears|webarchive/i;
+
+test("no source link points at a page the site could not read", () => {
+  for (const s of SOURCES) assert.doesNotMatch(`${s.label} ${s.url}`, UNREAD, s.id);
+  assert.equal(SOURCES.find((s) => s.id === "toro-manual-38606")?.url, "https://www.toro.com/getpub/42056");
+  assert.match(SOURCES.find((s) => s.id === "cubcadet-shear-pins")!.url, /^https:\/\/www\.cubcadet\.ca\//);
+});
+
+test("no check, warning or brand note names an unread source", () => {
+  for (const { where, text } of allText()) assert.doesNotMatch(text, UNREAD, where);
+  for (const b of Object.values(SAFETY)) for (const l of b.lines) assert.doesNotMatch(l, UNREAD, b.id);
+  for (const b of BRANDS) for (const n of b.notes ?? []) assert.doesNotMatch(n.text, UNREAD, b.id);
+});
+
+test("every listed source is used, and every safety block cites a source", () => {
+  const used = new Set<string>([
+    ...CAUSES.flatMap((c) => c.sources),
+    ...Object.values(SAFETY).flatMap((b) => b.sources),
+    ...BRANDS.flatMap((b) => (b.notes ?? []).map((n) => n.source)),
+  ]);
+  for (const s of SOURCES) assert.ok(used.has(s.id), `${s.id} is listed but unused`);
+  for (const b of Object.values(SAFETY)) {
+    assert.ok(b.sources.length >= 1, `${b.id} has no source`);
+    for (const s of b.sources) assert.ok(SOURCES.some((x) => x.id === s), `${b.id}: unknown source ${s}`);
+  }
+});
+
+test("the gearbox check is labelled as our judgment", () => {
+  const gearbox = CAUSES.find((c) => c.id === "gearbox")!;
+  assert.match(gearbox.why, /our judgment, not a manufacturer's statement/i);
+});
