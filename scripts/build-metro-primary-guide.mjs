@@ -24,6 +24,9 @@
  *
  * The other guide pages for the city stay live for readers and internal
  * links, with robots noindex,follow, and are left out of the sitemap.
+ *
+ * research/search-console/metro-pilot-overrides.json can replace the pick for a
+ * named city (approved pilots only). It never adds a second page for a city.
  */
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -69,6 +72,17 @@ for (const city of Object.keys(LOCAL_DETAIL).sort()) {
   }
   if (!best) best = FALLBACK_ORDER.find((g) => guides.includes(g)) ?? guides.sort()[0];
   picks[city] = best;
+}
+
+// Approved per-city overrides (pilot). Still exactly one guide per city, and
+// the override must be a guide that carries a verified byGuide fact there.
+const pilot = JSON.parse(readFileSync(join(SC_DIR, "metro-pilot-overrides.json"), "utf8"));
+for (const [city, guide] of Object.entries(pilot.overrides)) {
+  if (!(city in picks)) throw new Error(`Pilot override for unknown city: ${city}`);
+  if (!(guide in LOCAL_DETAIL[city].byGuide)) {
+    throw new Error(`Pilot override ${guide}/${city} has no verified byGuide fact`);
+  }
+  picks[city] = guide;
 }
 
 const body = `/**

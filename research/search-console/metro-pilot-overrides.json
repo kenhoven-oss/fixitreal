@@ -1,0 +1,11 @@
+{
+  "approved": "Ken Hoven, 2026-12-19 17:59 ET",
+  "reason": "Pilot: in these five cities the plumber service call page earned more Search Console clicks than the indexable page over both 90 days and 28 days to 2026-12-19 (five siblings 35 clicks, five indexable pages 7 clicks, 28 days). One indexable page per city is kept. Review at 14, 28 and 56 days; no other city changes before the day-56 result. Rollback: empty the overrides object and regenerate.",
+  "overrides": {
+    "los-angeles-ca": "plumber-service-call",
+    "phoenix-az": "plumber-service-call",
+    "dallas-tx": "plumber-service-call",
+    "portland-or": "plumber-service-call",
+    "san-francisco-ca": "plumber-service-call"
+  }
+}
