@@ -176,12 +176,12 @@ export const COST_METHODOLOGY: Record<string, CostMethodologyEntry> = {
     reviewedOn: "December 2026",
     materialFactors: [
       "Standard built-in dishwasher about $1,000 installed on average; drawer dishwasher about $1,800 (Fixr).",
-      "Dishwasher connection kit: required before a Home Depot delivery; no price was found in the sources checked.",
+      "Dishwasher connection kit: listed on a Home Depot dishwasher product page as needed before delivery; no price was found in the sources checked.",
     ],
     laborFactors: [
       "Labor to install: $150–$300 in most cases (Fixr); about two hours for a replacement.",
       "First-time install or relocation: labor of $800 or higher and six to ten hours (Fixr).",
-      "Haul-away of the old unit: free with some installers, $100–$250 with others (Fixr). Delivery: free or $100–$200 (Fixr).",
+      "Haul-away of the old unit: free with some installers when you pay for delivery, $100–$250 with others (Fixr). Delivery: free or $100–$200 (Fixr).",
     ],
     regionalFactors: [
       "Fixr gives national figures only. Home Depot's pages were read with no store or ZIP code selected; Lowe's could not be read.",
