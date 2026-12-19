@@ -68,6 +68,7 @@ const pageDescription =
   "A magnetic stud finder beats most electronic options for standard drywall. Here's which type to use, why most homeowners overcomplicate this, and our top picks.";
 const publishedAt = "2026-09-11";
 const updatedAt = "2026-12-19";
+const evidenceCheckedAt = "2026-09-11";
 
 const updatedLabel = new Date(updatedAt).toLocaleDateString("en-US", {
   month: "long",
@@ -185,16 +186,14 @@ export default function BestStudFindersPage() {
             depends on the wall. On drywall, a magnetic finder marks the
             fasteners directly. On plaster or thick walls, our pick is the
             multi-sensor Franklin ProSensor 710+, which shows stud width
-            across several sensors. We have not lab-tested any of these
-            products, and accuracy claims on this page come from how each
-            type works, not from our own measurements.
+            across several sensors. We have not lab-tested any of these products, and nothing on this page comes from our own measurements.
           </li>
           <li>
             <strong className="text-navy-900">Can I use my phone?</strong>{" "}
             We have not tested phone apps and do not recommend or rate
             any. Whatever you use, confirm with a small finish nail before the
             real screw. The no-finder methods in the FAQ below need only a tape
-            measure.
+            measure, a small finish nail and, if you have one, a strong magnet.
           </li>
         </ul>
 
@@ -228,7 +227,7 @@ export default function BestStudFindersPage() {
               genuinely the better tool for standard drywall.
             </p>
           }
-          products={products} evidence={{ basis: "editorial-research", lastChecked: updatedAt, sources: ["Manufacturer specifications and instruction sheets", "Manufacturer detection-depth specifications", "Verified owner reports on retailer and manufacturer sites", "The author's own repair experience"] }}
+          products={products} evidence={{ basis: "editorial-research", lastChecked: evidenceCheckedAt, sources: ["Manufacturer specifications and instruction sheets", "Manufacturer detection-depth specifications", "Verified owner reports on retailer and manufacturer sites", "The author's own repair experience"] }}
         />
 
         <BuyingGuideSections

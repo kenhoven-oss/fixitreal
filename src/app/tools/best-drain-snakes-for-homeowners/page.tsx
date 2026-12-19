@@ -133,6 +133,7 @@ const pageDescription =
 // can never drift apart again.
 const publishedAt = "2026-04-20";
 const updatedAt = "2026-12-19";
+const evidenceCheckedAt = "2026-12-03";
 // Visible byline derives from the same constant as the metadata and JSON-LD.
 const updatedLabel = new Date(updatedAt).toLocaleDateString("en-US", {
   month: "long",
@@ -169,17 +170,17 @@ const faqs = [
   {
     question: "Do drain snakes actually work?",
     answer:
-      "Yes, when the clog is within the tool's reach and the tool matches the drain. A barbed hair strip pulls hair out of a shower or bathroom sink drain, and a hand auger can break up or retrieve buildup in a fixture branch line. They do not help with a toilet (use a toilet auger), a main-line backup, or a clog that keeps returning within weeks. In those cases the problem is farther down the line and needs a plumber.",
+      "Yes, when the clog is within the tool's reach and the tool matches the drain. A barbed hair strip pulls hair out of a shower or bathroom sink drain, and a hand auger can break up or retrieve buildup in a fixture branch line. A toilet needs a toilet (closet) auger, not a regular drain snake. A main-line backup, or a clog that keeps returning within weeks, is usually farther down the line and needs a plumber.",
   },
   {
     question: "What do professional plumbers use to unclog drains?",
     answer:
-      "For main-line clogs, plumbers use motor-driven sectional snakes, the heavy-duty cable machines described in the types section above. For homeowners we recommend staying with fixture and branch lines and calling a plumber once the clog is in a shared stack or the main sewer.",
+      "For main-line clogs, plumbers use motor-driven sectional snakes: heavy cable in sections, driven by a dedicated motor. For homeowners we recommend staying with fixture and branch lines and calling a plumber once the clog is in a shared stack or the main sewer.",
   },
   {
     question: "What is the best drain snake for a shower or bathroom sink?",
     answer:
-      "Start with a hair strip, because shower and bathroom sink clogs are usually hair near the opening. For a bathroom sink, pull the pop-up stopper first. If the drain is still slow, use a 25-ft hand auger. The drain-by-drain section above has the steps for each fixture.",
+      "Start with a hair strip, because shower and bathroom sink clogs are usually hair near the opening. For a bathroom sink, pull the pop-up stopper first. If the drain is still slow, use a 25-ft hand auger.",
   },
   {
     question: "What is the best drain snake for a kitchen sink?",
@@ -312,8 +313,7 @@ export default function BestDrainSnakesGuide() {
           </li>
           <li>
             <strong className="text-navy-900">Types of drain snake:</strong>{" "}
-            hair strip (zip-it), drum auger, toilet (closet) auger, and the
-            motor-driven sectional snake that plumbers use on main lines.{" "}
+            hair strip (zip-it), drum auger (hand-crank or drill-powered), flat-tape tub snake, toilet (closet) auger, and the motor-driven sectional snake that plumbers use on main lines.{" "}
             <a href="#types-of-drain-snakes" className="no-underline text-navy-700 hover:text-navy-900 border-b border-ink-300">Details below</a>.
           </li>
           <li>
@@ -325,9 +325,9 @@ export default function BestDrainSnakesGuide() {
           <li>
             <strong className="text-navy-900">Do drain snakes actually work?</strong>{" "}
             Yes, on clogs the tool can reach, such as hair near the opening or
-            buildup in a fixture branch line. They are the wrong tool for a
-            toilet, for a main-line backup, and for a clog that returns within
-            weeks. A plunger is the other first tool to try; see our{" "}
+            buildup in a fixture branch line. A regular drain snake is the
+            wrong tool for a toilet (use a toilet auger), for a main-line
+            backup, and for a clog that returns within weeks. A plunger is the other first tool to try; see our{" "}
             <Link href="/tools/best-plungers-for-homeowners" className="no-underline text-navy-700 hover:text-navy-900 border-b border-ink-300">plunger guide</Link>.
           </li>
           <li>
@@ -566,7 +566,7 @@ export default function BestDrainSnakesGuide() {
               before buying.
             </p>
           }
-          products={products} evidence={{ basis: "editorial-research", lastChecked: updatedAt, sources: ["Manufacturer specifications and instruction sheets", "Verified owner reports on retailer and manufacturer sites", "The author's own repair experience"] }}
+          products={products} evidence={{ basis: "editorial-research", lastChecked: evidenceCheckedAt, sources: ["Manufacturer specifications and instruction sheets", "Verified owner reports on retailer and manufacturer sites", "The author's own repair experience"] }}
         />
 
         <BuyingGuideSections
