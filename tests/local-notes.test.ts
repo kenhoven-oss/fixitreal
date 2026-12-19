@@ -37,3 +37,22 @@ test("sentence split does not break on U.S. or St.", () => {
     ["Rates run at the top of the U.S. range.", "St. Louis runs mid-tier.", "Permits take 5 days."]
   );
 });
+
+test("codeItemsForTrade hides plainly other-trade items and keeps general ones", async () => {
+  const { codeItemsForTrade } = await import("../src/lib/local-notes.ts");
+  const items = [
+    { text: "Ohio bars a fuel-fired water heater from a storage closet." },
+    { text: "Ohio rewrites the national GFCI rule for houses." },
+    { text: "The permit office closes at 4 pm." },
+    { text: "Tagged plumbing only.", trades: ["plumber" as const] },
+  ];
+  assert.deepEqual(codeItemsForTrade(items, "electrician").map((i) => i.text), [
+    "Ohio rewrites the national GFCI rule for houses.",
+    "The permit office closes at 4 pm.",
+  ]);
+  assert.deepEqual(codeItemsForTrade(items, "plumber").map((i) => i.text), [
+    "Ohio bars a fuel-fired water heater from a storage closet.",
+    "The permit office closes at 4 pm.",
+    "Tagged plumbing only.",
+  ]);
+});

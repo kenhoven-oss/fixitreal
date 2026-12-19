@@ -55,3 +55,28 @@ export function notesForTrade(notes: string, trade: Trade): string {
     })
     .join(" ");
 }
+
+/**
+ * Filter a metro's "what inspectors check" items to the trade of the cost
+ * page. An item is hidden only when it is plainly about the other trade:
+ * an explicit `trades` tag that excludes this trade, or (no tag) text that
+ * matches only the other trade's keywords. Items with no trade signal, such as
+ * general permit-office facts, or HVAC-only text, stay visible everywhere.
+ * Item text and sources are never changed.
+ */
+/** Code-item vocabulary that is plainly electrical but absent from TAGS. */
+const ELECTRICAL_CODE_TERMS = /\b(NEC|GFCI|AFCI|receptacles?|smoke[- ]alarms?)\b/;
+
+export function codeItemsForTrade<T extends { text: string; trades?: Trade[] }>(
+  items: T[],
+  trade: Trade,
+): T[] {
+  return items.filter((item) => {
+    if (item.trades && item.trades.length > 0) return item.trades.includes(trade);
+    const tags = tagsFor(item.text);
+    if (ELECTRICAL_CODE_TERMS.test(item.text)) tags.add("electrician");
+    const own = tags.has(trade);
+    const otherTrade = tags.has(trade === "plumber" ? "electrician" : "plumber");
+    return own || !otherTrade;
+  });
+}

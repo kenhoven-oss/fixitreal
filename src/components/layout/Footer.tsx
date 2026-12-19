@@ -84,6 +84,11 @@ export function Footer() {
                   Tools
                 </Link>
               </li>
+              <li>
+                <Link href="/outdoor-power" className="no-underline text-ink-700 hover:text-navy-900">
+                  Outdoor power equipment
+                </Link>
+              </li>
               {networxConfig.formEnabled && (
                 <li>
                   <QuoteCtaLink placement="footer" className="no-underline text-ink-700 hover:text-navy-900">

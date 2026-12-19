@@ -1,5 +1,7 @@
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import type { LocalDetail } from "@/content/local-detail-types";
+import { tradeForGuide } from "@/content/state-licensing";
+import { codeItemsForTrade } from "@/lib/local-notes";
 
 type LocalPermitsProps = {
   placeName: string;
@@ -30,6 +32,7 @@ export function LocalPermits({
 }: LocalPermitsProps) {
   const permit = detail.byGuide[guideSlug];
   if (!permit) return null;
+  const codeItems = codeItemsForTrade(detail.codeItems, tradeForGuide(guideSlug));
 
   const hostname = (url: string) => {
     try {
@@ -117,7 +120,7 @@ export function LocalPermits({
         )}
       </dl>
 
-      {detail.codeItems.length > 0 && (
+      {codeItems.length > 0 && (
         <>
           {/* Phrased without an indefinite article on purpose: "a ${placeName}"
               produces "a Orlando" / "a Austin", and a vowel-letter heuristic
@@ -131,7 +134,7 @@ export function LocalPermits({
             data-citations
             className="mt-2 list-disc pl-6 space-y-2 text-sm text-ink-700 leading-relaxed"
           >
-            {detail.codeItems.map((item) => (
+            {codeItems.map((item) => (
               <li key={item.text}>
                 {item.text}{" "}
                 <ExternalLink href={item.sourceUrl}>

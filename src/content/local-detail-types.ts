@@ -42,6 +42,12 @@ export type LocalPermitFact = {
 export type LocalSourcedNote = {
   text: string;
   sourceUrl: string;
+  /**
+   * Optional explicit trade tag. When present, the note is shown only on cost
+   * pages for these trades. When absent, `codeItemsForTrade` infers a trade
+   * from the text and leaves general notes visible on every page.
+   */
+  trades?: Array<"electrician" | "plumber">;
 };
 
 export type LocalDetail = {

@@ -44,6 +44,7 @@ import { BathFanDripDecisionTree } from "@/components/content/BathFanDripDecisio
 import { IceDamDecisionTree } from "@/components/content/IceDamDecisionTree";
 import { WindowCondensationDiagram } from "@/components/content/WindowCondensationDiagram";
 import { SnowBlowerTroubleshooter } from "@/components/tools/SnowBlowerTroubleshooter";
+import { isOutdoorPowerArticle } from "@/content/outdoor-power-hub";
 import { PartsSearchLinks } from "@/components/outdoor-power/PartsSearchLinks";
 import { jsonLdScript, articleSchema, howToSchema } from "@/lib/jsonld";
 import type { LoadedArticle } from "@/lib/articles-loader";
@@ -199,7 +200,12 @@ export async function ArticlePage({ article }: ArticlePageProps) {
   // review, 2026-12-13).
   // No US lead path on Canada pages (F-03): no early or end CTA box, no
   // call line, no embedded form.
-  const usLeadPath = networxServesRegion(frontmatter.region);
+  // Outdoor power equipment guides (the /outdoor-power set, or any article
+  // using <PartsSearchLinks>) get no contractor-quote prompt, early box, inline
+  // form or end box: home contractors do not repair small engines.
+  const usLeadPath =
+    networxServesRegion(frontmatter.region) &&
+    !isOutdoorPowerArticle(pillar, frontmatter.slug, content);
   const inlineForm =
     frontmatter.inlineQuoteForm && networxConfig.formEnabled && usLeadPath && pillar !== "emergency-repairs"
       ? insertInlineQuoteFormTag(adSource)
