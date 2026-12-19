@@ -225,8 +225,11 @@ delete it) and redeploy. The page HTML returns to exactly what it was before.
    center** should be empty.
 5. Run <https://pagespeed.web.dev/> on an article before and after. Expect CLS
    to stay below 0.1 (the boxes reserve their height) and LCP to be within a few
-   hundred milliseconds of the pre-ads number (the script loads after the page
-   is interactive and ads are requested lazily).
+   hundred milliseconds of the pre-ads number (the AdSense script is not loaded
+   until the reader first scrolls, taps or types, or 10 seconds have passed, and
+   ads are requested lazily; see `src/lib/ad-loader.ts`). Because of that delay,
+   a lab test that never scrolls will not show the ad script at all; scroll the
+   page in a real browser to confirm the ad fills.
 
 ## Step 10 — Reading the numbers
 
