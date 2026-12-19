@@ -132,7 +132,7 @@ const pageDescription =
 // byline, and the Article JSON-LD all read from these two constants so they
 // can never drift apart again.
 const publishedAt = "2026-04-20";
-const updatedAt = "2026-12-03";
+const updatedAt = "2026-12-19";
 // Visible byline derives from the same constant as the metadata and JSON-LD.
 const updatedLabel = new Date(updatedAt).toLocaleDateString("en-US", {
   month: "long",
@@ -165,6 +165,21 @@ const faqs = [
     question: "What are the different types of drain snakes?",
     answer:
       "For homeowners there are four: a hand-crank drum auger (¼-in cable, 15–25 ft) for sink, tub, and shower lines; a flat plastic zip-it strip for hair at the drain opening; a flat-tape tub snake that passes the overflow and drain crossbars; and a homeowner-grade powered drum auger that runs off a drill for longer runs. Toilet (closet) augers are a separate tool with a porcelain guard, and anything over ½-in cable or 50 ft is sewer-line equipment best left to a pro.",
+  },
+  {
+    question: "Do drain snakes actually work?",
+    answer:
+      "Yes, when the clog is within the tool's reach and the tool matches the drain. A barbed hair strip pulls hair out of a shower or bathroom sink drain, and a hand auger can break up or retrieve buildup in a fixture branch line. They do not help with a toilet (use a toilet auger), a main-line backup, or a clog that keeps returning within weeks. In those cases the problem is farther down the line and needs a plumber.",
+  },
+  {
+    question: "What do professional plumbers use to unclog drains?",
+    answer:
+      "For main-line clogs, plumbers use motor-driven sectional snakes, the heavy-duty cable machines described in the types section above. For homeowners we recommend staying with fixture and branch lines and calling a plumber once the clog is in a shared stack or the main sewer.",
+  },
+  {
+    question: "What is the best drain snake for a shower or bathroom sink?",
+    answer:
+      "Start with a hair strip, because shower and bathroom sink clogs are usually hair near the opening. For a bathroom sink, pull the pop-up stopper first. If the drain is still slow, use a 25-ft hand auger. The drain-by-drain section above has the steps for each fixture.",
   },
   {
     question: "What is the best drain snake for a kitchen sink?",
@@ -286,7 +301,44 @@ export default function BestDrainSnakesGuide() {
         </aside>
         )}
 
-        <h2 className="mt-10 font-serif text-2xl text-navy-900">
+        <h2 id="short-answers" className="mt-10 font-serif text-2xl text-navy-900">
+          Short answers: which drain snake, and does it work?
+        </h2>
+        <ul className="mt-3 list-disc pl-6 space-y-2 text-ink-700 leading-relaxed">
+          <li>
+            <strong className="text-navy-900">Best drain snake for most homes:</strong>{" "}
+            a 25-ft hand-crank drum auger, plus a cheap hair strip if hair is
+            the problem.
+          </li>
+          <li>
+            <strong className="text-navy-900">Types of drain snake:</strong>{" "}
+            hair strip (zip-it), drum auger, toilet (closet) auger, and the
+            motor-driven sectional snake that plumbers use on main lines.{" "}
+            <a href="#types-of-drain-snakes" className="no-underline text-navy-700 hover:text-navy-900 border-b border-ink-300">Details below</a>.
+          </li>
+          <li>
+            <strong className="text-navy-900">Best snake for a shower or bathroom sink:</strong>{" "}
+            a hair strip first, because hair near the drain opening is the
+            usual cause. If the drain is still slow, step up to the 25-ft hand
+            auger. <a href="#by-drain" className="no-underline text-navy-700 hover:text-navy-900 border-b border-ink-300">Drain-by-drain guide</a>.
+          </li>
+          <li>
+            <strong className="text-navy-900">Do drain snakes actually work?</strong>{" "}
+            Yes, on clogs the tool can reach, such as hair near the opening or
+            buildup in a fixture branch line. They are the wrong tool for a
+            toilet, for a main-line backup, and for a clog that returns within
+            weeks. A plunger is the other first tool to try; see our{" "}
+            <Link href="/tools/best-plungers-for-homeowners" className="no-underline text-navy-700 hover:text-navy-900 border-b border-ink-300">plunger guide</Link>.
+          </li>
+          <li>
+            <strong className="text-navy-900">What do plumbers use?</strong>{" "}
+            For main-line clogs, the motor-driven sectional snake described in
+            the types section below. That is the equipment we tell homeowners
+            to leave to a pro.
+          </li>
+        </ul>
+
+        <h2 id="types-of-drain-snakes" className="mt-10 font-serif text-2xl text-navy-900">
           Types of drain snakes (plumbing snakes) and which clog each one clears
         </h2>
         <div className="mt-3 space-y-4 text-ink-700 leading-relaxed">
@@ -600,6 +652,12 @@ export default function BestDrainSnakesGuide() {
         <div className="mt-12">
           <h2 className="font-serif text-2xl text-navy-900">Related reading</h2>
           <ul className="mt-4 space-y-2 text-ink-700">
+            <li>
+              →{" "}
+              <Link href="/tools/best-plungers-for-homeowners" className="no-underline text-navy-700 hover:text-navy-900">
+                Best plungers for homeowners
+              </Link>
+            </li>
             <li>
               →{" "}
               <Link href="/advice/sink-drain-leaking-under-kitchen-sink" className="no-underline text-navy-700 hover:text-navy-900">
