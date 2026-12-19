@@ -29,7 +29,7 @@ faq:
   - question: "Why is my Goodman furnace red light blinking?"
     answer: "The light is flashing a diagnostic code. Count the flashes and note the pause. In Goodman's manual for the *MSS9* and *CSS9* single-stage furnaces, one flash is a system lockout, two or three are pressure switch faults, four is an open limit switch and six is an open rollout switch or control board fuse. Your model may differ, so check the label on your furnace."
   - question: "What does F02 mean on a Goodman furnace?"
-    answer: "On the GM9S96-family seven-segment display in Goodman's service manual, Fxx shows a blower speed number, and F02 is the default single-stage heating speed. It is not a fault code on that board. Other models may use F codes differently, so check your manual."
+    answer: "In Goodman's service manual for the GM9S96 family (seven-segment display), the display shows a selected blower speed as Fxx when you use the speed menu, and F02 is the default single-stage heating speed. We could not read that manual's fault chart as text, so we cannot list its fault codes. Check the manual for your own model."
   - question: "What does 4 flashes mean on a Goodman furnace?"
     answer: "In Goodman's *MSS9* and *CSS9* manual, four flashes mean an open limit switch. The manual's causes include blocked filters and restrictive ductwork. Replace a dirty filter and check that the registers are open. If four flashes return, call a technician."
   - question: "What does 6 flashes mean on a Goodman furnace?"
@@ -64,14 +64,14 @@ A flashing light on a Goodman furnace is a diagnostic code. The number of flashe
 2. Count the flashes before the pause. Write the number down.
 3. **Four flashes** is an open limit switch. Replace a dirty filter and check that registers are open.
 4. **Six flashes** is an open rollout switch or control board fuse. Call a technician.
-5. **F02** on a seven-segment display is a blower speed number on the GM9S96 family, not a fault.
+5. **F02** on a GM9S96-family seven-segment display is how the speed menu shows the default heating blower speed.
 6. If the same code returns, stop and call a technician.
 </QuickAnswer>
 
 <SafetyWarning title="Stop first if any of these apply">
-If you smell gas, leave the building. Do not touch an electrical switch or use a phone inside. Goodman's manual says to call your gas supplier from a neighbor's phone, and to call the fire department if you cannot reach the supplier. You can also call 911 from outside.
+If you smell gas, leave the building. Goodman's manual says: do not try to light any appliance, do not touch any electrical switch, do not use any phone in your building, call your gas supplier from a neighbor's phone, and call the fire department if you cannot reach the supplier.
 
-If a carbon monoxide alarm sounds, or anyone has a headache, dizziness, nausea or confusion, get outside to fresh air and then call 911, as the U.S. Consumer Product Safety Commission advises. CO has no color or smell. The CPSC recommends alarms on every level of the home.
+If you suspect carbon monoxide poisoning, for example a CO alarm sounds or anyone has a headache, dizziness, nausea or confusion, get outside to fresh air and then call 911, as the U.S. Consumer Product Safety Commission advises. CO has no color or smell. The CPSC recommends alarms on every level of the home.
 
 Never bypass or jump a pressure switch, limit switch, rollout switch or flame sensor. Goodman's service manual carries a warning not to bypass safety devices. Resetting a lockout again and again is not a fix. Owners do not work on gas valves, burners or wiring. Goodman's manual says only trained personnel should service the equipment.
 </SafetyWarning>
@@ -100,7 +100,7 @@ From Goodman IOG-2009Q (08/2022), "Diagnostic Codes". Paraphrased. It applies to
 | Flashes | What the manual says | Owner action |
 |---|---|---|
 | 1 | System lockout (three failed ignition tries) | Basic checks below, then a technician |
-| 2 | Pressure switch stuck closed | Outside pipe check below, then a technician |
+| 2 | Pressure switch stuck closed | Technician |
 | 3 | Pressure switch stuck open | Outside pipe check below, then a technician |
 | 4 | Open limit switch | Filter and register checks below |
 | 5 | Flame sensed when there should be none | Technician |
@@ -115,13 +115,13 @@ The manual's troubleshooting chart also lists nine flashes as a twinning fault, 
 
 ## Goodman furnace red light blinking
 
-A blinking red or other diagnostic light has no single meaning. The count decides it. On the GM9C80 two-stage manual, the red LED flashes four times when the limit circuit is open, and the control locks out for one hour if the limit opens five times in one call for heat. That matches four flashes for an open limit in the table above. On the GM9S96 family, the manual says the single-stage ignition control light flashes six times for a rollout trip or open control board fuse. Match the count to your own manual.
+A blinking red or other diagnostic light has no single meaning. The count decides it. On the GM9C80 two-stage manual, the red LED flashes four times when the limit circuit is open, and the control locks out for one hour if the limit opens five times in one call for heat. The same manual says five flashes on that board mean the control assumes the manual rollout switch or fuse has opened (limit open longer than 15 minutes), and eleven flashes mean it assumes the blower has failed. So five flashes mean something different on the GM9C80 than on the *MSS9* and *CSS9*. On the GM9S96 family, the manual says the single-stage ignition control light flashes six times for a rollout trip or open control board fuse. Match the count to your own manual.
 
 ## What an owner can safely check
 
 - **Filter.** Goodman's *MSS9* and *CSS9* manual says improper filter maintenance is the most common cause of inadequate heating or cooling performance. Its chart lists blocked filters and restrictive ductwork among the causes of an open limit (four flashes). Replace a dirty filter. See [how often to change your air filter](/advice/how-often-to-change-air-filter).
 - **Registers and returns.** Make sure supply and return grilles are open and not blocked by furniture.
-- **Outside pipes.** The manual lists a blocked flue or inlet air pipe among the causes of pressure switch faults and of the rollout code. Look at the vent and intake pipes outside. Clear snow, ice or debris from the ground if you can do it safely. If a pipe is damaged or disconnected, do not run the furnace.
+- **Outside pipes.** The manual lists a blocked flue or inlet air pipe among the causes of three flashes (pressure switch stuck open) and six flashes (rollout). Look at the vent and intake pipes outside. Clear snow, ice or debris from the ground if you can do it safely. If a pipe looks damaged or disconnected, call a technician.
 - **Thermostat and door.** Confirm the thermostat is on Heat and above room temperature, and that the blower door is closed. See [thermostat not turning on the heat](/advice/thermostat-not-turning-on-heat).
 - **Flame sensor.** The manual labels flame sensor cleaning as work for a qualified servicer, so we do not cover it here.
 
@@ -131,7 +131,7 @@ The *MSS9* and *CSS9* manual says lockout follows three failed ignition attempts
 
 ## F02 on a Goodman display
 
-On the GM9S96-family seven-segment display, Goodman's service manual says the display shows the selected blower speed as Fxx, where xx is the speed number. F02 is the default single-stage heating speed in the manual's table. So F02 on that board is a blower speed, not a fault. The same manual shows the display using other labels, such as a stored-fault menu, so do not read every code on that display as a fault. We did not find a text list of that board's fault codes that we could verify, so we do not list them. Use the manual for your model or call a technician.
+On the GM9S96-family seven-segment display, Goodman's service manual says that when you select a heating or fan speed in the menu, the display shows the selected blower speed as Fxx, where xx is the speed number. F02 is the default single-stage heating speed in the manual's table. So on that board, F02 shown in the speed menu is a blower speed setting. The same display also has a stored-fault menu (L 6 F). We could not read that board's fault chart as text, so we cannot say whether any fault display looks similar, and we do not list its fault codes. Use the manual for your model or call a technician.
 
 ## Goodman and Amana
 
