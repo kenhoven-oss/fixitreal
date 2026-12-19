@@ -241,7 +241,6 @@ export const jobs: readonly Job[] = [
     ],
     relatedArticles: {
       decision: "dishwasher",
-      cost: "dishwasher-installation-cost",
       advice: ["vetting-a-contractor"],
     },
     lastReviewed: "2026-04-19",
