@@ -3,7 +3,7 @@
  *
  * Data sourcing approach:
  * - Base ranges are pulled from the parent article (e.g. electrician
- *   service call $80–$200 trip / $75–$150 hourly).
+ *   service call $80–$200 trip / $90–$150 hourly).
  * - State adjusters approximate Bureau of Labor Statistics regional wage
  *   data (occupational codes 47-2111 electricians, 47-2152 plumbers)
  *   converted to a tier system. High-cost metros within a state can
