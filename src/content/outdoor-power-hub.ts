@@ -97,3 +97,13 @@ export function hubSlugs(): string[] {
 }
 
 export const HUB_PATH = "/outdoor-power";
+
+/**
+ * True for articles that belong to the outdoor power set: an /advice slug the
+ * hub lists, or any article whose body uses <PartsSearchLinks>. Used to leave
+ * contractor-quote prompts off pages where a home contractor is not the answer.
+ */
+export function isOutdoorPowerArticle(pillar: string, slug: string, content: string): boolean {
+  if (/<PartsSearchLinks\b/.test(content)) return true;
+  return pillar === "advice" && hubSlugs().includes(slug);
+}

@@ -216,7 +216,7 @@ export default async function MetroCostPage({ params }: { params: Params }) {
           <p>
             <strong className="text-navy-900">Parts and materials.</strong>{" "}
             Marked up 20–60% over retail at most shops. A $10 part can appear
-            on your invoice at $15–$25.
+            on your invoice at $12–$16.
           </p>
           {notesForTrade(cityData.notes, tradeForGuide(slug)) && (
             <p>

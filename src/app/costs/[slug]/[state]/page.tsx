@@ -174,7 +174,7 @@ export default async function StateCostPage({ params }: { params: Params }) {
           <p>
             <strong className="text-navy-900">Parts and materials.</strong>{" "}
             Marked up 20–60% over retail at most shops. A $10 part can appear
-            on your invoice at $15–$25.
+            on your invoice at $12–$16.
           </p>
           {notesForTrade(stateData.notes, tradeForGuide(slug)) && (
             <p>
