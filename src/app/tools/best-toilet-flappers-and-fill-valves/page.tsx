@@ -84,10 +84,7 @@ const pageTitle = "Toilet flapper replacement: best flappers and fill valves";
 const pageDescription =
   "Toilet flapper replacement: how to tell a 2-inch from a 3-inch flapper, which flappers and fill valves to buy, and how to swap the old flapper step by step.";
 const publishedAt = "2026-09-11";
-const updatedAt = "2026-12-19";
-// Product evidence was last checked on this date; the 2026-12-19 update
-// only corrected the plumber trip-charge figure in the body copy.
-const evidenceLastChecked = "2026-09-11";
+const updatedAt = "2026-09-11";
 
 export const metadata = buildMetadata({
   title: pageTitle,
@@ -155,7 +152,7 @@ export default function BestToiletFlappersPage() {
               {kenHoven.name}
             </Link>
           </span>
-          <span>Updated December 2026</span>
+          <span>Updated September 2026</span>
           <span>5 min read</span>
         </p>
 
@@ -192,7 +189,7 @@ export default function BestToiletFlappersPage() {
           <p>
             <strong className="text-navy-900">Both:</strong> Toilet is
             10+ years old and has started running — replace everything for $20
-            with a kit. Trip charge for a plumber runs $75–$200.
+            with a kit. Trip charge for a plumber starts at $75–$150.
           </p>
         </div>
 
@@ -205,7 +202,7 @@ export default function BestToiletFlappersPage() {
               $8. Move to the fill valve if a flapper swap doesn&apos;t stop it.
             </p>
           }
-          products={products} evidence={{ basis: "editorial-research", lastChecked: evidenceLastChecked, sources: ["Manufacturer specifications and instruction sheets", "Verified owner reports on retailer and manufacturer sites", "The author's own repair experience"] }}
+          products={products} evidence={{ basis: "editorial-research", lastChecked: updatedAt, sources: ["Manufacturer specifications and instruction sheets", "Verified owner reports on retailer and manufacturer sites", "The author's own repair experience"] }}
         />
 
         <h2 className="mt-10 font-serif text-2xl text-navy-900">

@@ -120,7 +120,7 @@ export const COST_METHODOLOGY: Record<string, CostMethodologyEntry> = {
     ],
     laborFactors: [
       "Trip / dispatch fee: $80–$200.",
-      "Standard hourly rate: $90–$150/hr for a journeyman (varies by metro and license level; see the electrician hourly rate guide).",
+      "Standard hourly rate: $120–$220/hr (varies by metro and license level).",
       "Two-hour minimum standard in most US metros.",
       "Apprentice rate (some shops): 60–75% of journeyman rate.",
     ],
@@ -233,7 +233,7 @@ export const COST_METHODOLOGY: Record<string, CostMethodologyEntry> = {
     ],
     laborFactors: [
       "Trip / dispatch fee: $75–$200 (covers truck + first ~30–60 minutes on site).",
-      "Standard hourly rate after dispatch: $75–$150/hr (see the plumber hourly rate guide).",
+      "Standard hourly rate after dispatch: $115–$220/hr.",
       "Two-hour minimum is industry standard in most US metros.",
       "Apprentice rate (some shops): 60–75% of journeyman rate.",
     ],

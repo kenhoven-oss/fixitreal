@@ -3,7 +3,7 @@
  *
  * Data sourcing approach:
  * - Base ranges are pulled from the parent article (e.g. electrician
- *   service call $80–$200 trip / $90–$150 hourly).
+ *   service call $80–$200 trip / $75–$150 hourly).
  * - State adjusters approximate Bureau of Labor Statistics regional wage
  *   data (occupational codes 47-2111 electricians, 47-2152 plumbers)
  *   converted to a tier system. High-cost metros within a state can
@@ -396,11 +396,11 @@ export const STATE_COST_GUIDES: CostGuideForState[] = [
     longName: "electrician service call",
     model: "service-call",
     base: { low: 80, high: 200 },
-    hourly: { low: 90, high: 150 },
+    hourly: { low: 60, high: 130 },
     jobDescription:
       "single small electrical fix — one outlet, one breaker, one fixture",
     nationalBasis:
-      "$80–$200 for the trip plus the first hour, then $90–$150/hour",
+      "$80–$200 for the trip plus the first hour, then $75–$150/hour",
   },
   {
     slug: "plumber-service-call",
@@ -408,11 +408,11 @@ export const STATE_COST_GUIDES: CostGuideForState[] = [
     longName: "plumber service call",
     model: "service-call",
     base: { low: 75, high: 200 },
-    hourly: { low: 75, high: 150 },
+    hourly: { low: 85, high: 175 },
     jobDescription:
       "single small plumbing fix — leaky faucet, slow drain, stuck disposal",
     nationalBasis:
-      "$75–$200 for the trip plus the first hour, then $75–$150/hour",
+      "$75–$200 for the trip plus the first hour, then $85–$175/hour",
   },
   {
     slug: "smoke-detector-replacement",
