@@ -24,10 +24,10 @@ export type HeroProject = {
 export const heroProjects: readonly [HeroProject, HeroProject, HeroProject] = [
   {
     href: "/advice/refinishing-oak-kitchen-cabinets",
-    src: "/images/hero/kens-oak-cabinets-primed.jpg",
-    alt: "Ken's oak kitchen cabinets primed white, with the door openings masked in blue tape and plastic and the countertop covered before spraying",
-    caption: "Oak cabinets, primed and masked",
-    detail: "40 hours of prep before the first coat",
+    src: "/images/hero/kens-oak-cabinets-painted-white.jpg",
+    alt: "Ken's oak kitchen cabinets after being sprayed white, with the doors back on, a stainless range and a marble-look tile backsplash",
+    caption: "My oak cabinets, now white",
+    detail: "40 hours of prep, then two sprayed coats",
   },
   {
     href: "/advice/diy-subway-tile-backsplash-first-time",
