@@ -42,12 +42,22 @@ export const GLOSSARY_LONG_FORM: Record<string, GlossaryLongForm> = {
     heading: "Header vs. lintel: what's the difference?",
     lede: "Both are short beams that carry the weight above a door or window opening. In the US, a header is the one inside a wood-framed wall and a lintel is the one in brick, block or stone. Many brick houses have both over the same window.",
     publishedAt: "2026-05-16",
-    updatedAt: "2026-11-19",
+    updatedAt: "2026-12-20",
     faq: [
       {
         question: "Is a lintel the same as a header?",
         answer:
           "They do the same job: carry the load above an opening across to the wall on each side. The difference is the wall. In US usage a header is the member in a wood- or steel-framed wall, usually built from lumber or engineered wood. A lintel is the member in a masonry wall or brick veneer, usually a steel angle, precast concrete or reinforced masonry. In British usage 'lintel' is used for both.",
+      },
+      {
+        question: "What are the types of lintels on a house?",
+        answer:
+          "Four are common on houses. A steel angle is the usual one over windows, doors and garage openings in brick veneer. Precast or reinforced concrete is common in block walls. Reinforced masonry is block or brick with steel bars and grout inside, so the lintel looks like the rest of the wall. Stone, a single long piece, is found on older houses. A brick arch does the same job without a beam.",
+      },
+      {
+        question: "Does every window need a lintel?",
+        answer:
+          "Every window or door in a brick, block or stone wall needs something to carry the masonry above it, because masonry cannot span an opening on its own. That is a lintel, or an arch doing the same job. A window in a wood-framed wall has a header instead. On a brick veneer house the same window usually has both: a header in the framing and a steel lintel carrying the brick.",
       },
       {
         question: "Is a header the same as a beam?",
