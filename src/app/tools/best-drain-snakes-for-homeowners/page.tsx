@@ -132,7 +132,7 @@ const pageDescription =
 // byline, and the Article JSON-LD all read from these two constants so they
 // can never drift apart again.
 const publishedAt = "2026-04-20";
-const updatedAt = "2026-12-19";
+const updatedAt = "2026-12-20";
 const evidenceCheckedAt = "2026-12-03";
 // Visible byline derives from the same constant as the metadata and JSON-LD.
 const updatedLabel = new Date(updatedAt).toLocaleDateString("en-US", {
@@ -186,6 +186,26 @@ const faqs = [
     question: "What is the best drain snake for a kitchen sink?",
     answer:
       "A 25-ft hand-crank drum auger with a ¼-inch cable. Kitchen clogs are grease and food packed past the P-trap, usually 5–15 feet in, which is exactly the range a drum auger covers. Remove the P-trap first and feed the cable into the wall pipe rather than down through the basket strainer — you get a straight run and you can see what comes back. A hair strip is useless here and a powered auger is more than the job needs.",
+  },
+  {
+    question: "Is a drain auger better than a drain snake?",
+    answer:
+      "They are two names for the same kind of tool: a flexible steel cable you feed into a drain to break up or pull back a clog. On this page a drum auger and a cable snake are the same thing. The choice that matters is the type, not the name: a hair strip for hair at the drain opening, a hand-crank drum auger for sink and tub lines, a toilet (closet) auger for a toilet, and a powered drum auger for longer runs.",
+  },
+  {
+    question: "What is the best snake for a toilet?",
+    answer:
+      "A toilet auger, also called a closet auger: a 3- to 6-foot cable inside a rigid tube with a rubber or vinyl guard, built to reach through the bowl's trap without marking the porcelain. Try a flange plunger first. A regular drum auger is the wrong tool for a toilet because its bare cable scratches the bowl. If a toilet auger does not clear it, or more than one fixture is backing up, the clog is farther down the line and it is a plumber call.",
+  },
+  {
+    question: "Can I snake my main sewer line myself?",
+    answer:
+      "We don't recommend it. Main-line clogs are usually roots, grease or scale 50–150 feet from the cleanout, which is work for the motor-driven sectional machines plumbers use. Renting one is possible, but it is awkward to run alone and a wrong cable pass can punch through a degraded joint. Several fixtures backing up at once, or sewage in a floor drain, are the signs to stop and call a plumber, who can also put a camera down the line.",
+  },
+  {
+    question: "What works better than a drain snake?",
+    answer:
+      "It depends where the clog is. For a toilet, a flange plunger and then a toilet auger. For hair at a shower or bathroom sink opening, a $3–$6 barbed hair strip is the first tool to try. For a main-line backup, or a clog that returns within weeks, nothing a homeowner owns beats a plumber's sewer machine and camera. Chemical drain cleaners are not the better option; we don't recommend them for most homeowners.",
   },
   {
     question: "Do I need a powered snake, or is manual enough?",
