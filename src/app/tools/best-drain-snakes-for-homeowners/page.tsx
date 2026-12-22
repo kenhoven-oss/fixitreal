@@ -46,7 +46,7 @@ const products: RecommendedProduct[] = [
     skillLevel: "Beginner",
     riskLevel: "Low on PVC/ABS; moderate on old cast iron",
     verdict:
-      "The one drain tool most homeowners should own. Handles 80% of fixture clogs.",
+      "A versatile first cable tool for reachable fixture branch clogs.",
     affiliateUrl: "https://amzn.to/4tZgObP",
     buttonText: "Check price on Amazon",
   },
@@ -116,8 +116,7 @@ const products: RecommendedProduct[] = [
 
 const path = "/tools/best-drain-snakes-for-homeowners";
 // NOTE: this page recommends drain snake *types*, not specific tested units —
-// there are no hands-on measurements, no original photography, and no model
-// numbers here. The title therefore must not claim "tested picks". Doing so
+// there are no hands-on measurements or original product-test photography. The title therefore must not claim "tested picks". Doing so
 // contradicts the homepage promise (every buying guide carries an evidence
 // disclosure label), is an FTC endorsement-guides exposure, and cannot compete in a SERP
 // where Google's reviews system rewards demonstrable first-hand testing.
@@ -132,7 +131,7 @@ const pageDescription =
 // byline, and the Article JSON-LD all read from these two constants so they
 // can never drift apart again.
 const publishedAt = "2026-04-20";
-const updatedAt = "2026-12-20";
+const updatedAt = "2026-12-22";
 const evidenceCheckedAt = "2026-12-03";
 // Visible byline derives from the same constant as the metadata and JSON-LD.
 const updatedLabel = new Date(updatedAt).toLocaleDateString("en-US", {
@@ -297,11 +296,11 @@ export default function BestDrainSnakesGuide() {
             If you only buy one
           </p>
           <p className="mt-2 text-navy-900 leading-relaxed">
-            A <strong>25-ft hand-crank drum auger</strong> clears about 80% of
-            sink, tub, and shower clogs a homeowner will ever meet, costs less
-            than a tenth of one plumber visit, and lasts for years stored in a
-            bucket. Buy the hair strip too if long hair goes down your tub
-            drain; skip the powered unit unless clogs keep coming back.
+            A <strong>25-ft hand-crank drum auger</strong> is our general-purpose
+            choice for a reachable sink, tub or shower clog beyond the stopper
+            or trap. Start with a hair strip for hair near the drain opening.
+            Skip the powered unit for an occasional clog; recurring backups
+            or multiple affected fixtures need diagnosis, not a larger snake.
           </p>
           <p className="mt-3 text-sm">
             <AffiliateAnchor
@@ -357,6 +356,52 @@ export default function BestDrainSnakesGuide() {
             to leave to a pro.
           </li>
         </ul>
+
+        <h2 id="manufacturer-spec-examples" className="mt-10 font-serif text-2xl text-navy-900">
+          Actual drain snake models: compare the cable before buying
+        </h2>
+        <p className="mt-3 text-ink-700 leading-relaxed">
+          Buying by cable size and intended fixture is more useful than buying by
+          length alone. These two examples show the difference between a manual
+          drum auger and a cordless kit. Specifications were checked against
+          manufacturer product pages on December 22, 2026; these are not
+          hands-on test results or a ranking of individual models.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-sm text-left text-ink-700">
+            <caption className="sr-only">Published specifications of two drain snake models</caption>
+            <thead>
+              <tr className="border-b border-ink-300 text-xs uppercase tracking-wide text-ink-600">
+                <th scope="col" className="py-2 pr-4 font-semibold">Example model</th>
+                <th scope="col" className="py-2 pr-4 font-semibold">Included cable</th>
+                <th scope="col" className="py-2 pr-4 font-semibold">When to consider it</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink-200">
+              <tr>
+                <th scope="row" className="py-2 pr-4 font-medium">
+                  <a href="https://drainbrain.com/products/canister-augers/" className="text-navy-700 underline underline-offset-2">General Pipe Cleaners Deluxe Spin-Thru 25SM (630030)</a>
+                </th>
+                <td className="py-2 pr-4">25 ft × 1/4 in.</td>
+                <td className="py-2 pr-4">Manual drum auger; a starting point for reachable fixture-line clogs.</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-2 pr-4 font-medium">
+                  <a href="https://www.milwaukeetool.com/products/details/m12-drain-snake-kit/2571-21" className="text-navy-700 underline underline-offset-2">Milwaukee M12 Drain Snake Kit (2571-21)</a>
+                </th>
+                <td className="py-2 pr-4">25 ft × 5/16 in. bulb cable</td>
+                <td className="py-2 pr-4">Cordless sink machine; a powered option for experienced users, not our default homeowner pick.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-ink-700 leading-relaxed">
+          Neither is a dedicated toilet auger or a main-sewer machine. If you
+          have a toilet clog, look for a closet auger with a bowl-protecting
+          guard. Check the manufacturer&apos;s instructions for compatible
+          pipe sizes, cable and safe operation before buying. The examples
+          are separate from the affiliate links below.
+        </p>
 
         <h2 id="types-of-drain-snakes" className="mt-10 font-serif text-2xl text-navy-900">
           Types of drain snakes (plumbing snakes) and which clog each one clears
