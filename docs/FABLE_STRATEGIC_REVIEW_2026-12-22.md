@@ -12,7 +12,7 @@ FixItReal: 1,259 Google clicks in 28 days to 22 Dec (574 before), position 12.2,
 | 2 | FIR | Inline quote form on /advice/water-leak-detection, /what-is-this/valve-near-water-heater, /advice/seized-water-shutoff-valve, /advice/exterior-outlet-no-gfci, /diy-or-hire/gfci-outlet, /costs/electrician-hourly; never inside safety steps | Form views on those pages: 0 → 150+ |
 | 3 | FIR | Title/description tests: garbage disposal, smoke detector, leak detection, electrician service call; one page per 14 days; roll back if position drops 2 | CTR per page +1/3, position not down >1 |
 | 4 | FIR | 4 Jan outreach batch (8 emails, scheduled); footer + claim check on the other 25 drafts; Ken approves each send; ken@homerepairplanner.com only | 10 new referring domains, spam score <20, by 1 Mar |
-| 5 | FIR | Record Networx payout for every category the top 30 pages serve (needs Ken's dashboard); put the form first where payout ≥ $25 | Payout recorded per page in docs/networx-setup.md |
+| 5 | FIR | Three category-specific Networx forms (water and mold: Restoration/Remediation + Mold Remediation + Plumbing; electrical: Electrical only; drywall), created by Ken or with his approval in the Networx form editor; wire each page's form ID in front matter. Never change the consent wording or forms 8224/8225 | Unmatched share under 30%; matched leads per month 1 → 4+ |
 | 6 | FIR | Drain snakes: product boxes above the type guide, 14-day test, affiliate links unchanged | Amazon clicks per visit +50%, position held |
 | 7 | HRP | Federal Pacific: three more cities with electricians' published prices, only if the 21 Dec update moved the San Francisco queries at the 11 Jan check | Each city query inside top 20 |
 | 8 | Both | Rulings in PORTFOLIO_KEYWORD_OWNERSHIP.md: sump pump battery backup head-to-head (FIR 22.1 vs HRP 25.6) and FIR's /costs/plumber-hourly-rate-canada (10,820 impressions, position 22.6, Canadian query) | Written ruling; no page change before it |
@@ -26,4 +26,30 @@ Release order: 1, 2, 4 week of 4 Jan; 3 and 6 after the 11 Jan and 19 Jan checks
 - Add a page on either site whose main query the other site ranks for inside the top 30 (read Search Console first).
 
 ## Needs Ken
-Networx payouts by category and lead source; Amazon Associates Nov–Dec earnings; Google Workspace renewal before 31 Dec (4 Jan emails depend on it); Windsor.ai paused on the free plan (check Facebook posting before paying).
+Networx: create the three category forms (task 5); Amazon Associates Nov–Dec earnings; Google Workspace renewal before 31 Dec (4 Jan emails depend on it); Windsor.ai paused on the free plan (check Facebook posting before paying).
+
+## Networx account, read 22 Dec 2026 (payouts and December leads)
+December: 9 leads, 1 matched ($14, drywall patching, ZIP 73012), 5 unmatched (no buyer in that ZIP: leak detection x2, exhaust fan, wiring, handyman), 2 disqualified, 1 call. November: 1 test lead, disqualified. Both live forms (8224 FixItReal, 8225 HRP) show the visitor all 43 categories. Garbage disposal has no Networx task.
+
+Value per lead sent = average payout x share of US ZIPs with a buyer (demand file, 21 Dec, 1,228,536 rows, `/home/claude/work/nx/demand.csv` in the Claude workspace):
+
+| Task | ZIP coverage | Avg payout | Value per lead sent |
+|---|---|---|---|
+| Storm/Water Restoration | 73% | $73 | $53 |
+| Mold Remediation | 63% | $57 | $36 |
+| French Drains | 76% | $25 | $19 |
+| Electrical Panel Upgrade | 43% | $29 | $12 |
+| Drywall Repair/Patching | 63% | $16 | $10 |
+| Heat Pump Install | 28% | $32 | $9 |
+| Central A/C Install | 28% | $27 | $8 |
+| Electrical Wiring/Rewiring | 39% | $19 | $7 |
+| Switches/Outlets - Install | 41% | $15 | $6 |
+| Plumbing (general) | 22% | $25 | $6 |
+| Water Heater - Install/Replace | 25% | $18 | $4 |
+| Wired Smoke Detector | 40% | $11 | $4 |
+| Exhaust Fan - Install | 36% | $11 | $4 |
+| Plumbing Leak Detection/Repair | 23% | $14 | $3 |
+| Sump Pump | 20% | $12 | $2 |
+| Handyman | 17% | $12 | $2 |
+
+Consequences: water-damage and mold pages get the form at the top and leak/water-leak pages offer the restoration path explicitly; plumbing and electrical pages keep the form but expect $3–$7 per lead; the garbage disposal page is affiliate/ad revenue, not leads.
