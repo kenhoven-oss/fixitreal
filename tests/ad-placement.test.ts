@@ -17,11 +17,12 @@ import matter from "gray-matter";
 import {
   insertArticleAdSlots,
   insertInlineQuoteFormTag,
+  insertPriceBoxCtaTag,
   insertQuoteCtaTag,
   planArticleAdPlacements,
   splitsNumberedSeries,
 } from "../src/lib/ad-placement.ts";
-import { adPolicyForPillar, allowsInBodyQuoteCta } from "../src/lib/ad-policy.ts";
+import { adPolicyForPillar, allowsInBodyQuoteCta, allowsPriceBoxQuoteCta } from "../src/lib/ad-policy.ts";
 
 const words = (n: number, w = "lorem") => Array.from({ length: n }, () => w).join(" ");
 
@@ -301,7 +302,7 @@ test("every inlineQuoteForm article gets the form once, above an H2", () => {
       assert.match(lines[at[0] + 2], /^## /, `${pillar.name}/${file}: form not above an H2`);
     }
   }
-  assert.ok(pages >= 31, `expected at least 31 inline-form pages, saw ${pages}`);
+  assert.ok(pages >= 42, `expected at least 42 inline-form pages, saw ${pages}`);
   assert.equal(placed, pages, `only ${placed}/${pages} inline-form pages got a mid-article form`);
 });
 
@@ -381,4 +382,85 @@ test("no quote box inside the body of Emergency Repairs pages", () => {
   ] as const) {
     assert.equal(allowsInBodyQuoteCta(pillar), true, pillar);
   }
+});
+
+// The six pages given the form on 2026-12-22, checked on the source as built
+// with and without ads.
+for (const [pillar, slug] of [
+  ["advice", "water-leak-detection"],
+  ["what-is-this", "valve-near-water-heater"],
+  ["advice", "seized-water-shutoff-valve"],
+  ["advice", "exterior-outlet-no-gfci"],
+  ["diy-or-hire", "gfci-outlet"],
+  ["costs", "electrician-hourly"],
+] as const) {
+  test(`${slug}: inline quote form sits between two sections, away from safety blocks`, () => {
+    const file = path.join(process.cwd(), "src/content/articles", pillar, `${slug}.mdx`);
+    const { data, content } = matter(readFileSync(file, "utf8"));
+    assert.equal(data.inlineQuoteForm, true);
+    for (const s of [content, insertArticleAdSlots(content, adPolicyForPillar(pillar)).source]) {
+      const r = insertInlineQuoteFormTag(s);
+      assert.ok(r.inserted, `${slug}: form not inserted`);
+      const lines = r.source.split("\n").filter((l) => l.trim() !== "");
+      const at = lines.indexOf("<InlineQuoteSection />");
+      const prevH = lines.slice(0, at).findLast((l) => l.startsWith("## "));
+      assert.match(lines[at + 1], /^## /);
+      assert.ok(prevH && !splitsNumberedSeries(prevH.slice(3), lines[at + 1].slice(3)));
+      assert.doesNotMatch(lines[at - 1], /^(<\/?SafetyWarning|<AdSlot|\d+[.)]\s)/, `${slug}: form under ${lines[at - 1]}`);
+    }
+  });
+}
+
+test("price-box button goes directly under the first price box, whatever its form", () => {
+  const cases = [
+    "<QuickAnswer>\nAbout $200.\n</QuickAnswer>",
+    "<FairPriceChecker\n  job=\"x\"\n  low=\"1\"\n/>",
+    "<CostEstimateBox low=\"1\" high=\"2\">\nNote.\n</CostEstimateBox>",
+  ];
+  for (const box of cases) {
+    const src = `Intro.\n\n${box}\n\n<CostEstimateBox low="3" high="4" />\n\n## One\n\nBody.`;
+    const r = insertPriceBoxCtaTag(src);
+    assert.ok(r.inserted);
+    assert.ok(r.source.includes(`${box}\n\n<PriceBoxQuoteCta />\n`), r.source);
+    assert.equal(r.source.match(/<PriceBoxQuoteCta \/>/g)?.length, 1);
+  }
+  const plain = "Intro.\n\n## One\n\n<SafetyWarning>\nStop.\n</SafetyWarning>";
+  assert.deepEqual(insertPriceBoxCtaTag(plain), { source: plain, inserted: false });
+});
+
+test("price-box button is for Repair Costs only", () => {
+  assert.equal(allowsPriceBoxQuoteCta("costs"), true);
+  for (const pillar of [
+    "diy-or-hire",
+    "advice",
+    "home-inspection-repairs",
+    "senior-home-safety",
+    "emergency-repairs",
+    "what-is-this",
+  ] as const) {
+    assert.equal(allowsPriceBoxQuoteCta(pillar), false, pillar);
+  }
+});
+
+test("price-box button on real cost articles: above the first H2, never touching an ad or another quote box", () => {
+  const dir = path.join(process.cwd(), "src/content/articles/costs");
+  const without: string[] = [];
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".mdx"))) {
+    const { data, content } = matter(readFileSync(path.join(dir, file), "utf8"));
+    const withAds = insertArticleAdSlots(content, adPolicyForPillar("costs")).source;
+    const body = (data.inlineQuoteForm ? insertInlineQuoteFormTag(withAds) : insertQuoteCtaTag(withAds)).source;
+    const r = insertPriceBoxCtaTag(body);
+    if (!r.inserted) {
+      without.push(file);
+      continue;
+    }
+    const lines = r.source.split("\n").filter((l) => l.trim() !== "");
+    const at = lines.indexOf("<PriceBoxQuoteCta />");
+    assert.ok(at < lines.findIndex((l) => l.startsWith("## ")), `${file}: button below the first H2`);
+    for (const n of [lines[at - 1], lines[at + 1]]) {
+      assert.doesNotMatch(n, /^<(\/?SafetyWarning|AdSlot|QuoteRequestCTA|InlineQuoteSection)/, `${file}: button beside ${n}`);
+    }
+  }
+  // These two state their price in plain text, so there is no box to sit under.
+  assert.deepEqual(without.sort(), ["drywall-patch-cost.mdx", "handyman-hourly-rate.mdx"]);
 });

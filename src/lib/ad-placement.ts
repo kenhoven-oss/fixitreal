@@ -415,3 +415,31 @@ export function insertInlineQuoteFormTag(src: string): { source: string; inserte
   lines.splice(p.line, 0, "", "<InlineQuoteSection />", "");
   return { source: lines.join("\n"), inserted: true };
 }
+
+/** Boxes that state the page's price. */
+const PRICE_BOXES = new Set(["QuickAnswer", "CostEstimateBox", "FairPriceChecker"]);
+
+/**
+ * Inject a single `<PriceBoxQuoteCta />` directly below the article's first
+ * top-level price box. Run it last: the other planners look at what sits next
+ * to a heading, so adding this button first would move ads and forms. Returns
+ * the source untouched when the article has no price box.
+ */
+export function insertPriceBoxCtaTag(src: string): { source: string; inserted: boolean } {
+  const lines = analyse(src);
+  const start = lines.findIndex(
+    (l) => l.depth === 0 && l.block.kind === "component" && PRICE_BOXES.has(l.block.name)
+  );
+  if (start === -1) return { source: src, inserted: false };
+  const block = lines[start].block;
+  const name = block.kind === "component" ? block.name : "";
+  const end = lines.findIndex((l, i) => {
+    if (i < start || l.depth !== 0 || l.block.kind !== "component" || l.block.name !== name) return false;
+    const t = l.raw.trim();
+    return t.endsWith("/>") || t.endsWith(`</${name}>`);
+  });
+  if (end === -1) return { source: src, inserted: false };
+  const out = src.split(/\r?\n/);
+  out.splice(end + 1, 0, "", "<PriceBoxQuoteCta />", "");
+  return { source: out.join("\n"), inserted: true };
+}
