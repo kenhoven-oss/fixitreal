@@ -4,6 +4,7 @@ import path from "node:path";
 import { env } from "@/lib/env";
 import { getRenderedJobSlugs, getJob, jobs } from "@/content/jobs";
 import { STATE_COST_UPDATED } from "@/content/state-cost-data";
+import { TRADE_WAGE_REPORT_UPDATED } from "@/content/trade-wage-report";
 import { loadAllArticles } from "@/lib/articles-loader";
 import { getAllTopics } from "@/lib/topics";
 
@@ -55,6 +56,7 @@ const STATIC_LASTMOD: Record<string, Date> = {
   "/tools/snow-blower-troubleshooter": d("2026-12-16"),
   "/outdoor-power": d("2026-12-15"),
   "/resources/sample-home-inspection-report": d("2026-11-07"),
+  "/reports/2026-state-repair-cost-index": d(TRADE_WAGE_REPORT_UPDATED),
 };
 
 /** Glossary entries carry no per-entry date; this is the glossary file's last content change. */
