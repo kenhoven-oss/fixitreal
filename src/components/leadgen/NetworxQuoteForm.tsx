@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import { track } from "@vercel/analytics";
 import { createFrameSubmitDetector } from "@/lib/funnel-events";
-import { NETWORX_FORM_DEFAULT_HEIGHT, networxConfig, networxEmbedSrc } from "@/lib/networx";
+import { NETWORX_FORM_DEFAULT_HEIGHT, networxConfig, networxEffectiveFormId, networxEmbedSrc } from "@/lib/networx";
 
 type NetworxQuoteFormProps = {
   /** Override the default form (e.g. a trade-specific form ID from the Networx dashboard). */
@@ -45,6 +45,8 @@ export function NetworxQuoteForm({
 }: NetworxQuoteFormProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const src = networxEmbedSrc(networxConfig, formId);
+  // The form ID actually loaded, so events can tell the forms apart.
+  const form = networxEffectiveFormId(networxConfig, formId) ?? "";
 
   useEffect(() => {
     const container = containerRef.current;
@@ -85,14 +87,14 @@ export function NetworxQuoteForm({
     }
 
     // Funnel analytics (see src/lib/funnel-events.ts). Properties are the
-    // placement label and page path only; nothing typed into Networx's
+    // placement label, page path and form ID only; nothing typed into Networx's
     // cross-origin iframe is readable from this page.
     const sent = new Set<string>();
     const send = (name: string) => {
       if (sent.has(name)) return;
       sent.add(name);
       try {
-        track(name, { placement, page: window.location.pathname });
+        track(name, { placement, page: window.location.pathname, form });
       } catch {
         /* analytics must never affect the form */
       }
@@ -153,7 +155,7 @@ export function NetworxQuoteForm({
       container.innerHTML = "";
       container.id = "nx_form";
     };
-  }, [src, placement]);
+  }, [src, placement, form]);
 
   if (!src) {
     return (
@@ -176,6 +178,7 @@ export function NetworxQuoteForm({
     <div
       ref={containerRef}
       id="nx_form"
+      data-form={form}
       className={`h-[var(--nx-form-height)] w-full overflow-hidden rounded-lg border border-ink-200 bg-white max-[480px]:h-[480px] ${className}`}
       style={{ "--nx-form-height": `${height}px` } as CSSProperties}
       role="region"

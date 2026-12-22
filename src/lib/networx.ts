@@ -133,10 +133,15 @@ export function buildNetworxConfig(envLike: Record<string, string | undefined>):
   return { affId, formId, trackingUrl, formEnabled, linksEnabled, enabled: formEnabled || linksEnabled };
 }
 
+/** A well-formed per-page form ID when given, otherwise the default form ID. */
+export function networxEffectiveFormId(config: NetworxConfig, formId?: string | null): string | null {
+  return formId && NETWORX_FORM_ID_PATTERN.test(formId) ? formId : config.formId;
+}
+
 /** Full src for Networx's embed loader, or null when the form is off. */
 export function networxEmbedSrc(config: NetworxConfig, formId?: string): string | null {
   if (!config.affId) return null;
-  const id = formId && NETWORX_FORM_ID_PATTERN.test(formId) ? formId : config.formId;
+  const id = networxEffectiveFormId(config, formId);
   if (!id) return null;
   const params = new URLSearchParams({ aff_id: config.affId, aff_to_form_id: id });
   return `${NETWORX_EMBED_BASE}?${params.toString()}`;

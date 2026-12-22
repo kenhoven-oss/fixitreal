@@ -1,7 +1,7 @@
 /**
  * Helpers for the quote-funnel analytics events (Vercel Web Analytics custom
- * events). Event properties are limited to page paths, placement labels and
- * calculator slugs — never anything a visitor typed. The Networx form itself
+ * events). Event properties are limited to page paths, placement labels,
+ * Networx form IDs (`form`, on the quote_form_* events) and calculator slugs — never anything a visitor typed. The Networx form itself
  * is a cross-origin iframe, so nothing entered in it is readable here anyway.
  *
  * Events:

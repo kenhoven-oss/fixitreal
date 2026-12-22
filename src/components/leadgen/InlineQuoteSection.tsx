@@ -7,6 +7,8 @@ import { NetworxCallLine } from "@/components/leadgen/NetworxCallLine";
 type InlineQuoteSectionProps = {
   /** Analytics/debug label for where this embed lives, e.g. "costs-water-heater-replacement". */
   placement: string;
+  /** Category-specific form ID; the default form when omitted. */
+  formId?: string;
   className?: string;
 };
 
@@ -38,7 +40,7 @@ type InlineQuoteSectionProps = {
  *
  * Renders nothing when the Networx account is not configured.
  */
-export function InlineQuoteSection({ placement, className = "" }: InlineQuoteSectionProps) {
+export function InlineQuoteSection({ placement, formId, className = "" }: InlineQuoteSectionProps) {
   if (!networxConfig.formEnabled) return null;
 
   return (
@@ -67,7 +69,7 @@ export function InlineQuoteSection({ placement, className = "" }: InlineQuoteSec
       </p>
 
       <div className="mt-6">
-        <NetworxQuoteForm placement={placement} />
+        <NetworxQuoteForm placement={placement} formId={formId} />
       </div>
 
       <TcpaConsent action="clicking the submit button in the form above" className="mt-4" />
