@@ -21,7 +21,7 @@ import {
   planArticleAdPlacements,
   splitsNumberedSeries,
 } from "../src/lib/ad-placement.ts";
-import { adPolicyForPillar } from "../src/lib/ad-policy.ts";
+import { adPolicyForPillar, allowsInBodyQuoteCta } from "../src/lib/ad-policy.ts";
 
 const words = (n: number, w = "lorem") => Array.from({ length: n }, () => w).join(" ");
 
@@ -368,3 +368,17 @@ for (const [pillar, slug] of [
     }
   });
 }
+
+test("no quote box inside the body of Emergency Repairs pages", () => {
+  assert.equal(allowsInBodyQuoteCta("emergency-repairs"), false);
+  for (const pillar of [
+    "diy-or-hire",
+    "costs",
+    "advice",
+    "home-inspection-repairs",
+    "senior-home-safety",
+    "what-is-this",
+  ] as const) {
+    assert.equal(allowsInBodyQuoteCta(pillar), true, pillar);
+  }
+});

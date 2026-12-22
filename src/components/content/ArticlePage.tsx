@@ -59,7 +59,7 @@ import { networxConfig, networxServesRegion } from "@/lib/networx";
 import { QuoteRequestCTA } from "@/components/marketing/QuoteRequestCTA";
 import { InlineQuoteSection } from "@/components/leadgen/InlineQuoteSection";
 import { adsConfig } from "@/lib/ads";
-import { adPolicyForPillar } from "@/lib/ad-policy";
+import { adPolicyForPillar, allowsInBodyQuoteCta } from "@/lib/ad-policy";
 import {
   insertArticleAdSlots,
   insertInlineQuoteFormTag,
@@ -195,9 +195,10 @@ export async function ArticlePage({ article }: ArticlePageProps) {
   // reached it). That form is the page's one ask, so the early CTA box,
   // which sends readers away to /get-quotes, is left out there.
   // Emergency Repairs pages are first-ten-minutes safety content (ad-free
-  // for the same reason, see ad-policy.ts): they keep the early box and its
-  // call line, and take the form straight after the body instead (Fable
-  // review, 2026-12-13).
+  // for the same reason, see ad-policy.ts): nothing is injected into the
+  // body there. The form goes straight after the body, and pages without
+  // the form keep the end-of-article box (allowsInBodyQuoteCta, 2026-12-21;
+  // replaces the 2026-12-13 decision to keep the early box).
   // No US lead path on Canada pages (F-03): no early or end CTA box, no
   // call line, no embedded form.
   // Outdoor power equipment guides (the /outdoor-power set, or any article
@@ -214,7 +215,7 @@ export async function ArticlePage({ article }: ArticlePageProps) {
   // visible top-to-middle of the page); falls back to end-of-article below
   // when no boundary qualifies.
   const quoteCta =
-    networxConfig.formEnabled && usLeadPath && !inlineForm.inserted
+    networxConfig.formEnabled && usLeadPath && !inlineForm.inserted && allowsInBodyQuoteCta(pillar)
       ? insertQuoteCtaTag(inlineForm.source)
       : { source: inlineForm.source, inserted: false };
 
