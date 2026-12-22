@@ -302,7 +302,7 @@ test("every inlineQuoteForm article gets the form once, above an H2", () => {
       assert.match(lines[at[0] + 2], /^## /, `${pillar.name}/${file}: form not above an H2`);
     }
   }
-  assert.ok(pages >= 42, `expected at least 42 inline-form pages, saw ${pages}`);
+  assert.ok(pages >= 41, `expected at least 41 inline-form pages, saw ${pages}`);
   assert.equal(placed, pages, `only ${placed}/${pages} inline-form pages got a mid-article form`);
 });
 
@@ -384,11 +384,10 @@ test("no quote box inside the body of Emergency Repairs pages", () => {
   }
 });
 
-// The six pages given the form on 2026-12-22, checked on the source as built
+// The five pages given the form on 2026-12-22 (valve-near-water-heater was dropped: with ads on, the form landed under the gas-smell safety bullet), checked on the source as built
 // with and without ads.
 for (const [pillar, slug] of [
   ["advice", "water-leak-detection"],
-  ["what-is-this", "valve-near-water-heater"],
   ["advice", "seized-water-shutoff-valve"],
   ["advice", "exterior-outlet-no-gfci"],
   ["diy-or-hire", "gfci-outlet"],

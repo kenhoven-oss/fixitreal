@@ -22,7 +22,7 @@ export function PriceBoxQuoteCta({ href }: PriceBoxQuoteCtaProps) {
         href={href}
         className="inline-flex min-h-11 items-center rounded-md bg-amber-500 px-6 py-3 text-base font-bold text-navy-900! no-underline! shadow hover:bg-amber-400 transition-colors"
       >
-        Get 3 free quotes
+        Get free quotes
       </QuoteCtaLink>
     </div>
   );

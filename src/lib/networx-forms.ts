@@ -13,9 +13,9 @@ import type { NetworxConfig } from "./networx.ts";
 export type NetworxFormKey = "water" | "electrical" | "drywall";
 
 export const NETWORX_FORM_IDS: Record<NetworxFormKey, string | null> = {
-  water: null,
-  electrical: null,
-  drywall: null,
+  water: "8414", // Restoration/Remediation, Mold Remediation, Plumbing (created 22 Dec 2026)
+  electrical: "8415", // Electrical (created 22 Dec 2026)
+  drywall: "8416", // Drywall (created 22 Dec 2026)
 };
 
 /**
