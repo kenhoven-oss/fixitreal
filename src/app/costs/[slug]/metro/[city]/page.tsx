@@ -74,6 +74,9 @@ export async function generateMetadata({ params }: { params: Params }) {
     updatedAt: METRO_COST_UPDATED,
     authorName: kenHoven.name,
     section: "Metro Cost Guide",
+    // Metro pages do not have their own image route. Reuse the related
+    // national guide's existing image, rather than advertise a 404.
+    image: `/costs/${slug}/opengraph-image`,
     noIndexFollow: !isCityGuideIndexable(city, slug),
   });
 }
@@ -456,6 +459,7 @@ export default async function MetroCostPage({ params }: { params: Params }) {
             authorUrl: kenHoven.url,
             authorName: kenHoven.name,
             articleSection: "Metro Cost Guide",
+            image: `/costs/${slug}/opengraph-image`,
           }),
           faqSchema(model.faqs),
         ])}
