@@ -1,0 +1,29 @@
+# Fable strategic review, 22 Dec 2026 — plan for Opus
+
+Full review (data, evidence, rulings): Claude doc "Strategic SEO and revenue review: HomeRepairPlanner and FixItReal, 22 Dec 2026", https://claude.ai/artifact/PMAvUPisUE95fxaTw9dND1. Read it before starting any task below.
+
+## Bottom line
+FixItReal: 1,259 Google clicks in 28 days to 22 Dec (574 before), position 12.2, 43% of clicks from AI Overviews; ~8 Networx leads and $14. The problem is conversion, not traffic. HomeRepairPlanner: ~10 clicks of its own, position 48.8, domain rank 0, 11 of 12 referring domains spam. HRP needs links and time, not pages.
+
+## Tasks, in order (one branch each; Fable plan first where prices, safety text or page structure change)
+| # | Site | Task | Measure, 28 days after release |
+|---|---|---|---|
+| 1 | FIR | "Get 3 quotes" CTA beside the price box on every /costs page, scrolling to the existing form (`quote_cta_click` exists) | Form interactions per 1,000 visits: 4 → 10+ |
+| 2 | FIR | Inline quote form on /advice/water-leak-detection, /what-is-this/valve-near-water-heater, /advice/seized-water-shutoff-valve, /advice/exterior-outlet-no-gfci, /diy-or-hire/gfci-outlet, /costs/electrician-hourly; never inside safety steps | Form views on those pages: 0 → 150+ |
+| 3 | FIR | Title/description tests: garbage disposal, smoke detector, leak detection, electrician service call; one page per 14 days; roll back if position drops 2 | CTR per page +1/3, position not down >1 |
+| 4 | FIR | 4 Jan outreach batch (8 emails, scheduled); footer + claim check on the other 25 drafts; Ken approves each send; ken@homerepairplanner.com only | 10 new referring domains, spam score <20, by 1 Mar |
+| 5 | FIR | Record Networx payout for every category the top 30 pages serve (needs Ken's dashboard); put the form first where payout ≥ $25 | Payout recorded per page in docs/networx-setup.md |
+| 6 | FIR | Drain snakes: product boxes above the type guide, 14-day test, affiliate links unchanged | Amazon clicks per visit +50%, position held |
+| 7 | HRP | Federal Pacific: three more cities with electricians' published prices, only if the 21 Dec update moved the San Francisco queries at the 11 Jan check | Each city query inside top 20 |
+| 8 | Both | Rulings in PORTFOLIO_KEYWORD_OWNERSHIP.md: sump pump battery backup head-to-head (FIR 22.1 vs HRP 25.6) and FIR's /costs/plumber-hourly-rate-canada (10,820 impressions, position 22.6, Canadian query) | Written ruling; no page change before it |
+
+Release order: 1, 2, 4 week of 4 Jan; 3 and 6 after the 11 Jan and 19 Jan checks; 5 when Ken opens the dashboard; 7 and 8 after 11 Jan. First full read of all measures 1 Feb 2027.
+
+## Do not
+- Edit FIR pages inside a measurement window: AC replacement, water heater comparison, shutoff valves, pressure gauges (changed 21 Dec; check 11 Jan); leak detection, garbage disposal, open hot outlet, drain snakes (changed 22 Dec; check 19 Jan).
+- Build HRP calculators for "X replacement cost" head terms (positions 73–80 against Angi, Homewyse, Fixr) or location pages.
+- Change any HRP page before the 11 Jan check.
+- Add a page on either site whose main query the other site ranks for inside the top 30 (read Search Console first).
+
+## Needs Ken
+Networx payouts by category and lead source; Amazon Associates Nov–Dec earnings; Google Workspace renewal before 31 Dec (4 Jan emails depend on it); Windsor.ai paused on the free plan (check Facebook posting before paying).
