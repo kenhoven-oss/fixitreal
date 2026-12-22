@@ -1,5 +1,10 @@
 # PrintReadyForms × FixItReal — the two products that should exist
 
+**Update 2026-12-22:** the scope-of-work sheet and change-order form were built
+as free downloads on FixItReal (`/downloads/scope-of-work-sheet.pdf` and
+`/downloads/change-order-form.pdf`, from `scripts/build-homeowner-forms.py`),
+and the links to the paid pack were replaced.
+
 **Status:** proposal, 2026-09-17. Nothing here is built on PrintReadyForms yet.
 
 ## The problem

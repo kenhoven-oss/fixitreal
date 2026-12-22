@@ -76,6 +76,7 @@ const AVOID_ADJACENT = new Set([
   "SmokeAlarmSaleByState",
   "ChecklistCTA",
   "PrintReadyFormsCTA",
+  "FreeFormCTA",
   "NewsletterBlock",
   "StateCostLinks",
   "ContractorRedFlagsBlock",

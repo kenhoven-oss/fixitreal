@@ -11,7 +11,7 @@ import {
   faqSchema,
 } from "@/lib/jsonld";
 import { loadArticlesByPillar } from "@/lib/articles-loader";
-import { PrintReadyFormsCTA } from "@/components/marketing/PrintReadyFormsCTA";
+import { FreeFormCTA } from "@/components/marketing/FreeFormCTA";
 import { QuoteRequestCTA } from "@/components/marketing/QuoteRequestCTA";
 
 export const metadata = buildMetadata({
@@ -212,13 +212,13 @@ export default async function ContractorRedFlagsPage() {
 
       <Section padding="md" size="lg">
         <div className="max-w-3xl">
-          <PrintReadyFormsCTA
-            contextLabel="Comparing contractor quotes?"
-            title="Use a written estimate worksheet."
-            description="A worksheet compares scope, price, exclusions, payment terms, and warranty side by side — the only way to spot the quote that looks low but skips materials, permits, or cleanup."
-            buttonText="View contractor estimate forms"
-            href="https://www.printreadyforms.com/product/contractor-estimate-quote-pack"
-            utmCampaign="contractor_red_flags"
+          <FreeFormCTA
+            title="Put the job in writing before anyone starts."
+            description="Give every contractor the same scope sheet so the quotes cover the same work. If something changes mid-job, write it on the change-order form with a price before it gets done."
+            href="/downloads/scope-of-work-sheet.pdf"
+            linkText="Download the scope-of-work sheet (PDF)"
+            secondHref="/downloads/change-order-form.pdf"
+            secondLinkText="Download the change-order form (PDF)"
           />
         </div>
       </Section>

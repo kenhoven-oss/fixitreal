@@ -3,7 +3,6 @@ import { Section } from "@/components/ui/Section";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Card } from "@/components/ui/Card";
 import { NewsletterBlock } from "@/components/marketing/NewsletterBlock";
-import { PrintReadyFormsCTA } from "@/components/marketing/PrintReadyFormsCTA";
 import { ChecklistCTA } from "@/components/marketing/ChecklistCTA";
 import { buildMetadata } from "@/lib/metadata";
 import {
@@ -204,19 +203,12 @@ export default async function HomeInspectionRepairsHub() {
       </Section>
 
       <Section padding="md" size="lg">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="max-w-3xl">
           <ChecklistCTA
             title="Home Inspection Repair Negotiation Checklist"
             description="Separate safety issues, reasonable repairs, credits, and buyer overreach before responding to an inspection report. Free printable."
+            href="/downloads/home-inspection-repair-checklist.pdf"
             ctaText="Get the inspection checklist →"
-          />
-          <PrintReadyFormsCTA
-            contextLabel="Tracking inspection items?"
-            title="Selling a house? Track repair requests carefully."
-            description="Document each inspection item, buyer request, estimated cost, seller response, credit, and final agreement on one form — so nothing slips at closing."
-            buttonText="View repair documentation forms"
-            href="https://www.printreadyforms.com/category/construction-contractors"
-            utmCampaign="home_inspection_repairs"
           />
         </div>
       </Section>

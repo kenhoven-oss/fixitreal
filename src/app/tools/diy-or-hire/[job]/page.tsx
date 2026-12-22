@@ -6,7 +6,7 @@ import { VerdictBanner } from "@/components/tool/VerdictBanner";
 import { CostComparisonTable } from "@/components/tool/CostComparisonTable";
 import { FaqBlock } from "@/components/content/FaqBlock";
 import { NewsletterBlock } from "@/components/marketing/NewsletterBlock";
-import { PrintReadyFormsCTA } from "@/components/marketing/PrintReadyFormsCTA";
+import { FreeFormCTA } from "@/components/marketing/FreeFormCTA";
 import { buildMetadata } from "@/lib/metadata";
 import {
   jsonLdScript,
@@ -157,16 +157,14 @@ export default async function JobResultPage({ params }: { params: Params }) {
           </div>
         </section>
 
-        {/* PrintReadyForms cross-link for jobs where hiring is a realistic
+        {/* Free scope sheet for jobs where hiring is a realistic
             path. Skipped on clear-DIY-recommended jobs to avoid noise. */}
         {j.verdict !== "diy-recommended" && (
-          <PrintReadyFormsCTA
-            contextLabel="Hiring it out?"
+          <FreeFormCTA
             title="Get the quote in writing before approving."
-            description="Before approving a contractor estimate, make sure it itemizes labor, parts, exclusions, disposal fees, and how change orders are handled. A side-by-side comparison sheet exposes vague line items fast."
-            buttonText="Compare contractor estimates"
-            href="https://www.printreadyforms.com/product/contractor-estimate-quote-pack"
-            utmCampaign={`job_${j.slug}`}
+            description="List the work you want done and hand the same sheet to each contractor. It asks them to price labor, materials, permits, disposal, and cleanup, and to say what is not included."
+            href="/downloads/scope-of-work-sheet.pdf"
+            linkText="Download the scope-of-work sheet (PDF)"
           />
         )}
 

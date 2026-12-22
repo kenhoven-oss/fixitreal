@@ -12,7 +12,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { jsonLdScript, itemListSchema } from "@/lib/jsonld";
 import { loadArticlesByPillar } from "@/lib/articles-loader";
 import { kenHoven } from "@/content/authors/ken-hoven";
-import { PrintReadyFormsCTA } from "@/components/marketing/PrintReadyFormsCTA";
+import { FreeFormCTA } from "@/components/marketing/FreeFormCTA";
 import { QuoteRequestCTA } from "@/components/marketing/QuoteRequestCTA";
 import { heroProjects } from "@/content/hero-projects";
 
@@ -755,18 +755,18 @@ export default async function Home() {
           </Link>
         </p>
 
-        {/* PrintReadyForms cross-link: subtle, contextually relevant to
+        {/* Free homeowner forms: subtle, contextually relevant to
             visitors who just saw product picks and may be considering
             hiring out. Never the primary homepage CTA — repair decisions
             stay above this. */}
         <div className="mt-12 max-w-3xl">
-          <PrintReadyFormsCTA
-            contextLabel="Hiring a contractor?"
-            title="Need forms to organize a repair project?"
-            description="If you're comparing quotes, tracking payments, or documenting change orders, our sister site PrintReadyForms has ready-to-use contractor and project forms that pair with FixItReal repair advice."
-            buttonText="View contractor forms"
-            href="https://www.printreadyforms.com/category/construction-contractors"
-            utmCampaign="homepage_contractor_forms"
+          <FreeFormCTA
+            title="Hiring a contractor? Start with a written scope."
+            description="Fill in the scope sheet once and give a copy to every bidder. Keep the change-order form for anything that gets added after work starts."
+            href="/downloads/scope-of-work-sheet.pdf"
+            linkText="Download the scope-of-work sheet (PDF)"
+            secondHref="/downloads/change-order-form.pdf"
+            secondLinkText="Download the change-order form (PDF)"
           />
         </div>
       </Section>
