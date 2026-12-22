@@ -50,3 +50,18 @@ export const articleAdPolicy: Record<Pillar, ArticleAdPolicy> = {
 export function adPolicyForPillar(pillar: Pillar): ArticleAdPolicy {
   return articleAdPolicy[pillar] ?? { maxPlacements: 0 };
 }
+
+/**
+ * Whether the quote box may be injected inside the article body.
+ *
+ * Emergency Repairs pages are safety instructions from the top of the body
+ * to the bottom, the same reason the pillar carries no ads. The placement
+ * planner only reads headings, and on 2026-12-21 it was found to have put
+ * the box above "The first 60 seconds" on the gas smell page and between the
+ * first two timed steps on the roof leak page. On this pillar the quote box,
+ * the embedded form and the call line all wait until after the body. This
+ * replaces the 2026-12-13 decision to keep the early box here.
+ */
+export function allowsInBodyQuoteCta(pillar: Pillar): boolean {
+  return pillar !== "emergency-repairs";
+}
