@@ -105,7 +105,7 @@ export default function StateRepairCostIndexPage() {
             { low: waterHeater.base.low, high: waterHeater.base.high },
             "low"
           ).low.toLocaleString()}{" "}
-          in the lowest-cost tier starts around $
+          in the lowest-cost tier and around $
           {adjustRange(
             { low: waterHeater.base.low, high: waterHeater.base.high },
             "premium"
@@ -248,7 +248,7 @@ export default function StateRepairCostIndexPage() {
               as such everywhere they appear: high-cost metros within a state
               can exceed the band and rural areas can fall below it. Full
               detail on how we build every number:{" "}
-              <Link href="/about/methodology">our methodology</Link>. The model covers
+              <Link href="/about/methodology">our methodology</Link>. The model covers{" "}
               {STATES.length} selected states. The separate wage table below
               covers all 50 states and Washington, D.C.; it does not change
               the modeled repair prices above.
@@ -345,7 +345,7 @@ export default function StateRepairCostIndexPage() {
               price model above has not been recalibrated using these figures.
             </p>
             <p className="mt-3">
-              For the actual amount homeowners pay, see our
+              For what homeowners are typically charged, see our
               {" "}<Link href="/costs/electrician-service-call" className="underline">electrician service call cost</Link>
               {" "}and{" "}<Link href="/costs/plumber-service-call" className="underline">plumber service call cost</Link>
               {" "}guides, which distinguish the visit from the repair.
