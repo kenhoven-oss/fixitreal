@@ -57,6 +57,12 @@ export const articleFrontmatterSchema = z.object({
    * straight after the body.
    */
   inlineQuoteForm: z.boolean().optional().default(false),
+  /**
+   * Which category-specific Networx form this article's inline form uses (IDs
+   * in src/lib/networx-forms.ts). Unset, or a key with no ID yet, means the
+   * default form. Has no effect without `inlineQuoteForm: true`.
+   */
+  networxForm: z.enum(["water", "electrical", "drywall"]).optional(),
 
   /**
    * Generic cross-pillar related articles. Renders in the article's

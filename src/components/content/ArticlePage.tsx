@@ -59,11 +59,14 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { networxConfig, networxServesRegion } from "@/lib/networx";
 import { QuoteRequestCTA } from "@/components/marketing/QuoteRequestCTA";
 import { InlineQuoteSection } from "@/components/leadgen/InlineQuoteSection";
+import { PriceBoxQuoteCta } from "@/components/leadgen/PriceBoxQuoteCta";
+import { resolveNetworxFormId } from "@/lib/networx-forms";
 import { adsConfig } from "@/lib/ads";
-import { adPolicyForPillar, allowsInBodyQuoteCta } from "@/lib/ad-policy";
+import { adPolicyForPillar, allowsInBodyQuoteCta, allowsPriceBoxQuoteCta } from "@/lib/ad-policy";
 import {
   insertArticleAdSlots,
   insertInlineQuoteFormTag,
+  insertPriceBoxCtaTag,
   insertQuoteCtaTag,
 } from "@/lib/ad-placement";
 
@@ -220,6 +223,14 @@ export async function ArticlePage({ article }: ArticlePageProps) {
     networxConfig.formEnabled && usLeadPath && !inlineForm.inserted && allowsInBodyQuoteCta(pillar)
       ? insertQuoteCtaTag(inlineForm.source)
       : { source: inlineForm.source, inserted: false };
+  // Quote button under the first price box of /costs/* articles, added last so
+  // it cannot move the ads, the form or the early box.
+  const priceBoxCta =
+    networxConfig.formEnabled && usLeadPath && allowsPriceBoxQuoteCta(pillar)
+      ? insertPriceBoxCtaTag(quoteCta.source)
+      : { source: quoteCta.source, inserted: false };
+  // Category-specific Networx form for this page, or the default form.
+  const quoteFormId = resolveNetworxFormId(frontmatter.networxForm, networxConfig) ?? undefined;
 
   /**
    * The injected <QuoteRequestCTA /> carries no props of its own (the tag is
@@ -236,10 +247,14 @@ export async function ArticlePage({ article }: ArticlePageProps) {
     // placement name as the old end-of-page form, so funnel numbers compare
     // across the move.
     InlineQuoteSection: () => (
-      <InlineQuoteSection placement={`${pillar}-${frontmatter.slug}`} className="mb-12" />
+      <InlineQuoteSection placement={`${pillar}-${frontmatter.slug}`} formId={quoteFormId} className="mb-12" />
+    ),
+    // Written into the MDX by insertPriceBoxCtaTag.
+    PriceBoxQuoteCta: () => (
+      <PriceBoxQuoteCta href={frontmatter.inlineQuoteForm ? "#quote-form" : "/get-quotes"} />
     ),
   };
-  const bodySource = quoteCta.source;
+  const bodySource = priceBoxCta.source;
 
   const pillarInfo = site.pillars.find((p) => p.slug === pillar);
 
@@ -431,7 +446,7 @@ export async function ArticlePage({ article }: ArticlePageProps) {
         {/* Fallback when no section boundary in the body qualifies: the form
             goes straight after the article, above Sources and the FAQ. */}
         {usLeadPath && frontmatter.inlineQuoteForm && !inlineForm.inserted && (
-          <InlineQuoteSection placement={`${pillar}-${frontmatter.slug}`} />
+          <InlineQuoteSection placement={`${pillar}-${frontmatter.slug}`} formId={quoteFormId} />
         )}
 
         {frontmatter.citations.length > 0 && (

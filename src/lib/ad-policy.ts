@@ -65,3 +65,11 @@ export function adPolicyForPillar(pillar: Pillar): ArticleAdPolicy {
 export function allowsInBodyQuoteCta(pillar: Pillar): boolean {
   return pillar !== "emergency-repairs";
 }
+
+/**
+ * Whether articles in this pillar get the "Get free quotes" button under
+ * their first price box. Repair Costs only: that reader came for a price.
+ */
+export function allowsPriceBoxQuoteCta(pillar: Pillar): boolean {
+  return pillar === "costs";
+}
