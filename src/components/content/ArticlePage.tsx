@@ -30,6 +30,7 @@ import { StateCostLinks } from "@/components/content/StateCostLinks";
 import { HourlyRateByState } from "@/components/content/HourlyRateByState";
 import { ChecklistCTA } from "@/components/marketing/ChecklistCTA";
 import { PrintReadyFormsCTA } from "@/components/marketing/PrintReadyFormsCTA";
+import { FreeFormCTA } from "@/components/marketing/FreeFormCTA";
 import { NewsletterBlock } from "@/components/marketing/NewsletterBlock";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { ProductPicks } from "@/components/content/ProductPicks";
@@ -102,6 +103,7 @@ const mdxComponents = {
   HourlyRateByState,
   ChecklistCTA,
   PrintReadyFormsCTA,
+  FreeFormCTA,
   ProductPicks,
   SmokeAlarmSaleByState,
   DewPointCalculator,
