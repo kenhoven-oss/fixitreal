@@ -53,3 +53,8 @@ Value per lead sent = average payout x share of US ZIPs with a buyer (demand fil
 | Handyman | 17% | $12 | $2 |
 
 Consequences: water-damage and mold pages get the form at the top and leak/water-leak pages offer the restoration path explicitly; plumbing and electrical pages keep the form but expect $3–$7 per lead; the garbage disposal page is affiliate/ad revenue, not leads.
+
+## Deployed 22 Dec 2026 (tasks 1, 2, 5)
+- Networx forms created: 8414 water damage/leaks/mold (Restoration, Mold, Plumbing), 8415 electricians (Electrical), 8416 drywall (Drywall); all `custom_id=fixitreal`. Form 8224 stays the default.
+- FixItReal PR #184, merged as `3a21088`, production verified 22 Dec: "Get free quotes" button under the first price box on 21 `/costs/*` pages; `networxForm` front matter on 21 pages; inline form added to water-leak-detection, seized-water-shutoff-valve, exterior-outlet-no-gfci, gfci-outlet, electrician-hourly (not valve-near-water-heater: with ads on, the form would sit under the gas-smell safety bullet). `form` property on `quote_form_*` events. Sitemap 351.
+- Measure on 19 Jan 2027: form interactions per 1,000 visits (baseline 4), Networx unmatched share (baseline 5 of 9), matched leads (baseline 1).
