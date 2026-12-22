@@ -57,10 +57,10 @@ const products: RecommendedProduct[] = [
 ];
 
 const path = "/tools/best-home-water-pressure-gauges";
-const pageTitle = "Best home water pressure gauges";
-const pageDescription = "A $12 gauge tells you whether water pressure is causing your plumbing problems. Over 80 PSI damages fixtures. What to buy and what to do with the reading.";
+const pageTitle = "Best water pressure gauge for your house, and how to use it";
+const pageDescription = "Which home water pressure gauge to buy, how to test a house at an outdoor faucet in five steps, and what a reading under 40 or over 80 PSI means.";
 const publishedAt = "2026-09-11";
-const updatedAt = "2026-09-11";
+const updatedAt = "2026-12-21";
 
 export const metadata = buildMetadata({ title: pageTitle, description: pageDescription, path, type: "article", publishedAt, updatedAt, authorName: kenHoven.name, section: "Buying guide" });
 
@@ -81,11 +81,29 @@ export default function BestWaterPressureGaugesPage() {
         <h1 className="mt-3 font-serif text-4xl md:text-5xl text-navy-900 leading-tight">{pageTitle}</h1>
         <p className="mt-4 text-sm text-ink-600 flex flex-wrap gap-x-4 gap-y-1">
           <span>By <Link href={kenHoven.url} className="no-underline hover:text-navy-900">{kenHoven.name}</Link></span>
-          <span>Updated September 2026</span><span>4 min read</span>
+          <span>Updated December 2026</span><span>4 min read</span>
         </p>
         <div className="mt-6 space-y-4 text-ink-800 leading-relaxed">
           <p>Water pressure is behind more unexplained plumbing problems than most homeowners realize — pinhole leaks, banging pipes, running toilets, appliance failures, and weak showers all trace back to pressure being too high, too low, or inconsistent. A $12 gauge gives you the actual number in 60 seconds.</p>
           <p>Below: the gauge to buy, what to do with the reading, and the fix when pressure is out of range.</p>
+          <h2 className="font-serif text-2xl text-navy-900">How to check your house water pressure with a gauge</h2>
+          <ol className="list-decimal pl-6 space-y-2">
+            <li>Turn off every faucet, the sprinklers, the dishwasher and the washing machine.</li>
+            <li>Screw the gauge onto an outdoor faucet by hand, as close to where the main enters as you can. A laundry faucet works too. If the house has a pressure-reducing valve, use a faucet after it.</li>
+            <li>Open that faucet all the way and read the dial.</li>
+            <li>Test again early in the morning and in the evening. Pressure changes through the day.</li>
+            <li>Close the faucet, then unscrew the gauge slowly. A little water will spray out.</li>
+          </ol>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left border border-ink-200">
+              <thead className="bg-ink-50"><tr><th className="p-3">Reading</th><th className="p-3">What it means</th><th className="p-3">What to do</th></tr></thead>
+              <tbody className="divide-y divide-ink-200">
+                <tr><td className="p-3 font-medium">Under 40 PSI</td><td className="p-3">Low</td><td className="p-3">Follow our <Link href="/advice/why-is-my-water-pressure-low">low water pressure guide</Link></td></tr>
+                <tr><td className="p-3 font-medium">40–80 PSI</td><td className="p-3">Normal range</td><td className="p-3">Nothing. If one fixture is weak, check that fixture</td></tr>
+                <tr><td className="p-3 font-medium">Over 80 PSI</td><td className="p-3">Above the plumbing code limit</td><td className="p-3">Have a plumber install, adjust or replace a pressure-reducing valve and check the water heater&apos;s expansion tank</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <RecommendedProductsSection heading="Our picks" intro={<p>Three products: the gauge to take the reading, the memory-hand version that catches overnight spikes, and the PRV that fixes high pressure permanently.</p>} products={products} evidence={{ basis: "editorial-research", lastChecked: updatedAt, sources: ["Manufacturer specifications and instruction sheets", "IPC/UPC residential pressure limits (80 psi)", "Verified owner reports on retailer and manufacturer sites", "The author's own repair experience"] }} />
         <BuyingGuideSections
