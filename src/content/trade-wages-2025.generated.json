@@ -1,0 +1,328 @@
+{
+  "period": "May 2025",
+  "source": "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics",
+  "tableUrl": "https://www.bls.gov/oes/tables.htm",
+  "methodsUrl": "https://www.bls.gov/oes/methods_25.pdf",
+  "stateArchive": {
+    "url": "https://www.bls.gov/oes/special-requests/oesm25st.zip",
+    "sha256": "74d5be0e1df865517d22dc3bd1fc3a8af5f6f9e3052a2163143021505d8e04c6"
+  },
+  "nationalArchive": {
+    "url": "https://www.bls.gov/oes/special-requests/oesm25nat.zip",
+    "sha256": "b5855a37f3e03e779f6fbf173d3bbc94aeeff33426aef32fa95ce6d025bab1af"
+  },
+  "national": {
+    "area": "United States",
+    "abbr": "US",
+    "electrician": 30.38,
+    "plumber": 30.67
+  },
+  "areas": [
+    {
+      "area": "Alabama",
+      "abbr": "AL",
+      "electrician": 26.78,
+      "plumber": 28.21
+    },
+    {
+      "area": "Alaska",
+      "abbr": "AK",
+      "electrician": 43.0,
+      "plumber": 45.15
+    },
+    {
+      "area": "Arizona",
+      "abbr": "AZ",
+      "electrician": 29.36,
+      "plumber": 29.84
+    },
+    {
+      "area": "Arkansas",
+      "abbr": "AR",
+      "electrician": 23.59,
+      "plumber": 23.39
+    },
+    {
+      "area": "California",
+      "abbr": "CA",
+      "electrician": 36.62,
+      "plumber": 35.01
+    },
+    {
+      "area": "Colorado",
+      "abbr": "CO",
+      "electrician": 29.92,
+      "plumber": 30.4
+    },
+    {
+      "area": "Connecticut",
+      "abbr": "CT",
+      "electrician": 37.28,
+      "plumber": 37.16
+    },
+    {
+      "area": "Delaware",
+      "abbr": "DE",
+      "electrician": 30.63,
+      "plumber": 31.11
+    },
+    {
+      "area": "District of Columbia",
+      "abbr": "DC",
+      "electrician": 37.97,
+      "plumber": 48.57
+    },
+    {
+      "area": "Florida",
+      "abbr": "FL",
+      "electrician": 27.52,
+      "plumber": 25.44
+    },
+    {
+      "area": "Georgia",
+      "abbr": "GA",
+      "electrician": 28.04,
+      "plumber": 27.5
+    },
+    {
+      "area": "Hawaii",
+      "abbr": "HI",
+      "electrician": 46.38,
+      "plumber": 37.53
+    },
+    {
+      "area": "Idaho",
+      "abbr": "ID",
+      "electrician": 30.29,
+      "plumber": 25.18
+    },
+    {
+      "area": "Illinois",
+      "abbr": "IL",
+      "electrician": 47.87,
+      "plumber": 48.05
+    },
+    {
+      "area": "Indiana",
+      "abbr": "IN",
+      "electrician": 32.93,
+      "plumber": 36.69
+    },
+    {
+      "area": "Iowa",
+      "abbr": "IA",
+      "electrician": 29.26,
+      "plumber": 30.72
+    },
+    {
+      "area": "Kansas",
+      "abbr": "KS",
+      "electrician": 31.66,
+      "plumber": 31.36
+    },
+    {
+      "area": "Kentucky",
+      "abbr": "KY",
+      "electrician": 28.71,
+      "plumber": 30.84
+    },
+    {
+      "area": "Louisiana",
+      "abbr": "LA",
+      "electrician": 29.59,
+      "plumber": 30.62
+    },
+    {
+      "area": "Maine",
+      "abbr": "ME",
+      "electrician": 36.24,
+      "plumber": 30.77
+    },
+    {
+      "area": "Maryland",
+      "abbr": "MD",
+      "electrician": 35.33,
+      "plumber": 31.44
+    },
+    {
+      "area": "Massachusetts",
+      "abbr": "MA",
+      "electrician": 38.18,
+      "plumber": 45.14
+    },
+    {
+      "area": "Michigan",
+      "abbr": "MI",
+      "electrician": 36.67,
+      "plumber": 38.56
+    },
+    {
+      "area": "Minnesota",
+      "abbr": "MN",
+      "electrician": 37.58,
+      "plumber": 45.39
+    },
+    {
+      "area": "Mississippi",
+      "abbr": "MS",
+      "electrician": 29.26,
+      "plumber": 26.67
+    },
+    {
+      "area": "Missouri",
+      "abbr": "MO",
+      "electrician": 31.45,
+      "plumber": 32.11
+    },
+    {
+      "area": "Montana",
+      "abbr": "MT",
+      "electrician": 36.9,
+      "plumber": 38.44
+    },
+    {
+      "area": "Nebraska",
+      "abbr": "NE",
+      "electrician": 29.24,
+      "plumber": 29.31
+    },
+    {
+      "area": "Nevada",
+      "abbr": "NV",
+      "electrician": 35.37,
+      "plumber": 29.62
+    },
+    {
+      "area": "New Hampshire",
+      "abbr": "NH",
+      "electrician": 30.21,
+      "plumber": 32.12
+    },
+    {
+      "area": "New Jersey",
+      "abbr": "NJ",
+      "electrician": 37.14,
+      "plumber": 37.61
+    },
+    {
+      "area": "New Mexico",
+      "abbr": "NM",
+      "electrician": 28.07,
+      "plumber": 29.54
+    },
+    {
+      "area": "New York",
+      "abbr": "NY",
+      "electrician": 37.86,
+      "plumber": 37.26
+    },
+    {
+      "area": "North Carolina",
+      "abbr": "NC",
+      "electrician": 27.31,
+      "plumber": 27.44
+    },
+    {
+      "area": "North Dakota",
+      "abbr": "ND",
+      "electrician": 31.59,
+      "plumber": 30.56
+    },
+    {
+      "area": "Ohio",
+      "abbr": "OH",
+      "electrician": 31.11,
+      "plumber": 30.45
+    },
+    {
+      "area": "Oklahoma",
+      "abbr": "OK",
+      "electrician": 29.33,
+      "plumber": 27.87
+    },
+    {
+      "area": "Oregon",
+      "abbr": "OR",
+      "electrician": 48.71,
+      "plumber": 46.66
+    },
+    {
+      "area": "Pennsylvania",
+      "abbr": "PA",
+      "electrician": 32.5,
+      "plumber": 32.73
+    },
+    {
+      "area": "Rhode Island",
+      "abbr": "RI",
+      "electrician": 35.62,
+      "plumber": 36.77
+    },
+    {
+      "area": "South Carolina",
+      "abbr": "SC",
+      "electrician": 28.24,
+      "plumber": 25.93
+    },
+    {
+      "area": "South Dakota",
+      "abbr": "SD",
+      "electrician": 29.51,
+      "plumber": 24.82
+    },
+    {
+      "area": "Tennessee",
+      "abbr": "TN",
+      "electrician": 29.37,
+      "plumber": 28.17
+    },
+    {
+      "area": "Texas",
+      "abbr": "TX",
+      "electrician": 28.16,
+      "plumber": 28.77
+    },
+    {
+      "area": "Utah",
+      "abbr": "UT",
+      "electrician": 29.81,
+      "plumber": 29.76
+    },
+    {
+      "area": "Vermont",
+      "abbr": "VT",
+      "electrician": 30.49,
+      "plumber": 29.89
+    },
+    {
+      "area": "Virginia",
+      "abbr": "VA",
+      "electrician": 30.24,
+      "plumber": 29.07
+    },
+    {
+      "area": "Washington",
+      "abbr": "WA",
+      "electrician": 45.78,
+      "plumber": 38.96
+    },
+    {
+      "area": "West Virginia",
+      "abbr": "WV",
+      "electrician": 31.16,
+      "plumber": 27.39
+    },
+    {
+      "area": "Wisconsin",
+      "abbr": "WI",
+      "electrician": 36.8,
+      "plumber": 39.04
+    },
+    {
+      "area": "Wyoming",
+      "abbr": "WY",
+      "electrician": 36.59,
+      "plumber": 30.01
+    }
+  ]
+}
