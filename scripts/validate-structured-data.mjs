@@ -14,11 +14,27 @@
  * reported as an error. Google's Rich Results Test can then be run on
  * the URLs this script prints as representative samples.
  */
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const BUILD = join(ROOT, ".next", "server", "app");
+const PUBLIC = join(ROOT, "public");
+const APP_ROUTES = JSON.parse(readFileSync(join(ROOT, ".next", "server", "app-paths-manifest.json"), "utf8"));
+
+// Check exact build artifacts, not just presence of an image property.
+// A dynamic Next image route at a known concrete path has a route.js;
+// static generated images have a .body; public assets are actual files.
+// The edge-generated root card has an exact app-paths manifest entry.
+const localImageExists = (value) => {
+  let url;
+  try { url = new URL(value); } catch { return false; }
+  if (!["https:", "http:"].includes(url.protocol)) return false;
+  if (url.hostname !== "www.fixitreal.com" && url.hostname !== "fixitreal.com") return true; // no remote requests during CI
+  const path = url.pathname.replace(/^\/+/, "");
+  const isFile = (p) => existsSync(p) && statSync(p).isFile();
+  return [join(PUBLIC, path), join(BUILD, path + ".body"), join(BUILD, path, "route.js")].some(isFile) || Object.hasOwn(APP_ROUTES, `/${path}/route`);
+};
 
 function walk(dir, out = []) { for (const n of readdirSync(dir)) { const f = join(dir, n); if (statSync(f).isDirectory()) walk(f, out); else if (n.endsWith(".html")) out.push(f); } return out; }
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&nbsp;/g, " ");
@@ -56,7 +72,14 @@ for (const f of files) {
           if (it.dateModified && it.datePublished && it.dateModified < it.datePublished) err(path, `Article.dateModified before datePublished`);
           const author = Array.isArray(it.author) ? it.author[0] : it.author;
           if (author?.url) { const ap = new URL(author.url, "https://x").pathname; if (!known.has(ap)) err(path, `Article.author.url not in build: ${author.url}`); }
-          if (!it.image) err(path, `Article has no image (og image route exists at ${path}/opengraph-image)`);
+          if (!it.image) err(path, "Article has no image");
+          else {
+            const images = Array.isArray(it.image) ? it.image : [it.image];
+            for (const image of images) {
+              const url = typeof image === "string" ? image : image?.url ?? image?.contentUrl;
+              if (typeof url !== "string" || !localImageExists(url)) err(path, `Article image does not resolve to a build asset or route: ${String(url)}`);
+            }
+          }
           break;
         }
         case "FAQPage": {
