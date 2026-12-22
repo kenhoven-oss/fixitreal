@@ -203,10 +203,11 @@ export default async function HomeInspectionRepairsHub() {
       </Section>
 
       <Section padding="md" size="lg">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="max-w-3xl">
           <ChecklistCTA
             title="Home Inspection Repair Negotiation Checklist"
             description="Separate safety issues, reasonable repairs, credits, and buyer overreach before responding to an inspection report. Free printable."
+            href="/downloads/home-inspection-repair-checklist.pdf"
             ctaText="Get the inspection checklist →"
           />
         </div>
