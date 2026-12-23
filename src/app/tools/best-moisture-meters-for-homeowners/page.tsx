@@ -350,6 +350,12 @@ export default function BestMoistureMetersGuide() {
                 Drywall damage after a leak — repair or replace
               </Link>
             </li>
+            <li>
+              →{" "}
+              <Link href="/tools/vinyl-plank-floor-readiness-checker" className="no-underline text-navy-700 hover:text-navy-900">
+                Vinyl plank floor readiness checker — subfloor moisture, flatness and slope
+              </Link>
+            </li>
           </ul>
         </div>
 

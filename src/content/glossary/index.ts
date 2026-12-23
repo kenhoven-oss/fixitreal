@@ -426,6 +426,7 @@ export const glossary: GlossaryEntry[] = [
     ],
     related: [
       { path: "/advice/soft-spot-in-laminate-or-wood-floor", label: "Soft spot in laminate or wood floor" },
+      { path: "/tools/vinyl-plank-floor-readiness-checker", label: "Is the subfloor ready for vinyl plank? Readiness checker" },
     ],
   },
   {
@@ -763,6 +764,9 @@ export const glossary: GlossaryEntry[] = [
       "A floor that visibly bounces, that feels 'spongy' as you walk across it, or where furniture vibrates as you move is exhibiting deflection beyond residential code limits. Causes include undersized joists, joists at the maximum allowed span, water-damaged subfloor, or excessive load.",
       "Fixes range from cheap to expensive depending on cause. Adding a single new mid-span beam can stiffen a long-span floor for $1,500–$4,000. Sistering joists for the full length is $800–$3,000 depending on number of joists. Replacing damaged subfloor: $1,500–$4,000+ for a large area.",
       "Tile floors are especially sensitive to deflection — tile cracks at deflection limits stricter than wood floors tolerate. If you're planning to install tile, an engineer's assessment of floor stiffness is cheaper than a cracked-tile redo.",
+    ],
+    related: [
+      { path: "/tools/vinyl-plank-floor-readiness-checker", label: "Vinyl plank floor readiness checker (flatness, slope, soft spots)" },
     ],
   },
   {
