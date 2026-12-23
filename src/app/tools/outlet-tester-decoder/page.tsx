@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { AffiliateAnchor } from "@/components/ui/AffiliateAnchor";
+import { amazonSearch } from "@/lib/amazon";
 import { IndicatorLights, OutletTesterDecoder, PrintOutletReference } from "@/components/tools/OutletTesterDecoder";
 import { MODELS, RESULTS, LABEL_READINGS, decodePattern, patternDescription } from "@/lib/tools/outlet-decoder";
 import { buildMetadata } from "@/lib/metadata";
@@ -100,6 +102,64 @@ export default function OutletTesterDecoderPage() {
               </Link>
             ))}
           </div>
+        </div>
+      </Section>
+      <Section padding="md" size="lg" className="bg-ink-50 print:hidden">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="font-serif text-2xl text-navy-900">Outlet testers and electrical diagnostic tools</h2>
+          <p className="mt-3 text-ink-700">Shopping for a tester for future use? These are model-specific options based on published manufacturer specifications, not hands-on testing. Buying a different tester does not make a suspect outlet safe, and no additional purchase is needed to use this decoder.</p>
+          <p className="mt-3 rounded-md border border-ink-200 bg-white px-4 py-3 text-sm text-ink-800">
+            <strong>Affiliate disclosure:</strong> As an Amazon Associate I earn from qualifying purchases, at no extra cost to you. The links below are searches for the named models, not verified individual listings. Confirm the model, seller and specifications before buying. See our{" "}
+            <Link href="/affiliate-disclosure" className="underline">affiliate disclosure</Link>.
+          </p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {[
+              {
+                name: "Klein Tools RT210",
+                purpose: "Three-light receptacle tester",
+                query: "Klein Tools RT210 GFCI receptacle tester",
+                description: "One of the two exact models covered by this decoder. A simple indicator chart; the reading does not establish ground quality or prove an outlet is safe.",
+                source: "https://www.kleintools.com/catalog/electrical-testers/gfci-outlet-tester",
+              },
+              {
+                name: "Milwaukee 2223-20",
+                purpose: "Three-light receptacle tester",
+                query: "Milwaukee 2223-20 GFCI receptacle tester",
+                description: "The other model supported by the light-pattern decoder. Match the catalog number and the printed chart rather than assuming another Milwaukee tester uses the same display.",
+                source: "https://www.milwaukeetool.com/products/details/gfci-receptacle-tester/2223-20",
+              },
+              {
+                name: "Klein Tools RT250",
+                purpose: "Digital display alternative",
+                query: "Klein Tools RT250 digital GFCI receptacle tester",
+                description: "A readout displays wiring-condition labels and voltage. Use the printed-result mode on this page for recognized labels, not the three-light chart. Some combined fault labels need the exact manual and professional interpretation.",
+                source: "https://www.kleintools.com/catalog/electrical-testers/gfci-receptacle-tester-lcd",
+              },
+              {
+                name: "Klein Tools ET310",
+                purpose: "Circuit breaker finder",
+                query: "Klein Tools ET310 circuit breaker finder",
+                description: "A separate tool for identifying a breaker associated with a receptacle. Its indication does not establish absence of voltage, and it is not a substitute for a qualified electrician's diagnosis.",
+                source: "https://www.kleintools.com/videos/digital-circuit-breaker-finder-gfci-outlet-tester-et310",
+              },
+            ].map((product) => (
+              <article key={product.name} className="flex flex-col rounded-lg border border-ink-200 bg-white p-5">
+                <p className="text-xs font-semibold text-ink-600">{product.purpose}</p>
+                <h3 className="mt-1 text-xl font-serif text-navy-900">{product.name}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-700">{product.description}</p>
+                <a href={product.source} target="_blank" rel="noopener noreferrer" className="mt-3 text-sm text-navy-700 underline">Manufacturer specifications</a>
+                <AffiliateAnchor
+                  href={amazonSearch(product.query)}
+                  productName={product.name}
+                  placement="outlet-decoder"
+                  className="mt-4 inline-flex min-h-11 items-center justify-center rounded-md bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white visited:text-white hover:bg-navy-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-700"
+                >
+                  Search for {product.name} on Amazon
+                </AffiliateAnchor>
+              </article>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-ink-600">Always follow the exact tester instructions. Do not use any tool to investigate an outlet with warning signs, and do not rely on an indicator to clear electrical wiring for work.</p>
         </div>
       </Section>
       <Section padding="md" size="lg">
