@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { env } from "@/lib/env";
+import { analyticsEndpointPaths } from "@/lib/robots-analytics-paths";
 
 /**
  * AI crawler policy — two distinct categories, two different answers.
@@ -56,8 +57,9 @@ const allowedAiSearchCrawlers = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      // Default: allow everything to regular search crawlers.
-      { userAgent: "*", allow: "/" },
+      // Default: allow everything to regular search crawlers, except the
+      // analytics endpoints (see robots-analytics-paths.ts).
+      { userAgent: "*", allow: "/", disallow: analyticsEndpointPaths },
       // AI search / assistant crawlers: explicitly allowed (citation traffic).
       ...allowedAiSearchCrawlers.map((userAgent) => ({
         userAgent,
