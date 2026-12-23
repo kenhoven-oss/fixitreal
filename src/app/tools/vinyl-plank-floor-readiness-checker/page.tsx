@@ -29,20 +29,19 @@ const tools = [
 export default function FloorReadinessPage() {
   return (
     <>
-      <Section padding="md" size="lg">
+      <Section padding="sm" size="lg" className="py-4! sm:py-6!">
         <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Tools", href: "/tools" }, { name: "Vinyl Plank Floor Readiness Checker", href: path }]} />
       </Section>
-      <Section padding="sm" size="lg">
+      <Section padding="sm" size="lg" className="pt-3! pb-4! sm:pt-5! sm:pb-6!">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700">Free floor preparation tool</p>
-          <h1 className="mt-2 font-serif text-4xl leading-tight text-navy-900 md:text-5xl">Is your floor ready for vinyl plank flooring?</h1>
+          <h1 className="mt-0 font-serif text-4xl leading-tight text-navy-900 md:text-5xl">Is your floor ready for vinyl plank flooring?</h1>
           <p className="mt-5 text-lg leading-relaxed text-ink-700">
-            An uneven floor can have a local hump, a dip, a gradual slope, or a structural problem. Answer a few questions and compare your measurements with the installation guide for your click-lock luxury vinyl plank (LVP). Find out what still needs checking before you lay the first plank.
+            Check subfloor flatness, slope, moisture and transitions against your click-lock luxury vinyl plank (LVP) flooring manual before laying the first plank.
           </p>
           <p className="mt-3 text-sm text-ink-600">By <Link href="/about" className="underline">Ken Hoven / FixItReal</Link> · Reviewed against manufacturer instructions December 22, 2026</p>
         </div>
       </Section>
-      <Section padding="md" size="lg">
+      <Section padding="sm" size="lg" className="pt-3! sm:pt-4!">
         <FloorReadinessChecker />
         <noscript><p className="mt-3 text-ink-700">JavaScript is required for the interactive checklist. Read the manual and the preparation checklist below instead.</p></noscript>
       </Section>

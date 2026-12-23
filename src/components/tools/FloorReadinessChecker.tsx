@@ -65,7 +65,7 @@ export function FloorReadinessChecker() {
   return (
     <div id="checker" className="max-w-4xl rounded-2xl border border-ink-200 bg-white shadow-sm overflow-hidden">
       <div className="border-b border-ink-200 bg-navy-900 p-5 text-white sm:p-7">
-        <h2 className="font-serif text-2xl">Check your floor before installing LVP</h2>
+        <h2 className="font-serif text-2xl text-white">Check your floor before installing LVP</h2>
         <p className="mt-2 text-sm leading-relaxed text-white/90">Use the requirements from your exact floating click-lock vinyl plank manual. This is a screening checklist, not a structural inspection or installation approval.</p>
       </div>
       <form className="space-y-7 p-5 sm:p-7" onSubmit={submit}>
