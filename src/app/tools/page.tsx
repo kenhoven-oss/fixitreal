@@ -194,6 +194,12 @@ export default async function ToolsHub() {
             title="Contractor Quote Checker"
             description="Run a contractor quote through the 11-question checklist. Outputs risk level + clarifying questions to bring back before signing."
           />
+          <Card
+            href="/tools/vinyl-plank-floor-readiness-checker"
+            eyebrow="Floor preparation · Readiness check"
+            title="Vinyl Plank Floor Readiness Checker"
+            description="Check subfloor flatness, slope, moisture and transitions against your flooring manual before laying click-lock planks."
+          />
         </div>
       </Section>
 

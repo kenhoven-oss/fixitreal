@@ -54,6 +54,7 @@ const STATIC_LASTMOD: Record<string, Date> = {
   "/tools/diy-project-cost-tracker": d("2026-05-27"),
   "/tools/home-cleaning-cost-calculator": d("2026-05-27"),
   "/tools/snow-blower-troubleshooter": d("2026-12-16"),
+  "/tools/vinyl-plank-floor-readiness-checker": d("2026-12-22"),
   "/outdoor-power": d("2026-12-15"),
   "/resources/sample-home-inspection-report": d("2026-11-07"),
   "/reports/2026-state-repair-cost-index": d(TRADE_WAGE_REPORT_UPDATED),
@@ -109,6 +110,7 @@ const staticRoutes: Route[] = [
   { path: "/tools/diy-project-cost-tracker", priority: 0.85, changeFrequency: "monthly" },
   { path: "/tools/home-cleaning-cost-calculator", priority: 0.85, changeFrequency: "monthly" },
   { path: "/tools/snow-blower-troubleshooter", priority: 0.85, changeFrequency: "monthly" },
+  { path: "/tools/vinyl-plank-floor-readiness-checker", priority: 0.85, changeFrequency: "monthly" },
   { path: "/outdoor-power", priority: 0.85, changeFrequency: "monthly" },
   { path: "/about", priority: 0.5, changeFrequency: "yearly" },
   { path: "/about/editorial-standards", priority: 0.4, changeFrequency: "yearly" },
@@ -214,7 +216,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }, undefined);
   const hubLastmod = (path: string): Date => {
     if (STATIC_LASTMOD[path]) return STATIC_LASTMOD[path];
-    if (path === "/tools") return newestGuide ?? siteNewest;
+    if (path === "/tools") {
+      return Object.entries(STATIC_LASTMOD)
+        .filter(([toolPath]) => toolPath.startsWith("/tools/"))
+        .reduce((latest, [, changed]) => changed > latest ? changed : latest, newestGuide ?? siteNewest);
+    }
     if (path === "/tools/diy-or-hire") return newestJob ?? siteNewest;
     if (path === "/glossary") return GLOSSARY_UPDATED;
     if (path.startsWith("/reports/")) return d(STATE_COST_UPDATED);
