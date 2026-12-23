@@ -217,6 +217,12 @@ export default async function ToolsHub() {
             title="Snow Blower Troubleshooter"
             description="Won't start, won't throw, auger not turning, battery cutting out. Ordered checks for your machine type, drawn from manufacturer manuals and CPSC guidance."
           />
+          <Card
+            href="/tools/outlet-tester-decoder"
+            eyebrow="Electrical · Two verified tester charts"
+            title="Outlet Tester Results Decoder"
+            description="Interpret a three-light or labeled result, understand its limits, and know when to stop and seek professional help."
+          />
         </div>
       </Section>
 
