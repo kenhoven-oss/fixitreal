@@ -67,7 +67,7 @@ export default function FloorReadinessPage() {
           <p>Flatness describes the deviation under a straight reference over a specified distance. Slope describes the elevation change over a horizontal run. A gently sloped surface can be flat, and a nearly level surface can still have a local hump. Some products limit both.</p>
           <div className="overflow-x-auto rounded-lg border border-ink-200">
             <table className="w-full text-left text-sm">
-              <caption className="bg-ink-50 p-3 text-left font-semibold text-navy-900">Lifeproof example — model I4445101LP, May 2023 installation guide</caption>
+              <caption className="bg-ink-50 p-3 text-left font-semibold text-navy-900">Lifeproof rigid core example — May 2023 installation guide</caption>
               <thead className="border-b border-ink-200"><tr><th className="p-3" scope="col">Check</th><th className="p-3" scope="col">Requirement</th></tr></thead>
               <tbody className="divide-y divide-ink-200">
                 <tr><th className="p-3 font-medium" scope="row">Flatness</th><td className="p-3">Maximum 1/4 in. deviation over 10 ft.</td></tr>
@@ -78,7 +78,7 @@ export default function FloorReadinessPage() {
             </table>
           </div>
           <p className="text-sm">These are from the <a href={MANUAL_URL} target="_blank" rel="noopener noreferrer" className="underline">installation guide</a> linked on the <a href={manualProduct} target="_blank" rel="noopener noreferrer" className="underline">Champagne Beach Wood 22-mil model page</a>, not universal LVP rules. Read the current instructions supplied with your exact product, especially if the model or wear-layer specification has changed.</p>
-          <h3 className="font-serif text-xl text-navy-900">What to do with high and low areas</h3>
+          <h3 id="high-and-low-areas" className="scroll-mt-24 font-serif text-xl text-navy-900">What to do with high and low areas</h3>
           <p>Record the location and deviation, including doorway edges. When the floor is sound and hazardous material has been ruled out, select a preparation method compatible with both the substrate and the flooring. A patch or leveling compound must be approved for the substrate, primer, intended thickness and feather-edge application where applicable; follow its data sheet. Do not use an extra foam pad to conceal unevenness.</p>
           <p>Do not sand, cut or scrape old resilient flooring or adhesive that may contain asbestos; the <a href={asbestos} target="_blank" rel="noopener noreferrer" className="underline">EPA recommends professional assessment before disturbing suspected material</a>. If the floor is soft, moving or showing settlement, stop and get appropriate professional advice before performing cosmetic preparation.</p>
           <p>For a soft area, start with our <Link href="/what-is-this/soft-spot-in-floor" className="underline decoration-amber-500">soft spot in the floor guide</Link>. If you are unsure which layer you are looking at, see <Link href="/glossary/subfloor-vs-flooring" className="underline decoration-amber-500">subfloor versus flooring</Link>.</p>
@@ -86,7 +86,7 @@ export default function FloorReadinessPage() {
       </Section>
       <Section padding="md" size="lg">
         <div className="max-w-3xl">
-          <h2 className="font-serif text-2xl text-navy-900">Tools for measuring and planning the repair</h2>
+          <h2 id="measuring-tools" className="scroll-mt-24 font-serif text-2xl text-navy-900">Tools for measuring and planning the repair</h2>
           <p className="mt-3 text-ink-700">Only buy what your measurements and the floor system require. The following are tool categories, not tested product rankings. Verify the specifications, rental options and suitability before purchasing.</p>
           <p className="mt-2 text-sm text-ink-600">Affiliate disclosure: As an Amazon Associate, FixItReal earns from qualifying purchases. <Link href="/affiliate-disclosure" className="underline">How our affiliate links work.</Link></p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -98,12 +98,13 @@ export default function FloorReadinessPage() {
               </div>
             ))}
           </div>
+          <p className="mt-5 text-ink-700">Choosing a meter? See the <Link href="/tools/best-moisture-meters-for-homeowners" className="underline decoration-amber-500">moisture meters we recommend for homeowners</Link>.</p>
         </div>
       </Section>
       <Section padding="md" size="lg">
         <div className="max-w-3xl space-y-4 text-ink-700">
           <h2 className="font-serif text-2xl text-navy-900">How the checker works</h2>
-          <p>It compares one measured straightedge span with the exact entered tolerance and checks for separately reported safety and installation conditions. Missing or invalid measurements never pass. A known stop condition overrides a good flatness reading. It does not diagnose structural defects, verify testing methods, calculate compound quantities, or guarantee that the floor will meet a warranty.</p>
+          <p>It compares one measured straightedge span with the exact entered tolerance and checks for separately reported safety and installation conditions. Missing or invalid measurements never pass. A gap that is already over the limit under a shorter straightedge counts as a failure, because the gap under a longer straightedge covering the same spot cannot be smaller; a gap within the limit under a shorter straightedge never counts as a pass. A known stop condition overrides a good flatness reading. It does not diagnose structural defects, verify testing methods, calculate compound quantities, or guarantee that the floor will meet a warranty.</p>
           <p>Answers remain in the browser session. If site analytics is enabled, a submitted check records only the overall result category and manual selection, not your measurements or address. Amazon links use the site’s existing affiliate click tracking.</p>
           <h3 className="font-serif text-xl text-navy-900">Sources</h3>
           <ul className="list-disc space-y-2 pl-5">
