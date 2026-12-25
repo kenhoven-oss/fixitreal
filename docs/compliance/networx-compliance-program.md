@@ -4,7 +4,7 @@
 **Covers:** FixItReal.com and, once approved by Networx in writing, HomeRepairPlanner.com
 **Governing documents:** Networx Marketing Services Agreement V202609, Insertion Order, and
 Exhibit A Compliant Traffic Guidelines — all signed 2026-11-09, PandaDoc ref WBQ9S-AQRCK-9YMTF-9WUB7
-**Version:** 1.0 — 2026-11-09. Review at least annually and whenever the MSA, Exhibit A, or Applicable Law changes.
+**Version:** 1.1 — 2026-12-25 (homepage quote box added to §2.3). Review at least annually and whenever the MSA, Exhibit A, or Applicable Law changes.
 
 This is the written compliance program required by MSA §6 ("Affiliate shall implement and maintain
 a documented compliance program that includes, at a minimum: (a) written policies and procedures
@@ -17,7 +17,8 @@ It is not legal advice; it is the operating standard the site holds itself to.
 ## 1. Scope and how leads are generated
 
 - The only lead mechanism is **Networx's own embedded form** (`api.networx.com/iframe.php`) rendered
-  on `/get-quotes`. The consumer types their details into Networx's iframe; they go to Networx
+  on `/get-quotes`, inline on selected hire-a-pro articles, and inside the homepage quote box after
+  the visitor asks for it. The consumer types their details into Networx's iframe; they go to Networx
   directly. The site's servers never receive, store, or process lead data.
 - The site does **not** operate call campaigns, outbound dialing, email or SMS marketing to leads,
   co-registration, sweepstakes, or any Third-Party Source. If any of these are ever contemplated,
@@ -58,9 +59,13 @@ It is not legal advice; it is the operating standard the site holds itself to.
 4. Networx may require changes to any page; such requests are implemented within five business days.
 
 ### 2.3 Placement
-The form and its CTA appear only where a reader has already decided to hire a professional (cost
-articles, DIY-or-hire verdicts, the `/get-quotes` page). Never beside safety instructions, inside
-calculators or tools, on the homepage, or on policy pages — the same rules as display advertising.
+The form and its CTA appear where a reader has already decided to hire a professional (cost articles,
+DIY-or-hire verdicts, the /get-quotes page) and, since 2026-12-25, in one quote box on the homepage
+below the hero and trust bar. That box shows a job picker and a button; the Networx form and the full
+consent disclosure load inside the box only after the visitor presses the button. Never beside safety
+instructions, inside calculators or tools, or on policy pages — the same rules as display advertising.
+No advance notice of the homepage placement was sent to Networx: the owner decided on 2026-12-25 to go
+live without it, a recorded exception to §2.6 (monitoring-log.md).
 
 ### 2.4 Data handling and security (MSA §7, §9)
 1. The site holds no lead PII. Networx's affiliate dashboard shows lead status; dashboard credentials

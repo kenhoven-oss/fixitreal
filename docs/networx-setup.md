@@ -35,6 +35,10 @@ further down is kept as the record of how the form was switched on.
 - **Coverage and payouts:** dashboard → Integration Tools → Demand Request has
   the instructions for downloading the zip code coverage list.
 - **Password:** changed by the account holder under Profile in the dashboard.
+- **No prefill by URL (our own test, 2026-12-25, not confirmed by Networx):**
+  tested with zip 00001 and not submitted, `api.networx.com/form.php` ignores
+  `zipcode`, `zip`, `zip_code`, `postal_code`, `task_id` and `task` in the
+  address, so a zip field of our own would make the visitor type it twice.
 
 ## What was built
 
@@ -47,6 +51,7 @@ further down is kept as the record of how the form was switched on.
 | Privacy policy | `src/app/privacy/page.tsx` | New "Contractor quote requests" section (`#quote-requests`); wording switches from "not yet active" to live automatically. |
 | Affiliate disclosure | `src/app/affiliate-disclosure/page.tsx` | Contractor-referrals bullet switches wording the same way. |
 | In-article CTA | `src/components/marketing/QuoteRequestCTA.tsx` | Renders nothing until the form is live. Place only after the "hire a pro" verdict in cost / DIY-or-hire articles, never near safety steps. |
+| Homepage quote box | `src/components/leadgen/HomeQuoteBox.tsx` | Job picker under the trust bar (added 2026-12-25). `HomeQuotePicker.tsx` loads the form, consent text and call line in place only after the button is pressed; `src/lib/home-quote-jobs.ts` maps each job to its form ID. |
 
 ## What the signed agreement requires of us
 
@@ -126,6 +131,8 @@ The written program the MSA requires lives in `docs/compliance/`:
 7. **Then place the CTA** in the top cost / DIY-or-hire articles (one per
    article, after the verdict). Keep it off tools, calculators, the homepage
    and policy pages, consistent with the AdSense placement rules.
+   (Homepage rule superseded 2026-12-25: the homepage now has one quote box,
+   see compliance program §2.3. Tools, calculators and policy pages unchanged.)
 
 ## Per-trade forms
 
@@ -155,8 +162,9 @@ pro.
   statement and referral-fee note sit directly under the number. Keep them
   there.
 - Where it shows: wherever the quote CTA box (`QuoteRequestCTA`) already
-  appears — articles and the hub pages, including the homepage hub box — plus
-  the inline quote section and `/get-quotes`. Not in the header or footer, not
+  appears — articles and the hub pages — plus the homepage quote box once it
+  is opened (since 2026-12-25; it replaced the homepage hub box), the inline
+  quote section and `/get-quotes`. Not in the header or footer, not
   on tools, calculators or policy pages, never beside safety instructions.
 - Tracking: taps fire the `quote_call_click` analytics event. Paid calls are
   reported only in the Networx dashboard.

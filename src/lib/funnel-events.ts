@@ -1,11 +1,13 @@
 /**
  * Helpers for the quote-funnel analytics events (Vercel Web Analytics custom
  * events). Event properties are limited to page paths, placement labels,
- * Networx form IDs (`form`, on the quote_form_* events) and calculator slugs — never anything a visitor typed. The Networx form itself
+ * Networx form IDs (`form`, on the quote_form_* events), the homepage quote box choice (`job`, on
+ * quote_cta_click: water, electrical, drywall or other) and calculator slugs — never anything a visitor typed. The Networx form itself
  * is a cross-origin iframe, so nothing entered in it is readable here anyway.
  *
  * Events:
  *   quote_cta_click     a link or button that leads to a quote form was clicked
+ *                       (homepage quote box: placement "home-quote-box" plus `job`)
  *   quote_call_click    the Networx referral phone number (tel: link) was tapped
  *   quote_form_view     a quote form was at least half visible on screen
  *   quote_form_loaded   Networx's iframe was inserted into the page

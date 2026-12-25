@@ -88,8 +88,9 @@ export default function AffiliateDisclosurePage() {
               should verify license, insurance, and references yourself. If a
               partner does not meet our standards for lead quality,
               contractor vetting, or homeowner experience, we remove them.
-              The form is shown only on pages where the reader has already
-              decided the job needs a contractor, never beside safety
+              The form is shown only where the reader has already decided the
+              job needs a contractor (on hire-a-pro pages, or on the homepage
+              after you choose a job and ask for it), never beside safety
               instructions, and the fee never changes what we write.
             </li>
             <li>
