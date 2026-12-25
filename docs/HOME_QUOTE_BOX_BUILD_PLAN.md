@@ -2,6 +2,8 @@
 
 Fable, 25 Dec 2026. Ken, 25 Dec 08:34 ET: "do what is best". Opus builds on branch `feat/home-quote-box`, opens a pull request and stops. Fable checks the branch and the preview. **No merge and no production deploy until Ken has sent the written notice to Networx** (compliance program §2.6); Fable gives the go.
 
+**Update, 25 Dec 09:19 ET:** Ken decided not to email Networx ("I don't want to email josh") and instructed the release ("make it live", "deploy"). Released without the notice. The records say so: the §2.3 sentence and the monitoring-log row below were written to state that no notice was sent, not the wording first planned in section 6.
+
 ## Why
 27 Nov to 24 Dec (Vercel Analytics): homepage 318 of about 6,100 pageviews, 280 visitors. The quote panel on the homepage (`QuoteRequestCTA placement="hub-home"`, fourth block down) has 0 recorded clicks. Site-wide 229 visitors saw a Networx form and 10 touched it. The default form 8224 is one step with six fields and a 364-item service list. Ken wants a quote box near the top of the homepage. A ZIP field of our own is not possible yet: tested 25 Dec with zip 00001 (not submitted), `api.networx.com/form.php` ignores `zipcode`, `zip`, `zip_code`, `postal_code`, `task_id` and `task` in the address. So the first step is a job picker, and the Networx form opens inside the same box, where the visitor types the ZIP once.
 

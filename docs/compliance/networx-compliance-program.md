@@ -64,7 +64,8 @@ DIY-or-hire verdicts, the /get-quotes page) and, since 2026-12-25, in one quote 
 below the hero and trust bar. That box shows a job picker and a button; the Networx form and the full
 consent disclosure load inside the box only after the visitor presses the button. Never beside safety
 instructions, inside calculators or tools, or on policy pages — the same rules as display advertising.
-Networx was told of the homepage placement in writing before it went live (monitoring-log.md).
+No advance notice of the homepage placement was sent to Networx: the owner decided on 2026-12-25 to go
+live without it, a recorded exception to §2.6 (monitoring-log.md).
 
 ### 2.4 Data handling and security (MSA §7, §9)
 1. The site holds no lead PII. Networx's affiliate dashboard shows lead status; dashboard credentials
