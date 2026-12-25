@@ -103,7 +103,10 @@ export function HomeQuotePicker({ intro, consent, callLine }: HomeQuotePickerPro
         {open && (
           <>
             {intro}
-            <div className="mt-6">
+            {/* On phones the form takes back most of the card's side padding:
+                Networx's frame clips and scrolls when it is narrower than about
+                326px (see NetworxQuoteForm). */}
+            <div className="mt-6 -mx-4 sm:mx-0">
               <NetworxQuoteForm
                 key={formId ?? "off"}
                 placement="home-quote-box"

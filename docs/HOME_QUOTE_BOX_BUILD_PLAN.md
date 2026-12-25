@@ -74,7 +74,7 @@ Change nothing else on that page, and nothing in `privacy`, `terms` or `TcpaCons
 
 ## Rules
 - `AGENTS.md`: this is Next.js 16. Read the relevant guide in `node_modules/next/dist/docs/` before writing component code.
-- Do not change `TcpaConsent.tsx`, `TCPA_CONSENT_VERSION`, `/get-quotes`, `NetworxQuoteForm`'s loading behaviour, URLs, canonicals or the sitemap. Sitemap URL count stays 351.
+- Do not change `TcpaConsent.tsx`, `TCPA_CONSENT_VERSION`, `/get-quotes`, `NetworxQuoteForm`'s loading behaviour, URLs, canonicals or the sitemap. Sitemap URL count stays as on `main` (352 on 25 Dec; the 351 first written here was out of date).
 - No Exhibit A phrases, no urgency, no screening or licensing assurances. Copy is exactly as written above.
 - Do not submit a lead. Do not type a real ZIP into the Networx form. No test submission is needed.
 - Checks before the pull request: `npx tsc --noEmit`, `npm run lint`, `npm run test:unit`, `npm run build`, `npm run check-all`; then `git checkout docs/content-qa-report.md` if the run rewrote it.

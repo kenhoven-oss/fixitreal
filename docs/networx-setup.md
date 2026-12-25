@@ -131,6 +131,8 @@ The written program the MSA requires lives in `docs/compliance/`:
 7. **Then place the CTA** in the top cost / DIY-or-hire articles (one per
    article, after the verdict). Keep it off tools, calculators, the homepage
    and policy pages, consistent with the AdSense placement rules.
+   (Homepage rule superseded 2026-12-25: the homepage now has one quote box,
+   see compliance program §2.3. Tools, calculators and policy pages unchanged.)
 
 ## Per-trade forms
 
@@ -160,8 +162,9 @@ pro.
   statement and referral-fee note sit directly under the number. Keep them
   there.
 - Where it shows: wherever the quote CTA box (`QuoteRequestCTA`) already
-  appears — articles and the hub pages, including the homepage hub box — plus
-  the inline quote section and `/get-quotes`. Not in the header or footer, not
+  appears — articles and the hub pages — plus the homepage quote box once it
+  is opened (since 2026-12-25; it replaced the homepage hub box), the inline
+  quote section and `/get-quotes`. Not in the header or footer, not
   on tools, calculators or policy pages, never beside safety instructions.
 - Tracking: taps fire the `quote_call_click` analytics event. Paid calls are
   reported only in the Networx dashboard.
