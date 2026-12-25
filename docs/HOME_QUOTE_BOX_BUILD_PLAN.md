@@ -20,7 +20,7 @@ Four choices, in this order. `formKey` is a key of `NETWORX_FORM_IDS` in `src/li
 Export the list and a function that returns the Networx form ID for a value through the existing `resolveNetworxFormId`. No selection behaves as `other`. Returns null when the form is off.
 
 ### 2. Component (`src/components/leadgen/HomeQuoteBox.tsx`)
-It lives in `src/components/leadgen/` so `check-networx-copy` treats it as a strict surface. Renders nothing when `networxConfig.formEnabled` is false. A server component wraps a small client component; `TcpaConsent` and `NetworxCallLine` are passed in as rendered nodes so their text is server-rendered as it is everywhere else.
+It lives in `src/components/leadgen/` so `check-networx-copy` treats it as a strict surface. Gate it with the existing `quotePageVisible()` from `src/lib/networx.ts`: in production it renders only while the Networx form is on; on preview and local builds it always renders so it can be reviewed, and with the form off the open state shows `NetworxQuoteForm`'s own placeholder. A server component wraps a small client component; `TcpaConsent` and `NetworxCallLine` are passed in as rendered nodes so their text is server-rendered as it is everywhere else.
 
 Closed state, exact copy:
 - Eyebrow: `Hiring it out?`
