@@ -37,6 +37,10 @@
   --color-ink-800: #2c2b26;
   --color-ink-900: #1a1a17;
 
+  /* Action — pure blue, used only for the homepage quote box button */
+  --color-action: #0000FF;
+  --color-action-hover: #0000CC;
+
   /* Typography */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;

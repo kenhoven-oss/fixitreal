@@ -35,6 +35,10 @@ further down is kept as the record of how the form was switched on.
 - **Coverage and payouts:** dashboard → Integration Tools → Demand Request has
   the instructions for downloading the zip code coverage list.
 - **Password:** changed by the account holder under Profile in the dashboard.
+- **No prefill by URL (our own test, 2026-12-25, not confirmed by Networx):**
+  tested with zip 00001 and not submitted, `api.networx.com/form.php` ignores
+  `zipcode`, `zip`, `zip_code`, `postal_code`, `task_id` and `task` in the
+  address, so a zip field of our own would make the visitor type it twice.
 
 ## What was built
 
@@ -47,6 +51,7 @@ further down is kept as the record of how the form was switched on.
 | Privacy policy | `src/app/privacy/page.tsx` | New "Contractor quote requests" section (`#quote-requests`); wording switches from "not yet active" to live automatically. |
 | Affiliate disclosure | `src/app/affiliate-disclosure/page.tsx` | Contractor-referrals bullet switches wording the same way. |
 | In-article CTA | `src/components/marketing/QuoteRequestCTA.tsx` | Renders nothing until the form is live. Place only after the "hire a pro" verdict in cost / DIY-or-hire articles, never near safety steps. |
+| Homepage quote box | `src/components/leadgen/HomeQuoteBox.tsx` | Job picker under the trust bar (added 2026-12-25). `HomeQuotePicker.tsx` loads the form, consent text and call line in place only after the button is pressed; `src/lib/home-quote-jobs.ts` maps each job to its form ID. |
 
 ## What the signed agreement requires of us
 

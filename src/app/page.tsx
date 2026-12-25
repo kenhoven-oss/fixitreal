@@ -10,10 +10,11 @@ import { SeasonalChecklist } from "@/components/marketing/SeasonalChecklist";
 import { CategoryGrid } from "@/components/marketing/CategoryGrid";
 import { buildMetadata } from "@/lib/metadata";
 import { jsonLdScript, itemListSchema } from "@/lib/jsonld";
+import { quotePageVisible } from "@/lib/networx";
 import { loadArticlesByPillar } from "@/lib/articles-loader";
 import { kenHoven } from "@/content/authors/ken-hoven";
 import { FreeFormCTA } from "@/components/marketing/FreeFormCTA";
-import { QuoteRequestCTA } from "@/components/marketing/QuoteRequestCTA";
+import { HomeQuoteBox } from "@/components/leadgen/HomeQuoteBox";
 import { heroProjects } from "@/content/hero-projects";
 
 export const metadata = buildMetadata({
@@ -313,6 +314,13 @@ export default async function Home() {
 
       <TrustBar />
 
+      {/* QUOTE BOX — job picker; the Networx form opens in place on request. */}
+      {quotePageVisible() && (
+        <Section padding="sm" size="lg" className="bg-ink-50">
+          <HomeQuoteBox />
+        </Section>
+      )}
+
       {/* ==============================================================
            DECISION PATHS — "What repair are you dealing with?"
            Routes visitors into the right hub based on intent within
@@ -398,10 +406,6 @@ export default async function Home() {
             </Link>
           ))}
         </div>
-      </Section>
-
-      <Section padding="sm" size="lg">
-        <QuoteRequestCTA placement="hub-home" className="my-0" />
       </Section>
 
       {/* ==============================================================
